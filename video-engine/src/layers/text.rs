@@ -319,6 +319,11 @@ pub fn label_sprite(font: &Arc<Font>, s: &str, size: f32, color: Rgba, tracking:
     (Arc::new(sp), w, lh)
 }
 
+/// Width in pixels of a single-line label, as `label_sprite` would draw it.
+pub fn measure(font: &Arc<Font>, s: &str, size: f32) -> f32 {
+    text::advance(font, &text::sanitize(font, s), size, 0.0)
+}
+
 /// Like `label_sprite` but shrinks the size until the text fits `max_w`.
 pub fn label_fit(font: &Arc<Font>, s: &str, size: f32, max_w: f32, color: Rgba, tracking: f32, upper: bool) -> (Arc<Sprite>, f32, f32) {
     let t = text::sanitize(font, s);

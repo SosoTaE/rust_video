@@ -20,7 +20,7 @@ use rhai::{Array, CallFnOptions, Dynamic, Engine, EvalAltResult, ImmutableString
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, RwLock};
 use tiny_skia::{FillRule, LineCap, LineJoin, Paint, Path, PathBuilder, Pixmap, Rect, Stroke, Transform};
 
 type RResult<T> = Result<T, Box<EvalAltResult>>;
@@ -70,7 +70,10 @@ fn emit(kind: CmdKind) {
 
 struct Shared {
     palette: Palette,
-    fonts: [Arc<Font>; 3],
+    /// The style's three fonts first (heading, body, accent), then any font file a script asked for
+    /// by name with `font("consola.ttf")`. Indices never change once assigned.
+    fonts: RwLock<Vec<Arc<Font>>>,
+    font_names: Mutex<HashMap<String, usize>>,
     seed: u64,
     texts: Mutex<HashMap<(usize, String, u32, u32), (Arc<Sprite>, f32)>>,
 }
@@ -271,12 +274,27 @@ fn register_api(engine: &mut Engine, sh: Arc<Shared>, unit: f32) {
         DS.with(|d| d.borrow_mut().g.alpha *= a);
         Ok(())
     });
-    engine.register_fn("font", |name: ImmutableString| -> RResult<()> {
+    let s = sh.clone();
+    engine.register_fn("font", move |name: ImmutableString| -> RResult<()> {
         let i = match name.as_str() {
             "heading" => 0,
             "body" => 1,
             "accent" => 2,
-            o => return Err(format!("font '{}' must be heading, body or accent", o).into()),
+            file => {
+                let mut names = s.font_names.lock().unwrap();
+                match names.get(file) {
+                    Some(&i) => i,
+                    None => {
+                        let (f, _) = crate::fonts::resolve(&[file.to_string()])
+                            .map_err(|_| format!("font '{}' is not heading, body or accent, and no font file of that name was found", file))?;
+                        let mut fonts = s.fonts.write().unwrap();
+                        fonts.push(f);
+                        let i = fonts.len() - 1;
+                        names.insert(file.to_string(), i);
+                        i
+                    }
+                }
+            }
         };
         DS.with(|d| d.borrow_mut().g.font = i);
         Ok(())
@@ -403,7 +421,8 @@ fn register_api(engine: &mut Engine, sh: Arc<Shared>, unit: f32) {
             let (sp, w) = match hit {
                 Some(v) => v,
                 None => {
-                    let (sp, w, _) = crate::layers::text::label_sprite(&s.fonts[font], &txt, size, col, 0.0, false);
+                    let f = s.fonts.read().unwrap()[font].clone();
+                    let (sp, w, _) = crate::layers::text::label_sprite(&f, &txt, size, col, 0.0, false);
                     let mut m = s.texts.lock().unwrap();
                     if m.len() < 4096 {
                         m.insert(key, (sp.clone(), w));
@@ -420,6 +439,17 @@ fn register_api(engine: &mut Engine, sh: Arc<Shared>, unit: f32) {
             Ok(())
         }
     };
+    let s = sh.clone();
+    engine.register_fn("text_width", move |txt: Dynamic, size: Dynamic| -> RResult<f64> {
+        let txt = txt.to_string();
+        let size = num(&size, "text size")? * unit;
+        if txt.is_empty() || !(1.0..=2000.0).contains(&size) {
+            return Ok(0.0);
+        }
+        let font = DS.with(|d| d.borrow().g.font);
+        let f = s.fonts.read().unwrap()[font].clone();
+        Ok((crate::layers::text::measure(&f, &txt, size) / unit) as f64)
+    });
     let f1 = text_fn.clone();
     engine.register_fn("text", move |s: Dynamic, x: Dynamic, y: Dynamic, size: Dynamic, c: Dynamic| f1(s, x, y, size, c, "center"));
     engine.register_fn("text", move |s: Dynamic, x: Dynamic, y: Dynamic, size: Dynamic, c: Dynamic, align: ImmutableString| -> RResult<()> {
@@ -503,7 +533,8 @@ impl ScriptLayer {
     pub fn new(init: ScriptInit) -> Result<ScriptLayer> {
         let shared = Arc::new(Shared {
             palette: init.palette,
-            fonts: init.fonts,
+            fonts: RwLock::new(init.fonts.to_vec()),
+            font_names: Mutex::new(HashMap::new()),
             seed: init.seed,
             texts: Mutex::new(HashMap::new()),
         });

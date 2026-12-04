@@ -123,6 +123,8 @@ the narration drive the timing instead of guessing it:
 - Worked example: `video-engine/demos/src/make_differential.py` builds the English
   (`what_is_a_differential.json`) and Georgian (`what_is_a_differential_ka.json`, clips in
   `demos/media/ka/`) versions from the same scripts.
+- Loudness-normalise TTS clips before mixing (`ffmpeg -i n1.mp3 -af loudnorm=I=-16:TP=-1.5 n1.norm.wav`):
+  file tracks keep their own level, and raw clips can sit 3-5 dB under the target. Timing is unchanged.
 - Check the result: band-limited RMS around each clip start shows the voice coming in where the
   track says it does (`highpass=f=300,lowpass=f=3500,asetnsamples=4410,astats=metadata=1:reset=1`).
 

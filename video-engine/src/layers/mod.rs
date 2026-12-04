@@ -935,7 +935,14 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
                 Align::Center => x,
             };
             n.base.x = ax;
-            n.base.y = y;
+            // `anchor` pins the block's top or bottom edge at y instead of its centre, so a
+            // paragraph of unknown line count can hang from a fixed line.
+            n.base.y = match ls.s("anchor")?.as_deref() {
+                None | Some("center") => y,
+                Some("top") => y + tb.h / 2.0,
+                Some("bottom") => y - tb.h / 2.0,
+                Some(o) => bail!("{}: text anchor '{}' must be top, center or bottom", p, o),
+            };
             // Enter already applied inside text_block; strip it from common processing.
             let mut ls2 = LayerSpec { ty: ls.ty.clone(), path: ls.path.clone(), obj: ls.obj.clone() };
             ls2.obj.remove("enter");

@@ -207,7 +207,7 @@ pub const LAYER_TYPES: &[(&str, &[&str], &[&str], bool)] = &[
         "text",
         &[
             "text", "size", "font", "color", "align", "max_width", "uppercase", "tracking",
-            "animate", "glow",
+            "animate", "glow", "anchor",
         ],
         &["text"],
         false,

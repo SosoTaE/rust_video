@@ -1,6 +1,8 @@
 # Fonts
 
-**No font files are bundled in this repository.** The engine resolves fonts at runtime
+**The only bundled fonts are FiraGO** (`FiraGO-*.ttf`, SIL Open Font License 1.1, text in
+`FiraGO-OFL.txt`; redistribution allowed). They cover Georgian and are used by the learning-card
+template. Every other font is resolved at runtime
 (`src/fonts.rs`). It searches these places, in order:
 
 1. `assets/fonts/` (drop a `.ttf`/`.otf` here to override or to make a render reproducible)

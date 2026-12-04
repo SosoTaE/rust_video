@@ -160,7 +160,7 @@ a visual block (stat/chart/icon/progress) with text get two columns: visual left
 | `solid` | `color` | Full-canvas fill. |
 | `gradient` | `colors` | `kind` (linear/radial), `angle` (180 = top→bottom, CSS convention), `center` ([0.5,0.4]), `radius` (0.8) |
 | `shape` | `shape` | `w` (200) `h` `r` `radius` `color` `stroke` `stroke_width` (6) `points` `sides` `inner` (0.45) `slices` `sketchy` `gradient` (list) `draw_on` `x2` `y2` `soft` `inset` (40) |
-| `text` | `text` | `size` (48) `font` (heading/body/accent) `color` `align` `max_width` (0.84) `uppercase` `tracking` (em) `animate` `glow` |
+| `text` | `text` | `size` (48) `font` (heading/body/accent) `color` `align` `max_width` (0.84) `uppercase` `tracking` (em) `animate` `glow` `anchor` (center; `top`/`bottom` pin that edge at y, for paragraphs of unknown height) |
 | `image` | `path` (relative to the spec) | `w` (600) `h` `fit` (cover/contain) `radius` |
 | `particles` | — | `kind` (dot/square/confetti/star/sparkle/bubble/ember/streak) `count` (40) `colors` `size` ([4,10]) `speed` (40) `angle` (-90 = up) `spread` `area` ([x0,y0,x1,y1] fractions) `seed` `twinkle` `burst` `gravity` `life` |
 | `pattern` | `pattern` | grid/dots/stripes/checker/scanlines/noise/paper: `color` `spacing` (60) `thickness` (2) `vx` `vy` (scroll px/s). `perspective_grid`: `horizon` (0.6) `spacing` (120) `speed` `thickness` (2.5) `glow` |

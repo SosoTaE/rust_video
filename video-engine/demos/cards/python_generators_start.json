@@ -1,0 +1,60 @@
+{
+  "id": "card_python_generators_start",
+  "subject": "programming",
+  "source": {
+    "site": "https://knowledge.tae.software/",
+    "book": "python-patterns",
+    "lesson": "generators-2",
+    "card": 0,
+    "check": "c1"
+  },
+  "question": "რამდენჯერ დაიბეჭდება start?",
+  "code": [
+    "def countdown(n):",
+    "    print(\"start\")",
+    "    while n > 0:",
+    "        yield n",
+    "        n -= 1",
+    "",
+    "g = countdown(3)",
+    "h = countdown(5)",
+    "print(next(g))"
+  ],
+  "result": {
+    "label": "შედეგი",
+    "output": ["start", "3"],
+    "answer": "1-ჯერ"
+  },
+  "rule": {
+    "title": "yield ქმნის გენერატორი-ფუნქციას",
+    "term": "Generator function",
+    "body": [
+      {"text": "ფუნქცია, რომელშიც yield წერია, გენერატორი-ფუნქციაა.", "at": ["n3", "თუ"]},
+      {"text": "მისი გამოძახება სხეულს არ უშვებს: აბრუნებს მხოლოდ გენერატორის ობიექტს.", "at": ["n3", "მისი"]},
+      {"text": "სხეული პირველ next()-ზე იწყება.", "at": ["n3", "სხეული"]}
+    ]
+  },
+  "summary": "გამოძახება ქმნის, next() უშვებს.",
+  "next": "შემდეგი",
+  "voice": {
+    "dir": "media/cards/gen_start",
+    "clips": [
+      {"name": "n1", "step": 1, "gap": 0.3},
+      {"name": "n2a", "step": 2, "gap": 0.45, "step_lead": 0.15},
+      {"name": "n2b", "step": 2, "gap": 0.5},
+      {"name": "n3", "step": 3, "gap": 0.3, "step_lead": 0.3},
+      {"name": "n4", "step": 4, "gap": 0.3, "step_lead": 0.3}
+    ]
+  },
+  "highlights": [
+    {"at": ["n1", "სტარტ"], "dur": 1.1, "code": [[1, "\"start\""]]},
+    {"at": ["n1", "ორჯერ"], "dur": 1.3, "code": [[6, "countdown(3)"], [7, "countdown(5)"]]},
+    {"at": ["n2a", "მხოლოდ"], "dur": 1.2, "code": [[1, "print(\"start\")"]], "output": [0]},
+    {"at": ["n2b", "ნექსტს"], "dur": 1.2, "code": [[8, "next(g)"]]},
+    {"at": ["n3", "იილდ"], "dur": 1.5, "code": [[3, "yield"]]},
+    {"at": ["n3", "გამოძახება"], "dur": 2.2, "code": [[6, "countdown(3)"], [7, "countdown(5)"]]},
+    {"at": ["n3", "ნექსტზე"], "dur": 1.2, "code": [[8, "next(g)"]]},
+    {"at": ["n3", "მეორე"], "dur": 2.8, "code": [[7, "h = countdown(5)"]]},
+    {"at": ["n3", "სტარტი"], "dur": 1.5, "code": [[1, "print(\"start\")"]]}
+  ]
+}

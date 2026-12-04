@@ -357,3 +357,25 @@ engine's location goes in the `VIDEO_ENGINE` environment variable.
   engine folder keep `<root>/out`, so in-repo commands and docs are unchanged.
 - **`render --out`** now accepts a file name ending in `.mp4` as well as a folder. Treating `x.mp4` as
   a folder name had produced `x.mp4/x.mp4`.
+
+## Learning-card template
+
+`demos/src/make_card_video.py` turns one content file (`demos/cards/*.json`) into a 9:16 short with
+a fixed rhythm: given and question, then result, then rule, then next. Everything that defines the
+look is fixed in the generator, so a new video changes only texts, code, the subject (which sets the
+accent colour) and the voice clips.
+- **Safe zones:** the progress bar sits 13.5% from the top, the card leaves 18% free on the right for
+  the TikTok/Shorts action column, and the button's lower edge is 19% above the bottom (captions and
+  user names cover the lowest ~18%).
+- **Timing:** everything follows the narration. Clips are laid end to end with small gaps (no long
+  pauses), each step starts just before its first clip, and each highlight and explanation sentence
+  starts on its word.
+- **One scene:** the card, progress bar and button persist, so the video is a single scene with
+  timed layers, not scenes joined by transitions.
+- **Engine additions it needed:**
+  - `font("file.ttf")` and `text_width()` in scripts: a monospace code font, and highlights that
+    sit exactly under a token.
+  - `anchor` on text layers: sentences hang from computed tops instead of being centred.
+  - FiraGO, which the source app uses, bundled under the OFL.
+- **Audio:** no music (clean voice plus three quiet template sound effects). Voice clips are
+  loudness-normalised to -16 LUFS first, because raw TTS levels vary by 3-5 dB.

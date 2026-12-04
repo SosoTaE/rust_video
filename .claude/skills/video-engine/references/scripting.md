@@ -86,6 +86,8 @@ State (like Canvas2D or p5.js) applies to the calls that follow it:
 | `translate(x, y)`, `rotate(deg)`, `scale(s)`, `scale(sx, sy)` | Transform later drawing |
 | `alpha(a)` | Multiply opacity (0..1) |
 | `font("heading" \| "body" \| "accent")` | The style's fonts. The default is heading |
+| `font("consola.ttf")` | Any other font file, found like style fonts (assets/fonts, then system folders), e.g. a monospace face for code |
+| `text_width(s, size)` | Width of `s` in units with the current font, e.g. to place a highlight under one token of a code line |
 
 ## Helpers
 

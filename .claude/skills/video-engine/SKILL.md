@@ -20,6 +20,8 @@ synth and any audio files. There are no video or animation libraries, no stock a
   **`references/scripting.md`**.
 - Footage-based shorts: `video` layers (full-bleed or picture-in-picture clips), voice-over and music
   `tracks` with automatic ducking, and `captions` with word highlighting. See **`references/media.md`**.
+- Learning-card shorts (given → result → rule → next, synced to a voice-over): fill a content file and
+  run `video-engine/demos/src/make_card_video.py` (see its docstring; example `demos/cards/`).
 - Fixing a spec that fails validation or looks wrong, and QA of rendered MP4s.
 - Extending the engine: new layer type, shape, icon, easing, transition, style preset.
 

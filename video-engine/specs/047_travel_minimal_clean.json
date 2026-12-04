@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 325
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 47,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "1,600 temples in one city"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "plane",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "KYOTO, JAPAN",
+          "size": "xl",
+          "text": "1,600 temples in one city",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "Buddhist temples, plus 400 shrines",
+          "type": "stat_counter",
+          "value": 1600
+        }
+      ]
+    },
+    {
+      "duration": 4.1,
+      "layers": [
+        {
+          "items": [
+            "Fushimi Inari gates",
+            "Arashiyama bamboo grove",
+            "Kiyomizu-dera at dawn"
+          ],
+          "title": "Don't Miss",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "sites in its UNESCO listing",
+          "type": "stat_counter",
+          "value": 17
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Peak autumn leaves, gentler crowds",
+          "text": "Go in late November",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save for your Japan trip",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

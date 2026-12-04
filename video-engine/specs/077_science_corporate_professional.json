@@ -1,0 +1,92 @@
+{
+  "audio": {
+    "seed": 535
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 77,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "Why honey almost never spoils"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "FOOD SCIENCE",
+          "size": "xl",
+          "text": "Why honey almost never spoils",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "water, too little for microbes",
+          "suffix": "%",
+          "type": "stat_counter",
+          "value": 17
+        }
+      ]
+    },
+    {
+      "duration": 4.1,
+      "layers": [
+        {
+          "items": [
+            "Very low moisture",
+            "Acidic, pH around 3.9",
+            "Makes hydrogen peroxide"
+          ],
+          "title": "Why It Lasts",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "text": "Seal it to keep moisture out",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.1,
+      "layers": [
+        {
+          "sub": "Warm it gently to re-liquefy",
+          "text": "Crystallized honey is still good",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for daily facts",
+          "text": "Check your pantry now",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 129
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 19,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "The 5-minute warm-up that works"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "dumbbell",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "WARM-UP",
+          "size": "xl",
+          "text": "The 5-minute warm-up that works",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Cat-cow",
+            "World's greatest stretch",
+            "Hip circles",
+            "Bodyweight squats"
+          ],
+          "title": "30 Seconds Each",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "total, before every session",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Save long holds for the cooldown",
+          "text": "Dynamic before, static after",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "text": "Warm up like it's part of the workout. It is.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this warm-up",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

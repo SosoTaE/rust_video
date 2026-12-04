@@ -1,0 +1,96 @@
+{
+  "audio": {
+    "seed": 66
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 10,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "landscape",
+    "style": "playful_bouncy",
+    "title": "Walk score 98. Parking included."
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "house",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "COMING SOON",
+          "size": "xl",
+          "text": "Walk score 98. Parking included.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "label": "Walk score: 98 of 100",
+          "type": "progress_bar",
+          "value": 0.98
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Light rail station",
+            "Saturday farmers market",
+            "Riverside park"
+          ],
+          "title": "Steps Away",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "bedrooms, 2 baths, 1,100 sqft",
+          "suffix": " BD",
+          "type": "stat_counter",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "expected list price",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 389
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Get early access",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

@@ -1,0 +1,79 @@
+{
+  "audio": {
+    "seed": 10
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 2,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "A loft with 14-foot ceilings"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "NEW LISTING",
+          "size": "xl",
+          "text": "A loft with 14-foot ceilings",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Converted 1920s mill, sixth floor",
+          "text": "Exposed brick. Original timber beams.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Rooftop terrace",
+            "24/7 concierge",
+            "Secure bike storage"
+          ],
+          "title": "Building Perks",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "asking, 1,450 square feet",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 615
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "DM us today",
+          "text": "Schedule a showing",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

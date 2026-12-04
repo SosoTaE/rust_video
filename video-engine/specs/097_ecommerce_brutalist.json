@@ -1,0 +1,118 @@
+{
+  "audio": {
+    "seed": 675
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 97,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "The desk lamp that follows the sun"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "kicker": "NEW ARRIVAL",
+          "size": "xl",
+          "text": "The desk lamp that follows the sun",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Cool at noon, warm by evening",
+          "text": "Shifts color through your day",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "9 AM",
+              "value": 5000
+            },
+            {
+              "label": "1 PM",
+              "value": 5500
+            },
+            {
+              "label": "6 PM",
+              "value": 3500
+            },
+            {
+              "label": "9 PM",
+              "value": 2700
+            }
+          ],
+          "title": "Color temp by hour",
+          "type": "bar_chart",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "CRI for true-to-life color",
+          "suffix": "+",
+          "type": "stat_counter",
+          "value": 95
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "items": [
+            "Lumora aluminum arm lamp",
+            "USB-C power adapter",
+            "Desk clamp and base"
+          ],
+          "title": "In The Box",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "launch price",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 129
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Upgrade your desk",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

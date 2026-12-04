@@ -1,0 +1,230 @@
+{
+  "name": "retro_vhs",
+  "label": "Retro VHS",
+  "description": "Camcorder playback: OCR-A caps typed out, PLAY/timecode HUD, scanlines, chromatic offset, tape jitter and rolling tracking band, glitch cuts, lo-fi tape music.",
+  "suits": [
+    "music_promo",
+    "travel",
+    "motivation",
+    "cooking"
+  ],
+  "palette": {
+    "bg": "#10141A",
+    "bg2": "#1A2230",
+    "surface": "#1B2229",
+    "text": "#F2F2E9",
+    "muted": "#A3AEB8",
+    "accent": "#36F1CD",
+    "accent2": "#F25F5C",
+    "accent3": "#FFE066",
+    "on_accent": "#10141A"
+  },
+  "fonts": {
+    "heading": [
+      "OCRAEXT.TTF",
+      "consolab.ttf",
+      "DejaVuSansMono-Bold.ttf"
+    ],
+    "body": [
+      "consola.ttf",
+      "lucon.ttf",
+      "DejaVuSansMono.ttf"
+    ],
+    "accent": [
+      "consolab.ttf",
+      "OCRAEXT.TTF",
+      "DejaVuSansMono-Bold.ttf"
+    ]
+  },
+  "type": {
+    "heading_size": 96,
+    "body_size": 44,
+    "kicker_size": 36,
+    "stat_size": 230,
+    "heading_upper": true,
+    "heading_tracking": 0.0,
+    "kicker_tracking": 0.05,
+    "line_height": 1.18,
+    "align": "left",
+    "heading_color": "text",
+    "glow": {
+      "color": "#36F1CD",
+      "radius": 10,
+      "strength": 0.5
+    }
+  },
+  "layout": {
+    "margin_x": 0.09,
+    "margin_y": 0.16,
+    "gap": 60,
+    "valign": "center"
+  },
+  "motion": {
+    "enter": "typewriter",
+    "split": "chars",
+    "easing": "linear",
+    "duration": 0.4,
+    "stagger": 0.07,
+    "block_stagger": 0.3,
+    "start": 0.15,
+    "exit": "none",
+    "ambient": "none"
+  },
+  "transition": {
+    "type": "glitch",
+    "duration": 0.4,
+    "easing": "linear"
+  },
+  "card": {
+    "kind": "none"
+  },
+  "decor": {
+    "kicker": "prompt",
+    "underline": "none",
+    "bullet": "chevron",
+    "button": "inverted"
+  },
+  "background": [
+    {
+      "type": "gradient",
+      "kind": "radial",
+      "colors": [
+        "#1E2A3A",
+        "#10141A"
+      ],
+      "center": [
+        0.5,
+        0.45
+      ],
+      "radius": 0.8
+    }
+  ],
+  "overlay": [
+    {
+      "type": "text",
+      "text": "PLAY",
+      "x": 0.15,
+      "y": 0.06,
+      "align": "left",
+      "size": 48,
+      "font": "heading",
+      "color": "text"
+    },
+    {
+      "type": "shape",
+      "shape": "triangle",
+      "r": 20,
+      "x": 0.11,
+      "y": 0.0595,
+      "rotation": 90,
+      "color": "text"
+    },
+    {
+      "type": "text",
+      "text": "SP",
+      "x": 0.91,
+      "y": 0.06,
+      "align": "right",
+      "size": 48,
+      "font": "heading",
+      "color": "text"
+    },
+    {
+      "type": "timecode",
+      "x": 0.91,
+      "y": 0.945,
+      "align": "right",
+      "size": 44,
+      "font": "heading",
+      "color": "text",
+      "from": 3725
+    },
+    {
+      "type": "text",
+      "text": "JAN 14 1994",
+      "x": 0.09,
+      "y": 0.945,
+      "align": "left",
+      "size": 36,
+      "font": "heading",
+      "color": "text"
+    },
+    {
+      "type": "gradient",
+      "kind": "radial",
+      "colors": [
+        "#00000000",
+        "#00000000",
+        "#000000B0"
+      ],
+      "center": [
+        0.5,
+        0.5
+      ],
+      "radius": 0.72
+    }
+  ],
+  "post": [
+    {
+      "type": "grain",
+      "amount": 0.045,
+      "size": 2,
+      "fps": 1
+    },
+    {
+      "type": "tracking_band",
+      "period": 6.5
+    },
+    {
+      "type": "jitter",
+      "amount": 1.0
+    },
+    {
+      "type": "chromatic",
+      "px": 4
+    },
+    {
+      "type": "scanlines",
+      "spacing": 3,
+      "strength": 0.3
+    }
+  ],
+  "music": {
+    "bpm": 84,
+    "root": 57,
+    "scale": "dorian",
+    "progressions": [
+      [
+        1,
+        4,
+        7,
+        3
+      ],
+      [
+        2,
+        5,
+        1,
+        6
+      ]
+    ],
+    "kick": "x......x..x.....",
+    "snare": "....x.......x...",
+    "hat": "x.x.x.x.x.x.x.x.",
+    "swing": 0.4,
+    "bass_wave": "sine",
+    "bass_pattern": "x......x..x.....",
+    "bass_cutoff": 400,
+    "pad": "choir",
+    "pad_level": 0.3,
+    "pad_cutoff": 1300,
+    "lead": "pluck",
+    "lead_pattern": "x..x...x..x.x...",
+    "lead_level": 0.13,
+    "lead_octave": 5,
+    "hiss": 0.025,
+    "wow": 18,
+    "lowpass": 5200,
+    "sfx": "whoosh",
+    "level": 0.8
+  }
+}

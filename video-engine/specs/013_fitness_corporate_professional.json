@@ -1,0 +1,112 @@
+{
+  "audio": {
+    "seed": 87
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 13,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "Zero to 10 push-ups in 4 weeks"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "dumbbell",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "HOME WORKOUT",
+          "size": "xl",
+          "text": "Zero to 10 push-ups in 4 weeks",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Wall push-ups",
+            "Incline on a bench",
+            "Knee push-ups",
+            "Full push-ups"
+          ],
+          "title": "Progression",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Week 1",
+              "value": 3
+            },
+            {
+              "label": "Week 2",
+              "value": 5
+            },
+            {
+              "label": "Week 3",
+              "value": 8
+            },
+            {
+              "label": "Week 4",
+              "value": 10
+            }
+          ],
+          "title": "Weekly rep goal",
+          "type": "bar_chart",
+          "unit": "reps"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "sessions per week",
+          "suffix": "x",
+          "type": "stat_counter",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Clean reps build strength faster",
+          "text": "Stop 1-2 reps before failure",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Start your week 1",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

@@ -1,0 +1,80 @@
+{
+  "audio": {
+    "seed": 388
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 56,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "Passwords are quietly being replaced"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "SECURITY",
+          "size": "xl",
+          "text": "Passwords are quietly being replaced",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Or fingerprint, or device PIN",
+          "text": "Passkeys: log in with your face",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Nothing to phish",
+            "Nothing to reuse",
+            "Private key never leaves"
+          ],
+          "title": "Why They're Safer",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "text": "The best password is the one you never type.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Turn on passkeys today",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

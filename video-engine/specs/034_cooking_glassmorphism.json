@@ -1,0 +1,95 @@
+{
+  "audio": {
+    "seed": 234
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 34,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "One step for better cookies"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "flame",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "BAKING",
+          "size": "xl",
+          "text": "One step for better cookies",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Nutty, toffee flavor in 5 minutes",
+          "text": "Brown your butter first",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Foaming, then quiet",
+            "Golden-brown specks",
+            "Toasty, nutty smell"
+          ],
+          "title": "Watch For",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "chill dough for deeper flavor",
+          "suffix": " h",
+          "type": "stat_counter",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "bake for 10-12 minutes",
+          "suffix": "F",
+          "type": "stat_counter",
+          "value": 350
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Recipe in bio",
+          "text": "Bake a batch this weekend",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

@@ -1,0 +1,117 @@
+{
+  "audio": {
+    "seed": 528
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 76,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Your banana is slightly radioactive"
+  },
+  "scenes": [
+    {
+      "duration": 1.9,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "WEIRD BUT TRUE",
+          "size": "xl",
+          "text": "Your banana is slightly radioactive",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "sub": "A natural isotope in all potassium",
+          "text": "Potassium-40 is the source",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "dose from eating one banana",
+          "suffix": " uSv",
+          "type": "stat_counter",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Banana",
+              "value": 0.1
+            },
+            {
+              "label": "Dental",
+              "value": 5
+            },
+            {
+              "label": "NY-LA",
+              "value": 40
+            }
+          ],
+          "title": "Radiation dose comparison",
+          "type": "bar_chart",
+          "unit": "uSv"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "sub": "Your body keeps potassium levels steady",
+          "text": "Completely safe to eat",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "items": [
+            "Brazil nuts",
+            "Potatoes",
+            "Your own body"
+          ],
+          "title": "Also Radioactive",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "sub": "Follow for daily facts",
+          "text": "Share this weird fact",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

@@ -1,0 +1,44 @@
+{
+  "name": "brutalist",
+  "label": "Brutalist",
+  "description": "Raw primaries, Impact caps on black slabs, Courier labels, hard cuts, words appearing on the beat, offset-shadow boxes and a scrolling title ticker.",
+  "suits": ["ecommerce", "music_promo", "fitness", "tech_news"],
+  "palette": {
+    "bg": "#FFE600", "bg2": "#FFFFFF", "surface": "#FFFFFF",
+    "text": "#000000", "muted": "#1C1C1C",
+    "accent": "#0019FF", "accent2": "#FF2A00", "accent3": "#000000", "on_accent": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": ["impact.ttf", "Anton-Regular.ttf", "DejaVuSansCondensed-Bold.ttf"],
+    "body": ["courbd.ttf", "DejaVuSansMono-Bold.ttf", "LiberationMono-Bold.ttf"],
+    "accent": ["courbd.ttf", "DejaVuSansMono-Bold.ttf", "LiberationMono-Bold.ttf"]
+  },
+  "type": {
+    "heading_size": 170, "body_size": 44, "kicker_size": 34, "stat_size": 330,
+    "heading_upper": true, "heading_tracking": 0.0, "kicker_tracking": 0.05, "line_height": 1.0,
+    "align": "left", "heading_color": "#FFFFFF", "highlight": "box", "highlight_color": "text"
+  },
+  "layout": { "margin_x": 0.07, "margin_y": 0.12, "gap": 60, "valign": "center" },
+  "motion": {
+    "enter": "cut", "split": "words", "easing": "hold", "duration": 0.1,
+    "stagger": 0.13, "block_stagger": 0.35, "start": 0.08, "exit": "none", "ambient": "none", "count_duration": 0.7
+  },
+  "transition": { "type": "cut", "duration": 0.0, "color": "text", "cycle": ["cut", "cut", "wipe:right", "cut"] },
+  "card": { "kind": "brutal", "radius": 0, "padding": 44, "color": "#FFFFFF", "border": "text", "border_width": 6,
+            "apply_to": ["stat_counter", "bullet_list", "bar_chart", "progress_bar", "quote"] },
+  "decor": { "kicker": "box", "underline": "none", "bullet": "square_num", "button": "brutal" },
+  "bg_cycle": ["#FFE600", "#F2F2F2", "#FF5C00", "#33FF77", "#F2F2F2"],
+  "scene_decor": [
+    { "type": "text", "text": "{scene}", "x": 0.97, "y": 0.84, "align": "right", "size": 620, "font": "heading", "color": "#00000018" },
+    { "type": "shape", "shape": "rect", "w": 4000, "h": 92, "x": 0.5, "y": 0.976, "color": "text" },
+    { "type": "text", "text": "{title} /// {title} /// {title} /// {title} ///", "x": 0.0, "y": 0.976, "align": "left", "size": 40, "font": "body", "color": "#FFFFFF",
+      "keyframes": { "dx": [ { "t": 0, "value": 0 }, { "t": 8, "value": -1400, "easing": "linear" } ] } }
+  ],
+  "music": {
+    "bpm": 140, "root": 52, "scale": "phrygian", "progressions": [[1, 2, 1, 7], [1, 1, 2, 6]],
+    "kick": "x..xx..x.x..x...", "snare": "....x..x....x...", "hat": "xxxxxxxxxxxxxxxx",
+    "bass_wave": "square", "bass_pattern": "x.xx.x.xx.x.x.x.", "bass_cutoff": 900,
+    "pad": "none", "lead": "square", "lead_pattern": "x.......x..x....", "lead_level": 0.12, "lead_octave": 4,
+    "sfx": "thump", "level": 0.85
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "audio": {
+    "seed": 507
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 73,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "Why space is completely silent"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "SPACE FACT",
+          "size": "xl",
+          "text": "Why space is completely silent",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "Space is a near-perfect vacuum",
+          "text": "Sound needs matter to travel through",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Air",
+              "value": 343
+            },
+            {
+              "label": "Water",
+              "value": 1480
+            },
+            {
+              "label": "Steel",
+              "value": 5960
+            }
+          ],
+          "title": "Speed of sound",
+          "type": "bar_chart",
+          "unit": "m/s"
+        }
+      ]
+    },
+    {
+      "duration": 3.0,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "faster in water than air",
+          "suffix": "x",
+          "type": "stat_counter",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "That's how astronauts talk",
+          "text": "Radio waves don't need air",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "New facts daily",
+          "text": "Follow for space facts",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

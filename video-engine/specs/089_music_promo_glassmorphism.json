@@ -1,0 +1,111 @@
+{
+  "audio": {
+    "seed": 619
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 89,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "50 million streams. Something's coming."
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "MILESTONE",
+          "size": "xl",
+          "text": "50 million streams. Something's coming.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "streams on 'Summer Static'",
+          "suffix": "M",
+          "type": "stat_counter",
+          "value": 50
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Jan",
+              "value": 120
+            },
+            {
+              "label": "Mar",
+              "value": 340
+            },
+            {
+              "label": "May",
+              "value": 610
+            },
+            {
+              "label": "Jul",
+              "value": 980
+            }
+          ],
+          "title": "Harlow Grey monthly listeners",
+          "type": "bar_chart",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Deluxe edition drops next week",
+          "text": "Thank you for every replay",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Two unreleased songs",
+            "Live from Brooklyn",
+            "A stripped version"
+          ],
+          "title": "Deluxe Adds",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "@harlowgrey",
+          "text": "Turn on notifications",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

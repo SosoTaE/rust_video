@@ -1,0 +1,46 @@
+{
+  "name": "hand_drawn",
+  "label": "Hand-drawn / Sketchy",
+  "description": "Notebook paper with ruled lines, marker-pen handwriting, wobbly boiling strokes, scribble underlines, highlighter swipes, doodles and page-wipe transitions.",
+  "suits": ["cooking", "science", "motivation", "fitness", "travel"],
+  "palette": {
+    "bg": "#FBF6EA", "bg2": "#FFFDF6", "surface": "#FFFDF6",
+    "text": "#1F2A44", "muted": "#4C566D",
+    "accent": "#E63946", "accent2": "#2A9D8F", "accent3": "#FFC93C", "on_accent": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": ["Inkfree.ttf", "segoepr.ttf", "DejaVuSans.ttf"],
+    "body": ["segoepr.ttf", "Inkfree.ttf", "DejaVuSans.ttf"],
+    "accent": ["segoeprb.ttf", "Inkfree.ttf", "DejaVuSans-Bold.ttf"]
+  },
+  "type": {
+    "heading_size": 118, "body_size": 42, "kicker_size": 34, "stat_size": 250,
+    "heading_tracking": 0.0, "kicker_tracking": 0.05, "line_height": 1.12, "kicker_upper": false,
+    "align": "center", "heading_color": "text", "highlight": "marker", "highlight_color": "#FFC93C@0.75"
+  },
+  "layout": { "margin_x": 0.1, "margin_y": 0.12, "gap": 56, "valign": "center" },
+  "motion": {
+    "enter": "rise", "split": "words", "easing": "back_out", "duration": 0.55,
+    "stagger": 0.08, "block_stagger": 0.3, "start": 0.15, "exit": "none", "ambient": "wobble"
+  },
+  "transition": { "type": "wipe", "dir": "right", "duration": 0.5, "easing": "ease_in_out", "color": "transparent" },
+  "card": { "kind": "sketch", "radius": 14, "padding": 46, "color": "surface", "border": "text", "border_width": 3.5,
+            "apply_to": ["stat_counter", "bar_chart", "progress_bar", "quote"] },
+  "decor": { "kicker": "circled", "underline": "scribble", "bullet": "checkbox", "button": "sketch", "sketchy": true, "boil_fps": 8 },
+  "background": [
+    { "type": "pattern", "pattern": "paper", "color": "#8B6B3E@0.5" },
+    { "type": "pattern", "pattern": "scanlines", "spacing": 68, "thickness": 2, "color": "#7FA7D9@0.35" },
+    { "type": "shape", "shape": "line", "x": 0.075, "y": 0.0, "x2": 0.075, "y2": 1.0, "stroke": "#E63946@0.45", "stroke_width": 3, "sketchy": false }
+  ],
+  "scene_decor": [
+    { "type": "shape", "shape": "star", "r": 44, "x": 0.85, "y": 0.08, "stroke": "accent3", "stroke_width": 5, "draw_on": true, "enter": {"type": "draw", "at": 0.2, "duration": 0.6} },
+    { "type": "shape", "shape": "squiggle", "w": 180, "h": 30, "x": 0.2, "y": 0.93, "stroke": "accent2", "stroke_width": 5, "draw_on": true, "enter": {"type": "draw", "at": 0.4, "duration": 0.7} }
+  ],
+  "music": {
+    "bpm": 104, "root": 62, "scale": "major", "progressions": [[1, 5, 6, 4], [1, 4, 1, 5], [4, 1, 5, 6]],
+    "kick": "x.......x.......", "snare": "....x.......x...", "hat": "..x...x...x...x.", "swing": 0.25,
+    "bass_wave": "triangle", "bass_pattern": "x...x...x...x...", "bass_cutoff": 600,
+    "pad": "none", "lead": "pluck", "lead_pattern": "x.xx.x.xx.x.x.x.", "lead_level": 0.2, "lead_octave": 4,
+    "sfx": "whoosh", "level": 0.8
+  }
+}

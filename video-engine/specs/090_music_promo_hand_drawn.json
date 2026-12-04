@@ -1,0 +1,82 @@
+{
+  "audio": {
+    "seed": 626
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 90,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "landscape",
+    "style": "hand_drawn",
+    "title": "Only 500 copies. Hand-numbered."
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LIMITED VINYL",
+          "size": "xl",
+          "text": "Only 500 copies. Hand-numbered.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "copies of 'Hollow Season'",
+          "type": "stat_counter",
+          "value": 500
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Marbled amber vinyl",
+            "Full lyric booklet",
+            "Signed art print"
+          ],
+          "title": "Inside The Sleeve",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "label": "Already sold",
+          "type": "progress_bar",
+          "value": 0.64
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "The Dusk Choir store",
+          "text": "Claim your copy",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

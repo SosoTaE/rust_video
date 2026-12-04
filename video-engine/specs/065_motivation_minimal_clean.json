@@ -1,0 +1,90 @@
+{
+  "audio": {
+    "seed": 451
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 65,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "1% better every day adds up"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "star",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "MONDAY RESET",
+          "size": "xl",
+          "text": "1% better every day adds up",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "1.01 to the 365th power",
+          "suffix": "x",
+          "type": "stat_counter",
+          "value": 37.8
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 2,
+          "label": "0.99 to the 365th power",
+          "suffix": "x",
+          "type": "stat_counter",
+          "value": 0.03
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Direction matters more than speed",
+          "text": "Small habits, compounding quietly",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.1,
+      "layers": [
+        {
+          "text": "You don't need a new life. You need a better Tuesday.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for daily fuel",
+          "text": "Pick your 1% today",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

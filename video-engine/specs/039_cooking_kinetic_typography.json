@@ -1,0 +1,78 @@
+{
+  "audio": {
+    "seed": 269
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 39,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "Stop pouring this down the drain"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "PASTA HACK",
+          "size": "xl",
+          "text": "Stop pouring this down the drain",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "It binds fat and water together",
+          "text": "Starchy pasta water makes sauce silky",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Save 1 cup before draining",
+            "Add splashes as needed",
+            "Toss hard with the sauce"
+          ],
+          "title": "How To Use It",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "reserved per pound of pasta",
+          "suffix": " cup",
+          "type": "stat_counter",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more recipes",
+          "text": "Try it tonight",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

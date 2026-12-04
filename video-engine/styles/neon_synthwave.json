@@ -1,0 +1,306 @@
+{
+  "name": "neon_synthwave",
+  "label": "Neon Synthwave",
+  "description": "Midnight purple sky, striped sunset sun, scrolling neon grid floor, chrome-pink glowing condensed caps, zoom transitions, 80s arps.",
+  "suits": [
+    "music_promo",
+    "tech_news",
+    "fitness",
+    "travel"
+  ],
+  "palette": {
+    "bg": "#0D0221",
+    "bg2": "#261447",
+    "surface": "#1B0B3A",
+    "text": "#FFF5FD",
+    "muted": "#C7B8F0",
+    "accent": "#FF2E97",
+    "accent2": "#00E5FF",
+    "accent3": "#FFB300",
+    "on_accent": "#0D0221"
+  },
+  "fonts": {
+    "heading": [
+      "TCCEB.TTF",
+      "AGENCYB.TTF",
+      "DejaVuSansCondensed-Bold.ttf"
+    ],
+    "body": [
+      "TCM_____.TTF",
+      "bahnschrift.ttf",
+      "DejaVuSansCondensed.ttf"
+    ],
+    "accent": [
+      "AGENCYB.TTF",
+      "TCCEB.TTF",
+      "DejaVuSansCondensed-Bold.ttf"
+    ]
+  },
+  "type": {
+    "heading_size": 150,
+    "body_size": 50,
+    "kicker_size": 40,
+    "stat_size": 300,
+    "heading_upper": true,
+    "heading_tracking": 0.04,
+    "kicker_tracking": 0.35,
+    "line_height": 0.95,
+    "align": "center",
+    "heading_fill": [
+      "#FFFFFF",
+      "#FFD1F0",
+      "#FF2E97"
+    ],
+    "glow": {
+      "color": "accent",
+      "radius": 26,
+      "strength": 1.6
+    }
+  },
+  "layout": {
+    "margin_x": 0.08,
+    "margin_y": 0.1,
+    "margin_top": 0.08,
+    "margin_bottom": 0.47,
+    "gap": 52,
+    "valign": "center"
+  },
+  "motion": {
+    "enter": "zoom_in",
+    "split": "lines",
+    "easing": "ease_out_expo",
+    "duration": 0.8,
+    "stagger": 0.14,
+    "block_stagger": 0.3,
+    "start": 0.15,
+    "exit": "none",
+    "ambient": "float"
+  },
+  "transition": {
+    "type": "zoom",
+    "duration": 0.55,
+    "easing": "ease_in_out_expo"
+  },
+  "card": {
+    "kind": "none"
+  },
+  "decor": {
+    "kicker": "neon",
+    "underline": "neon",
+    "bullet": "triangle",
+    "button": "neon"
+  },
+  "background": [
+    {
+      "type": "gradient",
+      "colors": [
+        "#0D0221",
+        "#240B4A",
+        "#5B1767",
+        "#B4286E"
+      ],
+      "angle": 180
+    },
+    {
+      "type": "particles",
+      "kind": "star",
+      "count": 60,
+      "area": [
+        0,
+        0,
+        1,
+        0.55
+      ],
+      "size": [
+        3,
+        7
+      ],
+      "speed": 3,
+      "colors": [
+        "#FFFFFF",
+        "#9FF6FF"
+      ],
+      "twinkle": 0.85,
+      "seed": 11
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "r": 270,
+      "slices": 7,
+      "x": 0.5,
+      "y": 0.715,
+      "gradient": [
+        "#FFE45C",
+        "#FF7A3D",
+        "#FF2E97"
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "w": "100%",
+      "h": "26%",
+      "x": 0.5,
+      "y": 0.87,
+      "color": "#0D0221"
+    },
+    {
+      "type": "pattern",
+      "pattern": "perspective_grid",
+      "color": "#FF2E97",
+      "horizon": 0.74,
+      "spacing": 150,
+      "speed": 0.9,
+      "thickness": 3,
+      "glow": true
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "w": "100%",
+      "h": 5,
+      "x": 0.5,
+      "y": 0.74,
+      "color": "#00E5FF"
+    }
+  ],
+  "overlay": [
+    {
+      "type": "gradient",
+      "kind": "radial",
+      "colors": [
+        "#00000000",
+        "#00000000",
+        "#05001099"
+      ],
+      "center": [
+        0.5,
+        0.45
+      ],
+      "radius": 0.75
+    }
+  ],
+  "post": [
+    {
+      "type": "scanlines",
+      "spacing": 4,
+      "strength": 0.12
+    }
+  ],
+  "music": {
+    "bpm": 100,
+    "root": 57,
+    "scale": "minor",
+    "progressions": [
+      [
+        1,
+        6,
+        3,
+        7
+      ],
+      [
+        6,
+        4,
+        1,
+        5
+      ]
+    ],
+    "kick": "x...x...x...x...",
+    "snare": "....o.......o...",
+    "hat": "x.x.x.x.x.x.x.x.",
+    "bass_wave": "saw",
+    "bass_pattern": "x.x.x.x.x.x.x.x.",
+    "bass_cutoff": 700,
+    "pad": "saw",
+    "pad_level": 0.3,
+    "pad_cutoff": 1800,
+    "lead": "arp",
+    "lead_pattern": "xxxxxxxxxxxxxxxx",
+    "lead_level": 0.1,
+    "lead_octave": 5,
+    "sfx": "riser",
+    "level": 0.8
+  },
+  "landscape": {
+    "background": [
+      {
+        "type": "gradient",
+        "colors": [
+          "#0D0221",
+          "#240B4A",
+          "#5B1767",
+          "#B4286E"
+        ],
+        "angle": 180
+      },
+      {
+        "type": "particles",
+        "kind": "star",
+        "count": 60,
+        "area": [
+          0,
+          0,
+          1,
+          0.6
+        ],
+        "size": [
+          3,
+          7
+        ],
+        "speed": 3,
+        "colors": [
+          "#FFFFFF",
+          "#9FF6FF"
+        ],
+        "twinkle": 0.85,
+        "seed": 11
+      },
+      {
+        "type": "shape",
+        "shape": "circle",
+        "r": 215,
+        "slices": 7,
+        "x": 0.5,
+        "y": 0.745,
+        "gradient": [
+          "#FFE45C",
+          "#FF7A3D",
+          "#FF2E97"
+        ]
+      },
+      {
+        "type": "shape",
+        "shape": "rect",
+        "w": "100%",
+        "h": "26%",
+        "x": 0.5,
+        "y": 0.87,
+        "color": "#0D0221"
+      },
+      {
+        "type": "pattern",
+        "pattern": "perspective_grid",
+        "color": "#FF2E97",
+        "horizon": 0.74,
+        "spacing": 150,
+        "speed": 0.9,
+        "thickness": 3,
+        "glow": true
+      },
+      {
+        "type": "shape",
+        "shape": "rect",
+        "w": "100%",
+        "h": 5,
+        "x": 0.5,
+        "y": 0.74,
+        "color": "#00E5FF"
+      }
+    ],
+    "layout": {
+      "margin_top": 0.1,
+      "margin_bottom": 0.5
+    }
+  }
+}

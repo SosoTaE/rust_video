@@ -1,0 +1,101 @@
+{
+  "audio": {
+    "seed": 437
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 63,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "luxury",
+    "title": "Failure is data, not a verdict"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "star",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "KEEP GOING",
+          "size": "xl",
+          "text": "Failure is data, not a verdict",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "Collect them on purpose",
+          "text": "Every no teaches you something",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "rejections to aim for monthly",
+          "type": "stat_counter",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "label": "Rejections collected: 7 of 10",
+          "type": "progress_bar",
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "items": [
+            "Name what happened",
+            "Find one lesson",
+            "Adjust and retry"
+          ],
+          "title": "After A Setback",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "text": "You are not behind. You are building.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for daily fuel",
+          "text": "Go collect a no",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "luxury"
+}

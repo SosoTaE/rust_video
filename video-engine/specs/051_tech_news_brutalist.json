@@ -1,0 +1,88 @@
+{
+  "audio": {
+    "seed": 353
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 51,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Where do old phones go?"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "E-WASTE",
+          "size": "xl",
+          "text": "Where do old phones go?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "of e-waste generated in 2022",
+          "suffix": " Mt",
+          "type": "stat_counter",
+          "value": 62
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "label": "Formally collected and recycled",
+          "type": "progress_bar",
+          "value": 0.22
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Plus copper, silver and cobalt",
+          "text": "Your junk drawer holds real gold",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Trade in old devices",
+            "Use certified recyclers",
+            "Repair before replacing"
+          ],
+          "title": "Do This Instead",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Clear out that drawer",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

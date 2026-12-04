@@ -1,0 +1,107 @@
+{
+  "audio": {
+    "seed": 276
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 40,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "landscape",
+    "style": "neon_synthwave",
+    "title": "Crispy chicken thighs, one pan"
+  },
+  "scenes": [
+    {
+      "duration": 2.1,
+      "layers": [
+        {
+          "name": "flame",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "WEEKNIGHT",
+          "size": "xl",
+          "text": "Crispy chicken thighs, one pan",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "items": [
+            "6 bone-in thighs",
+            "Lemon and garlic",
+            "Smoked paprika",
+            "Salt and pepper"
+          ],
+          "title": "You Need",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "oven, skin side up",
+          "suffix": "F",
+          "type": "stat_counter",
+          "value": 425
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "roast, no flipping",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "text": "Dry skin is crispy skin. Wet skin steams.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "internal temp for tender thighs",
+          "suffix": "F",
+          "type": "stat_counter",
+          "value": 175
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "sub": "Recipe in bio",
+          "text": "Save this dinner",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

@@ -1,0 +1,101 @@
+{
+  "audio": {
+    "seed": 570
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 82,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "Two worlds, one song"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "COLLAB",
+          "size": "xl",
+          "text": "Two worlds, one song",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "'Tidal Lines' out this Friday",
+          "text": "Sable Kid x Indigo Fern",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "R&B",
+              "value": 40
+            },
+            {
+              "label": "Folk",
+              "value": 35
+            },
+            {
+              "label": "House",
+              "value": 25
+            }
+          ],
+          "title": "The genre blend",
+          "type": "bar_chart",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "countries, recorded remotely",
+          "type": "stat_counter",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "text": "Pre-save to unlock the teaser",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Pre-save Tidal Lines",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

@@ -1,0 +1,83 @@
+{
+  "audio": {
+    "seed": 689
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 99,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "8 small-batch snacks, every month"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NEW BOX",
+          "size": "xl",
+          "text": "8 small-batch snacks, every month",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Chili mango crisps",
+            "Miso caramel popcorn",
+            "Sea salt rye crackers"
+          ],
+          "title": "In December's Box",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "per Crumb Club box, cancel anytime",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "label": "December boxes claimed",
+          "type": "progress_bar",
+          "value": 0.9
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Claim your box",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

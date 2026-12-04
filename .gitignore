@@ -1,0 +1,11 @@
+# Rust build output
+video-engine/target/
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Pre-fix milestone render (186 MB, over GitHub's 100 MB file limit; superseded by out/041_*)
+video-engine/milestones/m2/out/041_travel_retro_vhs.mp4
+
+# Scratch
+*.tmp

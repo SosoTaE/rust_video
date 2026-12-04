@@ -1,0 +1,118 @@
+{
+  "audio": {
+    "seed": 80
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 12,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "How much protein do you need?"
+  },
+  "scenes": [
+    {
+      "duration": 1.9,
+      "layers": [
+        {
+          "name": "dumbbell",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NUTRITION",
+          "size": "xl",
+          "text": "How much protein do you need?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "daily, to support muscle gain",
+          "suffix": "g/kg",
+          "type": "stat_counter",
+          "value": 1.6
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "60 kg",
+              "value": 96
+            },
+            {
+              "label": "75 kg",
+              "value": 120
+            },
+            {
+              "label": "90 kg",
+              "value": 144
+            }
+          ],
+          "title": "Daily protein by bodyweight",
+          "type": "bar_chart",
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "sub": "About 25-40 g per sitting",
+          "text": "Spread it over 3-4 meals",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "items": [
+            "Chicken breast",
+            "Greek yogurt",
+            "Lentils and tofu",
+            "Eggs and egg whites"
+          ],
+          "title": "Easy Sources",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "sub": "Shakes just fill the gaps",
+          "text": "Whole foods first, shakes second",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Screenshot your target",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

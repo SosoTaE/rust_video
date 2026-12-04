@@ -1,0 +1,99 @@
+{
+  "audio": {
+    "seed": 465
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 67,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Stop waiting for the perfect moment"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "star",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "START SMALL",
+          "size": "xl",
+          "text": "Stop waiting for the perfect moment",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.6,
+      "layers": [
+        {
+          "author": "Lao Tzu",
+          "text": "A journey of a thousand miles begins with a single step.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "text": "Action creates motivation, not the reverse",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.6,
+      "layers": [
+        {
+          "items": [
+            "Open the document",
+            "Lace up the shoes",
+            "Send the email"
+          ],
+          "title": "Your First Step",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "label": "Week 1 of 4 done",
+          "type": "progress_bar",
+          "value": 0.25
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "text": "Started beats perfect, every time",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "sub": "Follow for daily fuel",
+          "text": "Take one step now",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

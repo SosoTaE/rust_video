@@ -1,0 +1,98 @@
+{
+  "audio": {
+    "seed": 101
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 15,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Do you really need 10,000 steps?"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "kicker": "DAILY STEPS",
+          "size": "xl",
+          "text": "Do you really need 10,000 steps?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "From a 1960s Japanese pedometer",
+          "text": "10,000 started as a marketing number",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "steps per day, added weekly",
+          "prefix": "+",
+          "type": "stat_counter",
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "items": [
+            "Walk during phone calls",
+            "Park at the far end",
+            "10 minutes after meals",
+            "Take the stairs"
+          ],
+          "title": "Sneak In Steps",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "label": "Daily goal: 6,000 of 8,000",
+          "type": "progress_bar",
+          "value": 0.75
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "text": "A short walk beats a skipped workout.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Take a walk now",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

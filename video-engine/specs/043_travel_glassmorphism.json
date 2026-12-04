@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 297
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 43,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "Get lost in the medina on purpose"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "plane",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "MARRAKECH",
+          "size": "xl",
+          "text": "Get lost in the medina on purpose",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Jemaa el-Fnaa at dusk",
+            "Majorelle Garden",
+            "A traditional hammam"
+          ],
+          "title": "Don't Miss",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "around when the city was founded",
+          "type": "stat_counter",
+          "value": 1070
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "year the medina joined UNESCO",
+          "type": "stat_counter",
+          "value": 1985
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "It's part of the souk experience",
+          "text": "Haggle with a smile",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Plan your Morocco trip",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

@@ -1,0 +1,108 @@
+{
+  "audio": {
+    "seed": 59
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 9,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "luxury",
+    "title": "Six bedrooms, one infinity pool"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "house",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LUXURY",
+          "size": "xl",
+          "text": "Six bedrooms, one infinity pool",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "square feet under roof",
+          "type": "stat_counter",
+          "value": 6200
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "items": [
+            "Infinity pool and spa",
+            "Wine cellar, 800 bottles",
+            "Outdoor kitchen",
+            "Home theater"
+          ],
+          "title": "Entertain Here",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Canyon views from every terrace",
+          "text": "Gated, on a hilltop acre",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "bedrooms, 7 baths",
+          "suffix": " BD",
+          "type": "stat_counter",
+          "value": 6
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "asking price",
+          "prefix": "$",
+          "suffix": "M",
+          "type": "stat_counter",
+          "value": 2.4
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "sub": "Qualified buyers only",
+          "text": "Book a private showing",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "luxury"
+}

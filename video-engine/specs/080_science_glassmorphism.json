@@ -1,0 +1,95 @@
+{
+  "audio": {
+    "seed": 556
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 80,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "landscape",
+    "style": "glassmorphism",
+    "title": "The animal that survived open space"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "TINY BUT TOUGH",
+          "size": "xl",
+          "text": "The animal that survived open space",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "long, the size of most tardigrades",
+          "suffix": " mm",
+          "type": "stat_counter",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Vacuum of space",
+            "Near absolute zero",
+            "Years without water",
+            "Intense radiation"
+          ],
+          "title": "It Can Survive",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "A state called cryptobiosis",
+          "text": "It dries out and shuts down",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "year tardigrades survived open space",
+          "type": "stat_counter",
+          "value": 2007
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "New facts daily",
+          "text": "Follow for weird animals",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

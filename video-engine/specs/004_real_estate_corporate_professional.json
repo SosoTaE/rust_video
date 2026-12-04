@@ -1,0 +1,106 @@
+{
+  "audio": {
+    "seed": 24
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 4,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "Wake up above the waves"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "house",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "OCEANFRONT",
+          "size": "xl",
+          "text": "Wake up above the waves",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "floor, direct ocean view",
+          "suffix": "th",
+          "type": "stat_counter",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "items": [
+            "Infinity-edge pool",
+            "Private beach access",
+            "Owner's lounge and gym"
+          ],
+          "title": "Amenities",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Sunrise from bed, sunset from the tub",
+          "text": "Floor-to-ceiling glass, wraparound balcony",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "label": "Pre-construction units sold",
+          "type": "progress_bar",
+          "value": 0.82
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "starting price",
+          "prefix": "$",
+          "suffix": "M",
+          "type": "stat_counter",
+          "value": 1.1
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Reserve your unit",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

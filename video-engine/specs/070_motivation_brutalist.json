@@ -1,0 +1,97 @@
+{
+  "audio": {
+    "seed": 486
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 70,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "landscape",
+    "style": "brutalist",
+    "title": "Someday isn't on the calendar"
+  },
+  "scenes": [
+    {
+      "duration": 1.9,
+      "layers": [
+        {
+          "kicker": "TODAY COUNTS",
+          "size": "xl",
+          "text": "Someday isn't on the calendar",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "author": "Seneca",
+          "text": "Begin at once to live, and count each separate day as a separate life.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "weeks in an 80-year life",
+          "type": "stat_counter",
+          "value": 4174
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "label": "At 30, weeks already lived",
+          "type": "progress_bar",
+          "value": 0.375
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "Because it's one of the few",
+          "text": "Spend this week like it matters",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "items": [
+            "One meaningful task",
+            "One real conversation",
+            "One hour unplugged"
+          ],
+          "title": "Make It Count",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Start today, not someday",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

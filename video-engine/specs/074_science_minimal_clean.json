@@ -1,0 +1,92 @@
+{
+  "audio": {
+    "seed": 514
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 74,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "This animal has three hearts"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "OCEAN FACT",
+          "size": "xl",
+          "text": "This animal has three hearts",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "hearts: two for gills, one body",
+          "type": "stat_counter",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Copper-based hemocyanin carries its oxygen",
+          "text": "An octopus has blue blood",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "label": "Share of neurons in its arms",
+          "type": "progress_bar",
+          "value": 0.67
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Change color in a flash",
+            "Squeeze through tiny gaps",
+            "Taste with its suckers"
+          ],
+          "title": "It Can Also",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "Follow for daily facts",
+          "text": "Share this with a friend",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

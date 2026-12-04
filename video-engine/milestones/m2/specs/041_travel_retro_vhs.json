@@ -1,0 +1,77 @@
+{
+  "audio": {
+    "seed": 283
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 41,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "A city carved into rose rock"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "PETRA, JORDAN",
+          "size": "xl",
+          "text": "A city carved into rose rock",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Around 2,000 years ago",
+          "text": "Carved by the Nabataeans",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "year rediscovered by Western explorers",
+          "type": "stat_counter",
+          "value": 1812
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Walk the Siq at opening",
+            "Climb to the Monastery",
+            "Stay for Petra by Night"
+          ],
+          "title": "Plan Your Visit",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Add it to your list",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

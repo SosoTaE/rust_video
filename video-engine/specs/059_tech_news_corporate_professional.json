@@ -1,0 +1,105 @@
+{
+  "audio": {
+    "seed": 409
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 59,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "This phone folds three ways"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LAUNCH DAY",
+          "size": "xl",
+          "text": "This phone folds three ways",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Phone, mini tablet, full tablet",
+          "text": "Meet the Arcwave Trio",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "screen, fully unfolded",
+          "suffix": " in",
+          "type": "stat_counter",
+          "value": 10.2
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "items": [
+            "5,400 mAh battery",
+            "Titanium hinges",
+            "Under 300 grams"
+          ],
+          "title": "Specs",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "label": "Launch batch already reserved",
+          "type": "progress_bar",
+          "value": 0.68
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "launch price",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 1999
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Reserve before it sells out",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

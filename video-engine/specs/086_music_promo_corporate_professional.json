@@ -1,0 +1,94 @@
+{
+  "audio": {
+    "seed": 598
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 86,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "One take. No cuts. Watch closely."
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "PREMIERE",
+          "size": "xl",
+          "text": "One take. No cuts. Watch closely.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Kilo Avenue, shot in one take",
+          "text": "'Concrete Bloom' video out now",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "attempts to nail the shot",
+          "type": "stat_counter",
+          "value": 47
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "A hidden album date",
+            "Three surprise cameos",
+            "One reversed verse"
+          ],
+          "title": "Spot The Details",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "of nonstop choreography",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 3.8
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Watch the full video",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

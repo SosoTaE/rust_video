@@ -1,0 +1,91 @@
+{
+  "audio": {
+    "seed": 423
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 61,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "Motivation fades. Systems don't."
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "star",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "DISCIPLINE",
+          "size": "xl",
+          "text": "Motivation fades. Systems don't.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "text": "Build the system, not the mood",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "days, on average, to automatic",
+          "type": "stat_counter",
+          "value": 66
+        }
+      ]
+    },
+    {
+      "duration": 4.1,
+      "layers": [
+        {
+          "items": [
+            "Same time every day",
+            "Prep the night before",
+            "Never miss twice"
+          ],
+          "title": "Make It Automatic",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.1,
+      "layers": [
+        {
+          "sub": "Those reps count double",
+          "text": "Show up on the bad days too",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for daily fuel",
+          "text": "Set your habit time",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

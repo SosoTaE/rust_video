@@ -1,0 +1,100 @@
+{
+  "audio": {
+    "seed": 290
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 42,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Hike the W Trek in 5 days"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "kicker": "PATAGONIA",
+          "size": "xl",
+          "text": "Hike the W Trek in 5 days",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "total distance, roughly",
+          "suffix": " km",
+          "type": "stat_counter",
+          "value": 80
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "items": [
+            "Four seasons in a day",
+            "Fierce, gusty winds",
+            "Waterproof layers",
+            "Trekking poles"
+          ],
+          "title": "Pack For",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Torres del Paine, Chile",
+          "text": "Base of the Towers at sunrise",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "nights in refugios or camps",
+          "type": "stat_counter",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Peak season is December to February",
+          "text": "Book refugios months ahead",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this trek",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

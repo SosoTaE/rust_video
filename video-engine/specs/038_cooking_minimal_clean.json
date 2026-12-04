@@ -1,0 +1,111 @@
+{
+  "audio": {
+    "seed": 262
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 38,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "Steakhouse crust in your own kitchen"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "flame",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "STEAK NIGHT",
+          "size": "xl",
+          "text": "Steakhouse crust in your own kitchen",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Pat completely dry",
+            "Salt 40 minutes ahead",
+            "Ripping-hot cast iron"
+          ],
+          "title": "Before It Hits",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Rare",
+              "value": 120
+            },
+            {
+              "label": "Med-rare",
+              "value": 130
+            },
+            {
+              "label": "Medium",
+              "value": 140
+            },
+            {
+              "label": "Med-well",
+              "value": 150
+            }
+          ],
+          "title": "Pull temp by doneness",
+          "type": "bar_chart",
+          "unit": "F"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Temp rises about 5F while resting",
+          "text": "Flip every minute for even color",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "rest before slicing",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save for steak night",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

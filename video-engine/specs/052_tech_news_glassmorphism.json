@@ -1,0 +1,115 @@
+{
+  "audio": {
+    "seed": 360
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 52,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "Internet from 550 km up"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "SPACE TECH",
+          "size": "xl",
+          "text": "Internet from 550 km up",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Thousands now circle in low orbit",
+          "text": "Many low satellites beat one high one",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Low orbit",
+              "value": 550
+            },
+            {
+              "label": "GPS",
+              "value": 20200
+            },
+            {
+              "label": "Geo",
+              "value": 35786
+            }
+          ],
+          "title": "Orbit altitude",
+          "type": "bar_chart",
+          "unit": "km"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Geo sat",
+              "value": 600
+            },
+            {
+              "label": "Low orbit",
+              "value": 40
+            },
+            {
+              "label": "Fiber",
+              "value": 10
+            }
+          ],
+          "title": "Typical round-trip latency",
+          "type": "bar_chart",
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Good enough for video calls and gaming",
+          "text": "Closer orbit, faster response",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "New posts weekly",
+          "text": "Follow for space tech",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

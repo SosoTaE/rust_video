@@ -1,0 +1,110 @@
+{
+  "audio": {
+    "seed": 346
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 50,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "landscape",
+    "style": "corporate_professional",
+    "title": "Seven hills, one perfect weekend"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "plane",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LISBON",
+          "size": "xl",
+          "text": "Seven hills, one perfect weekend",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.0,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "hills, so pack good shoes",
+          "type": "stat_counter",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "items": [
+            "Tram 28 through Alfama",
+            "Custard tarts in Belem",
+            "Sunset at a miradouro"
+          ],
+          "title": "48-Hour Plan",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Jan",
+              "value": 59
+            },
+            {
+              "label": "Apr",
+              "value": 68
+            },
+            {
+              "label": "Jul",
+              "value": 82
+            },
+            {
+              "label": "Oct",
+              "value": 73
+            }
+          ],
+          "title": "Average high by month",
+          "type": "bar_chart",
+          "unit": "F"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "Baixa's grid was designed to withstand quakes",
+          "text": "Rebuilt after the 1755 earthquake",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Book a spring weekend",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

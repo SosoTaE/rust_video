@@ -1,0 +1,95 @@
+{
+  "audio": {
+    "seed": 682
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 98,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "One pan for the next century"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "MADE TO LAST",
+          "size": "xl",
+          "text": "One pan for the next century",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Machined smooth surface",
+            "Pre-seasoned 3 times",
+            "Cast in Ohio"
+          ],
+          "title": "Why It's Different",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "10-inch skillet, lighter than most",
+          "suffix": " lb",
+          "type": "stat_counter",
+          "value": 5.1
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Harth Cookware No. 10",
+          "text": "Oven, grill, campfire. Done.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "launch price",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 95
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Shop the skillet",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

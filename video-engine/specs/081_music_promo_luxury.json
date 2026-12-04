@@ -1,0 +1,102 @@
+{
+  "audio": {
+    "seed": 563
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 81,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "luxury",
+    "title": "Hear the album before anyone else"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LIVE TONIGHT",
+          "size": "xl",
+          "text": "Hear the album before anyone else",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Streaming live on our channel",
+          "text": "Orion Bay listening party, 8 PM ET",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "unreleased tracks, front to back",
+          "type": "stat_counter",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "items": [
+            "Full album playback",
+            "Live Q&A with the band",
+            "Surprise acoustic set"
+          ],
+          "title": "Tonight",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "author": "Orion Bay",
+          "text": "We want you in the room with us.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "label": "RSVP spots filled",
+          "type": "progress_bar",
+          "value": 0.88
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "RSVP before it fills",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "luxury"
+}

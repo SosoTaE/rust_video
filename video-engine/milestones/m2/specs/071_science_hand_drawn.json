@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 493
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 71,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "Lightning is hotter than the Sun"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "WEATHER FACT",
+          "size": "xl",
+          "text": "Lightning is hotter than the Sun",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Lightning",
+              "value": 50000
+            },
+            {
+              "label": "Sun",
+              "value": 10000
+            },
+            {
+              "label": "Lava",
+              "value": 2000
+            }
+          ],
+          "title": "Peak temperature",
+          "type": "bar_chart",
+          "unit": "F"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "hotter than the Sun's surface",
+          "suffix": "x",
+          "type": "stat_counter",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Heated in a few millionths of a second",
+          "text": "Thunder is air expanding explosively",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for daily facts",
+          "text": "Share before the next storm",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

@@ -1,0 +1,106 @@
+{
+  "audio": {
+    "seed": 213
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 31,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "Breakfast ready in 10 seconds"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "flame",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "MEAL PREP",
+          "size": "xl",
+          "text": "Breakfast ready in 10 seconds",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Oats",
+              "value": 0.5
+            },
+            {
+              "label": "Milk",
+              "value": 0.5
+            },
+            {
+              "label": "Yogurt",
+              "value": 0.25
+            }
+          ],
+          "title": "Overnight oats base",
+          "type": "bar_chart",
+          "unit": "cup"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Berries and honey",
+            "Peanut butter, banana",
+            "Apple and cinnamon"
+          ],
+          "title": "Topping Ideas",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Add 1 tbsp chia for thickness",
+          "text": "Mix tonight, grab and go",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "days it keeps refrigerated",
+          "type": "stat_counter",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Prep five jars Sunday",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

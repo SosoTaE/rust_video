@@ -1,0 +1,94 @@
+{
+  "audio": {
+    "seed": 633
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 91,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "Protein that tastes like dessert"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NEW FLAVOR",
+          "size": "xl",
+          "text": "Protein that tastes like dessert",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Now in stores and online",
+          "text": "Field Fuel Salted Cacao Crunch",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "plant protein per scoop",
+          "suffix": " g",
+          "type": "stat_counter",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Pea and pumpkin seed",
+            "Real cacao",
+            "No added sugar"
+          ],
+          "title": "Made With",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "servings per bag",
+          "type": "stat_counter",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Grab the new flavor",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

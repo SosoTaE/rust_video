@@ -1,0 +1,92 @@
+{
+  "audio": {
+    "seed": 416
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 60,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "landscape",
+    "style": "retro_vhs",
+    "title": "One cable to charge everything"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "STANDARDS",
+          "size": "xl",
+          "text": "One cable to charge everything",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "The EU requires it on new phones",
+          "text": "USB-C is the universal port now",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "max power with USB PD 3.1",
+          "suffix": " W",
+          "type": "stat_counter",
+          "value": 240
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "USB 2.0",
+              "value": 0.48
+            },
+            {
+              "label": "USB 3.2",
+              "value": 20
+            },
+            {
+              "label": "USB4",
+              "value": 40
+            },
+            {
+              "label": "USB4 v2",
+              "value": 80
+            }
+          ],
+          "title": "Max data rate",
+          "type": "bar_chart",
+          "unit": "Gbps"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Check your cable specs",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

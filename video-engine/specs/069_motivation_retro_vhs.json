@@ -1,0 +1,75 @@
+{
+  "audio": {
+    "seed": 479
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 69,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "Stop announcing. Start doing."
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "LESS TALK",
+          "size": "xl",
+          "text": "Stop announcing. Start doing.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "author": "Benjamin Franklin",
+          "text": "Well done is better than well said.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Ship it unannounced",
+            "Let results talk",
+            "Track it privately"
+          ],
+          "title": "Quiet Progress",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "text": "Your results will do the talking",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for daily fuel",
+          "text": "Work in silence today",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

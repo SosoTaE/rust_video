@@ -1,0 +1,111 @@
+{
+  "audio": {
+    "seed": 255
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 37,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "The jammy egg timer chart"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "flame",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "BREAKFAST",
+          "size": "xl",
+          "text": "The jammy egg timer chart",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Runny",
+              "value": 6
+            },
+            {
+              "label": "Jammy",
+              "value": 7
+            },
+            {
+              "label": "Firm",
+              "value": 9
+            },
+            {
+              "label": "Hard",
+              "value": 12
+            }
+          ],
+          "title": "Minutes in boiling water",
+          "type": "bar_chart",
+          "unit": "min"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Peels easier than starting cold",
+          "text": "Lower eggs into boiling water",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "ice bath, then peel",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Ramen",
+            "Avocado toast",
+            "Grain bowls"
+          ],
+          "title": "Serve It On",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this egg chart",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

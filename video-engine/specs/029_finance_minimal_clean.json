@@ -1,0 +1,106 @@
+{
+  "audio": {
+    "seed": 199
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 29,
+    "niche": "finance",
+    "niche_label": "Personal Finance Tip",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "$200 a month, 30 years later"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "coin",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "COMPOUNDING",
+          "size": "xl",
+          "text": "$200 a month, 30 years later",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "invested every month",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 200
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "10 yrs",
+              "value": 34.6
+            },
+            {
+              "label": "20 yrs",
+              "value": 104.2
+            },
+            {
+              "label": "30 yrs",
+              "value": 244.0
+            }
+          ],
+          "title": "Balance at 7%, in $K",
+          "type": "bar_chart",
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "is all you put in",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Assumes 7% average return, not guaranteed",
+          "text": "The other $172K is growth",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Automate it this payday",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

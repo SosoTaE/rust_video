@@ -1,0 +1,90 @@
+{
+  "audio": {
+    "seed": 206
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 30,
+    "niche": "finance",
+    "niche_label": "Personal Finance Tip",
+    "orientation": "landscape",
+    "style": "kinetic_typography",
+    "title": "Build your safety net first"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "MONEY BASICS",
+          "size": "xl",
+          "text": "Build your safety net first",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Before investing a single dollar",
+          "text": "Save 3-6 months of expenses",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "1 month",
+              "value": 3000
+            },
+            {
+              "label": "3 months",
+              "value": 9000
+            },
+            {
+              "label": "6 months",
+              "value": 18000
+            }
+          ],
+          "title": "Target at $3K/month costs",
+          "type": "bar_chart",
+          "unit": "$"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "High-yield savings",
+            "Separate from checking",
+            "Not in the stock market"
+          ],
+          "title": "Where To Keep It",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Open a separate account",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

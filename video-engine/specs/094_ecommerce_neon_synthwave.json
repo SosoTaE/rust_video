@@ -1,0 +1,114 @@
+{
+  "audio": {
+    "seed": 654
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 94,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Cafe-level coffee from your counter"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "PRE-ORDER",
+          "size": "xl",
+          "text": "Cafe-level coffee from your counter",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "sub": "Precision burr grinder",
+          "text": "Meet the Grindwell Flat 64",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "settings, espresso to cold brew",
+          "type": "stat_counter",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "duration": 3.6,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Espresso",
+              "value": 12
+            },
+            {
+              "label": "Pour-over",
+              "value": 9
+            },
+            {
+              "label": "Press",
+              "value": 7
+            }
+          ],
+          "title": "Grind time, 18 g dose",
+          "type": "bar_chart",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "duration": 3.6,
+      "layers": [
+        {
+          "sub": "Under 70 dB while grinding",
+          "text": "Quiet enough for 6 AM",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "early-bird price",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 249
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Pre-order yours",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

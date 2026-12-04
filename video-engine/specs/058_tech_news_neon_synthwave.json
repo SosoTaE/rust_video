@@ -1,0 +1,104 @@
+{
+  "audio": {
+    "seed": 402
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 58,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Billions of switches in your pocket"
+  },
+  "scenes": [
+    {
+      "duration": 1.9,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "CHIPS",
+          "size": "xl",
+          "text": "Billions of switches in your pocket",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "transistors on the first CPU, 1971",
+          "type": "stat_counter",
+          "value": 2300
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "sub": "The trend called Moore's law",
+          "text": "Doubling roughly every two years",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "in a modern phone chip",
+          "suffix": "B+",
+          "type": "stat_counter",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "sub": "So chips are going vertical",
+          "text": "Now nearing atomic-scale limits",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "items": [
+            "3D chip stacking",
+            "Chiplet designs",
+            "Gate-all-around transistors"
+          ],
+          "title": "What's Next",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "sub": "New posts weekly",
+          "text": "Follow for chip explainers",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

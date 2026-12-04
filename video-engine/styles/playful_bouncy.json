@@ -1,0 +1,47 @@
+{
+  "name": "playful_bouncy",
+  "label": "Playful Bouncy",
+  "description": "Cream polka-dot page, Cooper Black with a sunny drop shadow, saturated pink/yellow/teal shapes springing in, numbered bubble bullets, bouncy pills and confetti.",
+  "suits": ["cooking", "ecommerce", "fitness", "motivation", "science"],
+  "palette": {
+    "bg": "#FFF4E0", "bg2": "#FFFFFF", "surface": "#FFFFFF",
+    "text": "#1B1B3A", "muted": "#454566",
+    "accent": "#FF3D7F", "accent2": "#FFB800", "accent3": "#00B39F", "on_accent": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": ["COOPBL.TTF", "ARLRDBD.TTF", "DejaVuSans-Bold.ttf"],
+    "body": ["ARLRDBD.TTF", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"],
+    "accent": ["ARLRDBD.TTF", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"]
+  },
+  "type": {
+    "heading_size": 124, "body_size": 46, "kicker_size": 32, "stat_size": 290,
+    "heading_tracking": 0.0, "kicker_tracking": 0.08, "line_height": 1.04,
+    "align": "center", "heading_color": "text",
+    "shadow": { "color": "#FFB800", "dx": 7, "dy": 9, "blur": 0.5 }
+  },
+  "layout": { "margin_x": 0.09, "margin_y": 0.13, "gap": 56, "valign": "center" },
+  "motion": {
+    "enter": "pop", "split": "words", "easing": "spring", "duration": 0.75,
+    "stagger": 0.09, "block_stagger": 0.3, "start": 0.12, "exit": "pop_out", "exit_duration": 0.25, "ambient": "wobble"
+  },
+  "transition": { "type": "wipe", "dir": "up", "duration": 0.5, "easing": "ease_in_out", "color": "accent2" },
+  "card": { "kind": "solid", "radius": 40, "padding": 50, "color": "#FFFFFF", "border": "#1B1B3A", "border_width": 4, "shadow": true },
+  "decor": { "kicker": "pill", "underline": "none", "bullet": "dot_num", "button": "pill", "cta_confetti": true },
+  "background": [
+    { "type": "pattern", "pattern": "dots", "color": "#1B1B3A@0.07", "spacing": 56, "thickness": 4 }
+  ],
+  "scene_decor": [
+    { "type": "shape", "shape": "blob", "r": 120, "x": 0.06, "y": 0.1, "color": "accent2", "enter": {"type": "pop", "at": 0.05, "easing": "spring"}, "ambient": "wobble" },
+    { "type": "shape", "shape": "circle", "r": 46, "x": 0.9, "y": 0.06, "color": "accent3", "enter": {"type": "pop", "at": 0.15, "easing": "bounce"}, "ambient": "float" },
+    { "type": "shape", "shape": "star", "r": 54, "x": 0.88, "y": 0.9, "color": "accent", "enter": {"type": "spin", "at": 0.25, "easing": "back_out"}, "ambient": "spin" },
+    { "type": "shape", "shape": "triangle", "r": 40, "x": 0.1, "y": 0.92, "color": "accent3", "rotation": 15, "enter": {"type": "pop", "at": 0.3, "easing": "spring"}, "ambient": "wobble" },
+    { "type": "shape", "shape": "squiggle", "w": 160, "h": 34, "x": 0.5, "y": 0.955, "stroke": "accent", "stroke_width": 9, "enter": {"type": "pop", "at": 0.35, "easing": "spring"} }
+  ],
+  "music": {
+    "bpm": 122, "root": 65, "scale": "major", "progressions": [[1, 5, 6, 4], [4, 5, 3, 6], [1, 4, 5, 4]],
+    "kick": "x...x...x...x...", "snare": "....x.......x...", "hat": "..x...x...x.x.x.", "swing": 0.12,
+    "bass_wave": "square", "bass_pattern": "x..x..x.x..x..x.", "bass_cutoff": 900,
+    "pad": "none", "lead": "bell", "lead_pattern": "x.x.x.xxx.x.x.x.", "lead_level": 0.15, "lead_octave": 5,
+    "sfx": "whoosh", "level": 0.82
+  }
+}

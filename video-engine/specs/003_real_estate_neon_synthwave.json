@@ -1,0 +1,108 @@
+{
+  "audio": {
+    "seed": 17
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 3,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Own for less than rent?"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "house",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "PRICE DROP",
+          "size": "xl",
+          "text": "Own for less than rent?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "now asking, down $20K",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 289
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "3 bed, 2 bath",
+            "Fenced backyard",
+            "New roof in 2024"
+          ],
+          "title": "Highlights",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Mortgage",
+              "value": 1890
+            },
+            {
+              "label": "2BR rent",
+              "value": 1950
+            },
+            {
+              "label": "3BR rent",
+              "value": 2350
+            }
+          ],
+          "title": "Monthly cost comparison",
+          "type": "bar_chart",
+          "unit": "$"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "Quiet cul-de-sac, two-car garage",
+          "text": "Walk to Maple Grove Elementary",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Get pre-approved first",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

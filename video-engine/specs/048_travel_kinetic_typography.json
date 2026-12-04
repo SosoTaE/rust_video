@@ -1,0 +1,78 @@
+{
+  "audio": {
+    "seed": 332
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 48,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "Chase the northern lights this winter"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "ICELAND",
+          "size": "xl",
+          "text": "Chase the northern lights this winter",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "September to March",
+            "Drive away from city lights",
+            "Check the aurora forecast"
+          ],
+          "title": "Best Viewing Tips",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "without daylight in late December",
+          "suffix": " h",
+          "type": "stat_counter",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Naturally heated by volcanic activity",
+          "text": "Then soak in a geothermal pool",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Plan your aurora trip",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

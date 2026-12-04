@@ -1,0 +1,96 @@
+{
+  "audio": {
+    "seed": 45
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 7,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "Brand-new townhomes, zero yard work"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "house",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NEW BUILD",
+          "size": "xl",
+          "text": "Brand-new townhomes, zero yard work",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Quartz countertops",
+            "Two-car garage",
+            "Solar-ready roof"
+          ],
+          "title": "Every Home Gets",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "bedrooms, 2.5 baths",
+          "suffix": " BD",
+          "type": "stat_counter",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Weekends are yours again",
+          "text": "HOA covers lawn, snow and exterior",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "starting price",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 429
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Open daily 10-5",
+          "text": "Tour the model home",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

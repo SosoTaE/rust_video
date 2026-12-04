@@ -1,0 +1,175 @@
+{
+  "name": "luxury",
+  "label": "Luxury",
+  "description": "Black and gold: Bodoni headlines in a gold gradient, Copperplate small caps between hairlines, thin gold frames, drifting gold dust, slow fades and dips to black, strings and bells.",
+  "suits": [
+    "real_estate",
+    "ecommerce",
+    "travel",
+    "music_promo"
+  ],
+  "palette": {
+    "bg": "#0A0A0A",
+    "bg2": "#141210",
+    "surface": "#121110",
+    "text": "#F5EFE0",
+    "muted": "#B3A98F",
+    "accent": "#D4AF37",
+    "accent2": "#7A5E1C",
+    "accent3": "#F7E7A1",
+    "on_accent": "#0A0A0A"
+  },
+  "fonts": {
+    "heading": [
+      "BOD_R.TTF",
+      "GARA.TTF",
+      "DejaVuSerif.ttf"
+    ],
+    "body": [
+      "GARA.TTF",
+      "BOD_R.TTF",
+      "DejaVuSerif.ttf"
+    ],
+    "accent": [
+      "COPRGTL.TTF",
+      "GARA.TTF",
+      "DejaVuSerif.ttf"
+    ]
+  },
+  "type": {
+    "heading_size": 116,
+    "body_size": 46,
+    "kicker_size": 28,
+    "stat_size": 250,
+    "heading_tracking": 0.01,
+    "kicker_tracking": 0.45,
+    "line_height": 1.12,
+    "align": "center",
+    "heading_fill": [
+      "#F7E7A1",
+      "#D9B451",
+      "#9C7A26"
+    ]
+  },
+  "layout": {
+    "margin_x": 0.12,
+    "margin_y": 0.16,
+    "gap": 76,
+    "valign": "center"
+  },
+  "motion": {
+    "enter": "fade_up",
+    "split": "lines",
+    "easing": "ease_in_out_sine",
+    "duration": 0.95,
+    "stagger": 0.16,
+    "block_stagger": 0.3,
+    "start": 0.1,
+    "exit": "fade",
+    "exit_duration": 0.6,
+    "ambient": "none",
+    "count_duration": 2.0
+  },
+  "transition": {
+    "type": "flash",
+    "duration": 0.7,
+    "easing": "ease_in_out_sine",
+    "color": "#000000"
+  },
+  "card": {
+    "kind": "outline",
+    "radius": 0,
+    "padding": 64,
+    "border": "accent@0.8",
+    "border_width": 1.5,
+    "apply_to": [
+      "stat_counter",
+      "quote",
+      "bullet_list",
+      "bar_chart",
+      "progress_bar"
+    ]
+  },
+  "decor": {
+    "kicker": "lines",
+    "underline": "rule",
+    "bullet": "diamond",
+    "button": "outline"
+  },
+  "background": [
+    {
+      "type": "gradient",
+      "kind": "radial",
+      "colors": [
+        "#1E1A12",
+        "#0A0A0A"
+      ],
+      "center": [
+        0.5,
+        0.45
+      ],
+      "radius": 0.7
+    },
+    {
+      "type": "particles",
+      "kind": "dot",
+      "count": 45,
+      "size": [
+        2,
+        5
+      ],
+      "speed": 14,
+      "angle": -90,
+      "spread": 40,
+      "colors": [
+        "#D4AF37@0.7",
+        "#F7E7A1@0.5"
+      ],
+      "twinkle": 0.7,
+      "seed": 5
+    }
+  ],
+  "overlay": [
+    {
+      "type": "shape",
+      "shape": "frame",
+      "inset": 40,
+      "stroke": "#D4AF37@0.55",
+      "stroke_width": 1.5
+    }
+  ],
+  "music": {
+    "bpm": 72,
+    "root": 55,
+    "scale": "minor",
+    "progressions": [
+      [
+        1,
+        6,
+        3,
+        7
+      ],
+      [
+        1,
+        4,
+        6,
+        5
+      ]
+    ],
+    "kick": "x...............",
+    "snare": "",
+    "hat": "....x.......x...",
+    "bass_wave": "sine",
+    "bass_pattern": "x.......x.......",
+    "bass_cutoff": 300,
+    "pad": "saw",
+    "pad_level": 0.42,
+    "pad_cutoff": 1100,
+    "lead": "bell",
+    "lead_pattern": "x.......x...x...",
+    "lead_level": 0.14,
+    "lead_octave": 5,
+    "sfx": "whoosh",
+    "level": 0.75
+  }
+}

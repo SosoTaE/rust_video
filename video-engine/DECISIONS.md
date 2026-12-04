@@ -1,0 +1,198 @@
+# Design decisions
+
+This file records why the engine is built the way it is. Where a decision came from a bug we hit,
+that bug is named. QA.md has the per-video detail.
+
+## Dependencies
+
+| Crate | Why |
+|---|---|
+| tiny-skia 0.11 | 2D rasteriser: paths, gradients, patterns, AA strokes. All drawing goes through it or our own blitter. |
+| fontdue 0.9 | Glyph rasterisation and metrics (kerning, line metrics). Chosen over cosmic-text, see below. |
+| image 0.25 (`png`, `jpeg` features only) | Load optional image layers and write thumbnails and contact sheets. With default features it pulls in about 20 codecs, so they are off. |
+| serde / serde_json | Spec and style parsing. |
+| rayon | Frames render in parallel within a video. |
+| hound | Writes the synthesized WAV. |
+| clap | CLI. |
+| anyhow | Errors with context chains. Spec errors read like `scene 3 layer 2 (bullet_list): ...`. |
+
+**No other crates.** Batch concurrency uses `std::thread` with an `AtomicUsize` work index. The writer
+pipe uses `std::sync::mpsc::sync_channel`. Hashing and RNG are small integer hashes (`effects::hash01`).
+
+### fontdue instead of cosmic-text
+Every string we set is a short, single-script marketing line. cosmic-text's shaping, bidi and
+font-fallback machinery would cost compile time and complexity and buy nothing here. fontdue
+gives glyph bitmaps, advances and kerning pairs, which is everything our layout needs. We wrote
+our own word wrap, line balancing (binary search on width so lines come out even, not one long
+line plus an orphan), tracking, and auto-fit. **Trade-off:** no ligatures, no complex scripts, and no
+per-glyph font fallback. `text::sanitize` replaces glyphs the font lacks with ASCII look-alikes
+(curly quotes, dashes, ellipsis, bullets, →). Anything without a look-alike becomes '?', and the compiler warns
+(`font has no glyph ...`).
+
+### System fonts, located by filename
+Windows has no `fc-list`. We index font *filenames* in the known font directories, and styles list
+filename candidates (`segoeuil.ttf`, then `DejaVuSans-ExtraLight.ttf`, then ...). This is deterministic. A
+family-name lookup would need to parse every font's `name` table on each run. Linux additionally
+tries `fc-match`. See assets/fonts/LICENSES.md.
+
+## Architecture: compile, then render read-only
+
+`spec.json` is compiled once into a `Plan`, a tree of `Node`s per scene plus a background and an overlay.
+Compilation does all the expensive and fallible work:
+
+- **validation**: unknown fields get "did you mean" suggestions, and keyframes must be sorted
+- **style merging** with overrides
+- **text layout and rasterisation**: every word, line or char becomes a premultiplied sprite
+- **auto-layout of semantic blocks**
+- **static baking**: runs of static nodes are rendered once and cropped to their alpha bounds
+
+After that, `render_frame(f)` is a pure function of the frame index and only reads the plan. That is what
+makes per-frame rayon parallelism trivial, and it means a frame can be previewed in isolation
+(`preview --frames 0,45,90`) with exactly what the encoder would see.
+
+### Semantic layers first, primitives second
+An LLM writes `{"type":"stat_counter","value":849000,"prefix":"$","label":"..."}`, not 40 keyframes.
+Semantic blocks (headline, paragraph, bullet_list, stat_counter, quote, cta, bar_chart, progress_bar,
+icon, badge, spacer) have no x/y. They are stacked by the layout engine inside the style's safe area,
+and it auto-shrinks them (up to 6 tries, ×0.9) until the stack fits. Their look (card, bullets,
+button, kicker, underline, enter animation, stagger) comes entirely from the style. That is why one
+content script renders convincingly in 10 styles. Primitives (solid, gradient, shape, text, image,
+particles, pattern, timecode) take explicit `x`/`y` and `keyframes` for when full control is needed.
+Any layer can carry `keyframes`, `enter`, `exit` and `ambient` overrides.
+
+### Units
+- **Canvas percentages for edge-tied geometry.** Shape `w`/`h`/`r` also accept `"26%"`. A floor band defined in
+  units (1400u tall) covered synthwave's sun in landscape, because units follow the short side.
+- **`landscape` block in style presets.** Deep-merged over the preset when w > h, before spec overrides. Used where
+  a composition genuinely differs between orientations (synthwave: smaller, lower sun; content safe area).
+- `x`, `y`: fractions of the canvas, measured to the layer's centre (anchor). This is resolution-independent and survives the portrait/landscape switch.
+- sizes, radii, offsets: **units**, where 1u = min(w, h)/1080 px. A 90u heading is 90 px on 1080x1920 and 90 px on 1920x1080.
+- text `max_width`: a fraction of canvas width.
+- keyframe `t`: seconds from the layer's start. Keyframes for `x`/`y` are in fractions, `dx`/`dy` in units.
+
+### Keyframe semantics
+A keyframe's `easing` shapes the segment that *arrives* at it (as in After Effects' incoming ease).
+Props combine with base values like this: `x`, `y` and `progress` override; `dx`, `dy` and `rotation` add;
+`scale` and `opacity` multiply. Then ambient motion (float, pulse, wobble, spin) is added.
+This is why an enter preset (keyframes on opacity, dy and scale) composes with a user's `scale: 1.2`
+without one clobbering the other.
+
+### Easing
+13 hand-written curves (`timeline.rs`): linear, ease_in, ease_out (cubic), ease_in_out, ease_out_quad,
+ease_in_out_sine, ease_out_expo, ease_in_out_expo, back_out, spring (damped cosine, normalised so f(1)=1),
+bounce, elastic, hold. `spring` is normalised because a raw damped spring ends at 0.998, which leaves
+layers one pixel off and makes static-baked neighbours jitter.
+
+## Rendering performance
+
+A 15 s 1080x1920 video is 450 frames × 8.3 MB. The budget (2× realtime) is 60 fps for the whole pipeline.
+
+- **Static baking + crop.** Leading static background layers are baked into one opaque pixmap that is
+  `memcpy`'d per frame. Later static runs are baked and cropped to their visible bounds. A full-frame
+  transparent bake costs a full-frame blend every frame, and cropping cut vignette-type layers by about 10×.
+- **Own integer blitter.** tiny-skia's `draw_pixmap` does bilinear, per-pixel float work even for an
+  integer translate. `render::blit` does source-over on packed u32 (two channels per multiply). We
+  use it whenever the transform is a pure translate and the sprite is big, near-integer, or `soft`
+  (blurred halos, shadows and blobs, where half-pixel snapping is invisible).
+- **The tiny-skia `is_translate()` trap.** `Transform::is_translate()` returns **false for the
+  identity**, so sprites at (0,0), such as the full-frame vignette, silently took the slow path. We test the
+  matrix components directly.
+- **Synthwave grid.** The converging verticals never move, so they are baked once. The scrolling
+  horizontals are axis-aligned `fill_rect`s. Stroking 60 AA lines per frame was about 9 ms.
+- **Glass blur.** Frosted cards blur a ×6-downsampled copy of the frame behind them.
+- **Pipeline.** Frames are rendered in chunks of about 2× the thread count with rayon. A writer thread feeds
+  ffmpeg stdin through a bounded channel and returns buffers for reuse, so allocation stays flat.
+
+Profiling knobs: `bench <spec> --frames N` gives single-thread ms/frame, and `VE_SKIP=bg,scene,overlay,post`
+skips stages to attribute cost.
+
+## Encoding
+
+`ffmpeg -f rawvideo -pix_fmt rgba -s WxH -r FPS -i - -i audio.wav -map 0:v -map 1:a -c:v libx264
+-preset veryfast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -movflags +faststart out.mp4`
+
+- **No `-t`.** With `-t`, ffmpeg stops reading stdin as soon as it reaches the duration, and any frames
+  still in the pipe hit a broken pipe. Early on the brutalist render "failed" with exit 0 and empty
+  stderr. We send exactly `frames` frames and the WAV is exactly the same length, so `-t` is never needed.
+- `veryfast` / CRF 20 is a size/quality balance for flat motion graphics (about 1–5 MB per 15 s video).
+  `--preset`/`--crf` override it.
+- **`-maxrate 12M -bufsize 24M`** is a bitrate ceiling on top of CRF. Without it, the first 100-video run produced
+  VHS files of **185 MB** (90 Mbps) because per-pixel grain re-rolled every frame can't be compressed,
+  and x264 became the bottleneck (5 fps per video). 12 Mbps is above what platforms re-encode to.
+- **Grain is low-rate by design** (`grain.size` in units, `grain.fps` refreshes/s). Each refresh costs about one
+  full-frame noise I-frame (≈300 KB) whatever its amplitude, cell size or position in the effect chain. We measured
+  all three: only the refresh count matters. VHS uses 2u cells refreshed once a second, which reads as tape noise and
+  comes to ≈12 MB per video.
+- In batch mode each ffmpeg gets `-threads cores/jobs`, so 10 concurrent x264s don't oversubscribe.
+
+## Motion rules that came from QA
+
+- **Hook pre-roll.** Scene 0 entrances start at `motion.start - max(0.25 + duration, 0.45)`, so
+  **frame 0 already shows the hook**. Thumbnails and autoplay previews never show an empty frame.
+- **Decorative blocks don't delay content.** icon, badge and spacer enter alongside the following block
+  (+0.08 s). Before this, a hook icon pushed the headline past the 2 s hook deadline in slow styles.
+- **Exits play only before hard cuts.** A style's exit (pop_out, zoom_out...) plus a wipe or crossfade
+  transition meant the outgoing scene was already empty when the transition started. Playful's 50%
+  frame was blank. The transition is the exit now. Exits run only when the next scene enters with `cut`.
+- **Transition length is clamped** to ≤ 0.5× each adjacent scene. The 1.2 s luxury flash on a 2.4 s
+  scene would otherwise eat the whole beat.
+- **Count-up easing is cubic ease-out, not expo.** With expo the counter sat at $848K for half a
+  second, which looks like a wrong number in a still frame.
+- **Highlight slabs follow their words.** In brutalist (word-by-word cut-in) the black box behind
+  each line now starts with that line's first word. Before, the slabs appeared before the words.
+- **Smaller entrance travel.** The horizontal slide is 140u (was 280u) and zoom_in starts at 1.25× (was 1.5×).
+  The larger values clipped the hook off-canvas at frame 0 and clipped big synthwave headlines.
+
+## Component sizing
+
+- **Fit the whole component.** The CTA button fits padding + arrow + label into the column together. Padding and
+  arrow scale with the final type size, down to 0.3× the style's size. Shrinking the label alone overflowed the
+  canvas in kinetic (whose base CTA size is 166u). The "too long" warning fires only when the button text drops
+  below the style's body size, because shrinking a display-sized button is normal.
+- **Numbers read like numbers.** Chart labels group thousands and put currency symbols first ("$1,890"). Counters
+  do the same (`thousands` defaults on for ≥ 10 000).
+
+## Styles
+
+Each style is a JSON preset (`styles/*.json`) that sets palette, fonts, typography, layout safe area,
+motion, transition (with an optional per-cut `cycle`), card, decor kinds, background layers (or a
+`bg_cycle` of per-scene colours), per-scene decor, overlay, post effects and music. Specs can
+override any field: `{"preset": "luxury", "overrides": {"palette": {"accent": "#C0A060"}}}`.
+
+They were tuned against a contact sheet of thumbnails so that each style is identifiable at 150 px:
+
+- **minimal**: warm off-white, one orange accent, thin type
+- **kinetic**: full-bleed colour flips, giant uppercase lines filling the width
+- **synthwave**: sun, grid, chrome type
+- **corporate**: white cards on a dot grid
+- **vhs**: dark, monospace, OSD chrome, tracking band
+- **brutalist**: loud flat colour, black slabs, giant faint scene number, ticker band
+- **glass**: pastel blobs and frosted cards
+- **hand-drawn**: paper, ruled lines, boiling strokes
+- **luxury**: black, gold gradient serif, inset frame
+- **playful**: cream with polka dots, Cooper Black, hard shadows, confetti
+
+Synthwave's content sits in a top safe area (`margin_bottom 0.47`) so it never overlaps the sun.
+
+## Audio
+
+A procedural synth (`audio.rs`) with no samples:
+
+- drums: kick (pitch-swept sine), snare (noise + tone), hats (filtered noise)
+- bass: sine, saw, square or triangle, through a one-pole lowpass
+- pads: saw, sine, organ or choir, as detuned stacks
+- leads: Karplus-Strong pluck, FM bell, saw arp, square
+- groove and colour: swing, tape wow/flutter, hiss, master lowpass
+- SFX on scene cuts (whoosh, thump, riser), timed from the compiled scene boundaries
+
+The mix is tanh soft-clipped, then normalised to 0.89 × level and given fades. Tempo, scale, chord progressions and
+instrumentation come from the style's `music` block: luxury is 72 bpm with bells, brutalist 140 bpm phrygian with thumps,
+VHS lo-fi dorian with swing and hiss. The audio seed is per video, so the 10 videos sharing a style don't share a loop.
+
+## Content generation
+
+`gen-specs` turns `content/niches.json` (10 niches × 10 scripts: hook, 3–5 typed beats, CTA) into
+100 specs. Within niche n, video p uses style (p+n) mod 10, so each niche gets every style once and
+the landscape slot (every 10th video) falls on a different style each time. Scene durations come
+from reading speed: `1.4 s + words/3.3 + per-type extra`, clamped to 2.4–4.2 s. The total is then
+scaled into 12.5–19.5 s.

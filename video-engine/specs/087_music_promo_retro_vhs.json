@@ -1,0 +1,78 @@
+{
+  "audio": {
+    "seed": 605
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 87,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "Your favorite ballad, now for clubs"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "REMIX PACK",
+          "size": "xl",
+          "text": "Your favorite ballad, now for clubs",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Sola Drift",
+            "KVN Rotary",
+            "Mira Static"
+          ],
+          "title": "Remixes By",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "club edit, up from 82",
+          "suffix": " BPM",
+          "type": "stat_counter",
+          "value": 124
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Out now everywhere",
+          "text": "Lumi and the Tides, reimagined",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Stream the remixes",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

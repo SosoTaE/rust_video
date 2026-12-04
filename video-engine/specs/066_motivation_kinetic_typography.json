@@ -1,0 +1,75 @@
+{
+  "audio": {
+    "seed": 458
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 66,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "What blocks you can build you"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "STOIC WISDOM",
+          "size": "xl",
+          "text": "What blocks you can build you",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "author": "Marcus Aurelius",
+          "text": "The impediment to action advances action. What stands in the way becomes the way.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Name the obstacle",
+            "Ask what it teaches",
+            "Take one small step"
+          ],
+          "title": "Try This Today",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "text": "Hard days are training days",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this for tough days",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

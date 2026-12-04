@@ -1,0 +1,92 @@
+{
+  "audio": {
+    "seed": 381
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 55,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "Quantum computers aren't faster laptops"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "QUANTUM",
+          "size": "xl",
+          "text": "Quantum computers aren't faster laptops",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "A different kind of math machine",
+          "text": "Qubits use superposition and entanglement",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.0,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "states described by 10 qubits",
+          "type": "stat_counter",
+          "value": 1024
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "items": [
+            "Simulating molecules",
+            "Some optimization problems",
+            "Breaking older encryption"
+          ],
+          "title": "Good At",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "Qubits are fragile and noisy",
+          "text": "Error correction is the big hurdle",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "New posts weekly",
+          "text": "Follow for quantum basics",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

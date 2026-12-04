@@ -1,0 +1,90 @@
+{
+  "audio": {
+    "seed": 472
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 68,
+    "niche": "motivation",
+    "niche_label": "Motivational Quote",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "Most of your fears never arrive"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "star",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "OVERTHINKING",
+          "size": "xl",
+          "text": "Most of your fears never arrive",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "author": "Seneca",
+          "text": "We suffer more often in imagination than in reality.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "text": "Fear is a forecast, not a fact",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "items": [
+            "Write the worst case",
+            "Write what you'd do",
+            "Do the next small thing"
+          ],
+          "title": "When Anxiety Spikes",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Let tomorrow handle tomorrow",
+          "text": "Act on what's in front of you",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Send this to a friend",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

@@ -1,0 +1,83 @@
+{
+  "audio": {
+    "seed": 367
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 53,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "Some computers break in 2038"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "Y2K 2.0",
+          "size": "xl",
+          "text": "Some computers break in 2038",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Jan 19, 03:14:07 UTC, to be exact",
+          "text": "32-bit clocks overflow in 2038",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "after 1970, the counter runs out",
+          "suffix": " yrs",
+          "type": "stat_counter",
+          "value": 68
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Old embedded systems",
+            "32-bit databases",
+            "Legacy file formats"
+          ],
+          "title": "Who's At Risk",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Share with a developer",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

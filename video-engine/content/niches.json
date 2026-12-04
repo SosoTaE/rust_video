@@ -1,0 +1,4552 @@
+{
+  "real_estate": {
+    "label": "Real Estate Listing",
+    "icon": "house",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "JUST LISTED",
+          "text": "Lake views from every room"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 4,
+            "prefix": "",
+            "suffix": " BD",
+            "decimals": 0,
+            "label": "bedrooms, 3 full baths"
+          },
+          {
+            "type": "bullets",
+            "title": "Inside",
+            "items": [
+              "Chef's kitchen",
+              "Heated oak floors",
+              "Walk-in pantry"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Private dock. Zero neighbors.",
+            "sub": "2.1 acres on Cedar Lake"
+          },
+          {
+            "type": "stat",
+            "value": 849,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "asking price"
+          }
+        ],
+        "cta": {
+          "text": "Book a private tour",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NEW LISTING",
+          "text": "A loft with 14-foot ceilings"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Exposed brick. Original timber beams.",
+            "sub": "Converted 1920s mill, sixth floor"
+          },
+          {
+            "type": "bullets",
+            "title": "Building Perks",
+            "items": [
+              "Rooftop terrace",
+              "24/7 concierge",
+              "Secure bike storage"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 615,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "asking, 1,450 square feet"
+          }
+        ],
+        "cta": {
+          "text": "Schedule a showing",
+          "sub": "DM us today"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PRICE DROP",
+          "text": "Own for less than rent?"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 289,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "now asking, down $20K"
+          },
+          {
+            "type": "bullets",
+            "title": "Highlights",
+            "items": [
+              "3 bed, 2 bath",
+              "Fenced backyard",
+              "New roof in 2024"
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "Monthly cost comparison",
+            "unit": "$",
+            "bars": [
+              {
+                "label": "Mortgage",
+                "value": 1890
+              },
+              {
+                "label": "2BR rent",
+                "value": 1950
+              },
+              {
+                "label": "3BR rent",
+                "value": 2350
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Walk to Maple Grove Elementary",
+            "sub": "Quiet cul-de-sac, two-car garage"
+          }
+        ],
+        "cta": {
+          "text": "Get pre-approved first",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "OCEANFRONT",
+          "text": "Wake up above the waves"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 12,
+            "prefix": "",
+            "suffix": "th",
+            "decimals": 0,
+            "label": "floor, direct ocean view"
+          },
+          {
+            "type": "bullets",
+            "title": "Amenities",
+            "items": [
+              "Infinity-edge pool",
+              "Private beach access",
+              "Owner's lounge and gym"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Floor-to-ceiling glass, wraparound balcony",
+            "sub": "Sunrise from bed, sunset from the tub"
+          },
+          {
+            "type": "progress",
+            "label": "Pre-construction units sold",
+            "value": 0.82
+          },
+          {
+            "type": "stat",
+            "value": 1.1,
+            "prefix": "$",
+            "suffix": "M",
+            "decimals": 1,
+            "label": "starting price"
+          }
+        ],
+        "cta": {
+          "text": "Reserve your unit",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "OPEN HOUSE",
+          "text": "A 1962 time capsule, fully restored"
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "We designed every window around the afternoon light.",
+            "author": "The original owners"
+          },
+          {
+            "type": "bullets",
+            "title": "Restored Details",
+            "items": [
+              "Original terrazzo floors",
+              "Walnut built-ins",
+              "Sunken living room"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 725,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "asking price"
+          }
+        ],
+        "cta": {
+          "text": "Come see it Sunday",
+          "sub": "1-4 PM, link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "JUST SOLD",
+          "text": "11 offers in just 6 days"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 11,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "offers on a 3-bed farmhouse"
+          },
+          {
+            "type": "chart",
+            "title": "Offers by day",
+            "bars": [
+              {
+                "label": "Day 1",
+                "value": 3
+              },
+              {
+                "label": "Day 2",
+                "value": 4
+              },
+              {
+                "label": "Day 3",
+                "value": 2
+              },
+              {
+                "label": "Day 4",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 104,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "of asking price"
+          },
+          {
+            "type": "bullets",
+            "title": "What Worked",
+            "items": [
+              "Pro photos and video",
+              "Pre-listing inspection",
+              "Weekend open house"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Thinking of selling this spring?",
+            "sub": "Get a free home valuation"
+          }
+        ],
+        "cta": {
+          "text": "Request your valuation",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NEW BUILD",
+          "text": "Brand-new townhomes, zero yard work"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Every Home Gets",
+            "items": [
+              "Quartz countertops",
+              "Two-car garage",
+              "Solar-ready roof"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 3,
+            "prefix": "",
+            "suffix": " BD",
+            "decimals": 0,
+            "label": "bedrooms, 2.5 baths"
+          },
+          {
+            "type": "headline",
+            "text": "HOA covers lawn, snow and exterior",
+            "sub": "Weekends are yours again"
+          },
+          {
+            "type": "stat",
+            "value": 429,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "starting price"
+          }
+        ],
+        "cta": {
+          "text": "Tour the model home",
+          "sub": "Open daily 10-5"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MOUNTAIN RETREAT",
+          "text": "Ski-in cabin with real booking history"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 212,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "nights booked last year"
+          },
+          {
+            "type": "chart",
+            "title": "Nights booked by season",
+            "bars": [
+              {
+                "label": "Winter",
+                "value": 98
+              },
+              {
+                "label": "Spring",
+                "value": 31
+              },
+              {
+                "label": "Summer",
+                "value": 54
+              },
+              {
+                "label": "Fall",
+                "value": 29
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 535,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "sold fully furnished"
+          }
+        ],
+        "cta": {
+          "text": "Request the rental data",
+          "sub": "DM us"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LUXURY",
+          "text": "Six bedrooms, one infinity pool"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 6200,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "square feet under roof"
+          },
+          {
+            "type": "bullets",
+            "title": "Entertain Here",
+            "items": [
+              "Infinity pool and spa",
+              "Wine cellar, 800 bottles",
+              "Outdoor kitchen",
+              "Home theater"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Gated, on a hilltop acre",
+            "sub": "Canyon views from every terrace"
+          },
+          {
+            "type": "stat",
+            "value": 6,
+            "prefix": "",
+            "suffix": " BD",
+            "decimals": 0,
+            "label": "bedrooms, 7 baths"
+          },
+          {
+            "type": "stat",
+            "value": 2.4,
+            "prefix": "$",
+            "suffix": "M",
+            "decimals": 1,
+            "label": "asking price"
+          }
+        ],
+        "cta": {
+          "text": "Book a private showing",
+          "sub": "Qualified buyers only"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "COMING SOON",
+          "text": "Walk score 98. Parking included."
+        },
+        "beats": [
+          {
+            "type": "progress",
+            "label": "Walk score: 98 of 100",
+            "value": 0.98
+          },
+          {
+            "type": "bullets",
+            "title": "Steps Away",
+            "items": [
+              "Light rail station",
+              "Saturday farmers market",
+              "Riverside park"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 2,
+            "prefix": "",
+            "suffix": " BD",
+            "decimals": 0,
+            "label": "bedrooms, 2 baths, 1,100 sqft"
+          },
+          {
+            "type": "stat",
+            "value": 389,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "expected list price"
+          }
+        ],
+        "cta": {
+          "text": "Get early access",
+          "sub": "Link in bio"
+        }
+      }
+    ]
+  },
+  "fitness": {
+    "label": "Fitness Tip",
+    "icon": "dumbbell",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "LEG DAY",
+          "text": "Fix your squat with 3 cues"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "The 3 Cues",
+            "items": [
+              "Tripod foot, grip floor",
+              "Brace before you drop",
+              "Knees track over toes"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Sit down between your heels",
+            "sub": "Not back like a chair"
+          },
+          {
+            "type": "stat",
+            "value": 3,
+            "prefix": "",
+            "suffix": " sec",
+            "decimals": 0,
+            "label": "slow lowering on every rep"
+          },
+          {
+            "type": "headline",
+            "text": "Film one set from the side",
+            "sub": "Check depth and back angle"
+          }
+        ],
+        "cta": {
+          "text": "Save this for leg day",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "ZONE 2",
+          "text": "Why slow cardio makes you faster"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Zone 2: you can still talk",
+            "sub": "Roughly 60-70% of max heart rate"
+          },
+          {
+            "type": "stat",
+            "value": 150,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "weekly moderate cardio, WHO minimum"
+          },
+          {
+            "type": "chart",
+            "title": "Sample zone 2 week",
+            "unit": "min",
+            "bars": [
+              {
+                "label": "Mon",
+                "value": 40
+              },
+              {
+                "label": "Wed",
+                "value": 40
+              },
+              {
+                "label": "Fri",
+                "value": 35
+              },
+              {
+                "label": "Sun",
+                "value": 45
+              }
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Try it this week",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NUTRITION",
+          "text": "How much protein do you need?"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 1.6,
+            "prefix": "",
+            "suffix": "g/kg",
+            "decimals": 1,
+            "label": "daily, to support muscle gain"
+          },
+          {
+            "type": "chart",
+            "title": "Daily protein by bodyweight",
+            "unit": "g",
+            "bars": [
+              {
+                "label": "60 kg",
+                "value": 96
+              },
+              {
+                "label": "75 kg",
+                "value": 120
+              },
+              {
+                "label": "90 kg",
+                "value": 144
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Spread it over 3-4 meals",
+            "sub": "About 25-40 g per sitting"
+          },
+          {
+            "type": "bullets",
+            "title": "Easy Sources",
+            "items": [
+              "Chicken breast",
+              "Greek yogurt",
+              "Lentils and tofu",
+              "Eggs and egg whites"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Whole foods first, shakes second",
+            "sub": "Shakes just fill the gaps"
+          }
+        ],
+        "cta": {
+          "text": "Screenshot your target",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "HOME WORKOUT",
+          "text": "Zero to 10 push-ups in 4 weeks"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Progression",
+            "items": [
+              "Wall push-ups",
+              "Incline on a bench",
+              "Knee push-ups",
+              "Full push-ups"
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "Weekly rep goal",
+            "unit": "reps",
+            "bars": [
+              {
+                "label": "Week 1",
+                "value": 3
+              },
+              {
+                "label": "Week 2",
+                "value": 5
+              },
+              {
+                "label": "Week 3",
+                "value": 8
+              },
+              {
+                "label": "Week 4",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 3,
+            "prefix": "",
+            "suffix": "x",
+            "decimals": 0,
+            "label": "sessions per week"
+          },
+          {
+            "type": "headline",
+            "text": "Stop 1-2 reps before failure",
+            "sub": "Clean reps build strength faster"
+          }
+        ],
+        "cta": {
+          "text": "Start your week 1",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "RECOVERY",
+          "text": "The free supplement nobody takes"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Sleep is when muscle rebuilds",
+            "sub": "Training is only the signal"
+          },
+          {
+            "type": "stat",
+            "value": 7,
+            "prefix": "",
+            "suffix": "+ h",
+            "decimals": 0,
+            "label": "nightly sleep for adults"
+          },
+          {
+            "type": "bullets",
+            "title": "Sleep Better Tonight",
+            "items": [
+              "Same wake time daily",
+              "Cool, dark bedroom",
+              "No caffeine after 2 PM"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Go to bed earlier",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "DAILY STEPS",
+          "text": "Do you really need 10,000 steps?"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "10,000 started as a marketing number",
+            "sub": "From a 1960s Japanese pedometer"
+          },
+          {
+            "type": "stat",
+            "value": 1000,
+            "prefix": "+",
+            "suffix": "",
+            "decimals": 0,
+            "label": "steps per day, added weekly"
+          },
+          {
+            "type": "bullets",
+            "title": "Sneak In Steps",
+            "items": [
+              "Walk during phone calls",
+              "Park at the far end",
+              "10 minutes after meals",
+              "Take the stairs"
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "Daily goal: 6,000 of 8,000",
+            "value": 0.75
+          },
+          {
+            "type": "quote",
+            "text": "A short walk beats a skipped workout."
+          }
+        ],
+        "cta": {
+          "text": "Take a walk now",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "CORE",
+          "text": "Planks: quality beats minutes"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 30,
+            "prefix": "",
+            "suffix": " sec",
+            "decimals": 0,
+            "label": "perfect hold beats sloppy minutes"
+          },
+          {
+            "type": "bullets",
+            "title": "Form Check",
+            "items": [
+              "Squeeze glutes hard",
+              "Ribs down, neck long",
+              "Push the floor away"
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "Core circuit",
+            "unit": "s",
+            "bars": [
+              {
+                "label": "Plank",
+                "value": 30
+              },
+              {
+                "label": "Side L",
+                "value": 20
+              },
+              {
+                "label": "Side R",
+                "value": 20
+              },
+              {
+                "label": "Dead bug",
+                "value": 40
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Rest 30 seconds, repeat 3 rounds"
+          }
+        ],
+        "cta": {
+          "text": "Save this core circuit",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "STRENGTH",
+          "text": "Stuck at the same weight?"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Add reps before you add weight",
+            "sub": "It's called double progression"
+          },
+          {
+            "type": "chart",
+            "title": "Reps per set, same weight",
+            "unit": "reps",
+            "bars": [
+              {
+                "label": "Week 1",
+                "value": 8
+              },
+              {
+                "label": "Week 2",
+                "value": 10
+              },
+              {
+                "label": "Week 3",
+                "value": 12
+              },
+              {
+                "label": "W4 +5 lb",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 5,
+            "prefix": "",
+            "suffix": " lb",
+            "decimals": 0,
+            "label": "jump once you hit 12"
+          }
+        ],
+        "cta": {
+          "text": "Log your next session",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "HYDRATION",
+          "text": "Fading mid-workout? Check your water"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 2,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "bodyweight lost can hurt performance"
+          },
+          {
+            "type": "bullets",
+            "title": "Signs You Need Water",
+            "items": [
+              "Dark yellow urine",
+              "Headache or dizziness",
+              "Muscle cramps"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Weigh in before and after",
+            "sub": "Drink 16-24 oz per pound lost"
+          },
+          {
+            "type": "progress",
+            "label": "Bottle refills today: 3 of 4",
+            "value": 0.75
+          },
+          {
+            "type": "headline",
+            "text": "Add electrolytes for long sessions",
+            "sub": "Especially over 60 minutes in heat"
+          }
+        ],
+        "cta": {
+          "text": "Fill your bottle now",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "WARM-UP",
+          "text": "The 5-minute warm-up that works"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "30 Seconds Each",
+            "items": [
+              "Cat-cow",
+              "World's greatest stretch",
+              "Hip circles",
+              "Bodyweight squats"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 5,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "total, before every session"
+          },
+          {
+            "type": "headline",
+            "text": "Dynamic before, static after",
+            "sub": "Save long holds for the cooldown"
+          },
+          {
+            "type": "quote",
+            "text": "Warm up like it's part of the workout. It is."
+          }
+        ],
+        "cta": {
+          "text": "Save this warm-up",
+          "sub": "Follow for more"
+        }
+      }
+    ]
+  },
+  "finance": {
+    "label": "Personal Finance Tip",
+    "icon": "coin",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "COMPOUNDING",
+          "text": "$200 a month, 30 years later"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 200,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "invested every month"
+          },
+          {
+            "type": "chart",
+            "title": "Balance at 7%, in $K",
+            "unit": "K",
+            "bars": [
+              {
+                "label": "10 yrs",
+                "value": 34.6
+              },
+              {
+                "label": "20 yrs",
+                "value": 104.2
+              },
+              {
+                "label": "30 yrs",
+                "value": 244.0
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 72,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "is all you put in"
+          },
+          {
+            "type": "headline",
+            "text": "The other $172K is growth",
+            "sub": "Assumes 7% average return, not guaranteed"
+          }
+        ],
+        "cta": {
+          "text": "Automate it this payday",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MONEY BASICS",
+          "text": "Build your safety net first"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Save 3-6 months of expenses",
+            "sub": "Before investing a single dollar"
+          },
+          {
+            "type": "chart",
+            "title": "Target at $3K/month costs",
+            "unit": "$",
+            "bars": [
+              {
+                "label": "1 month",
+                "value": 3000
+              },
+              {
+                "label": "3 months",
+                "value": 9000
+              },
+              {
+                "label": "6 months",
+                "value": 18000
+              }
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Where To Keep It",
+            "items": [
+              "High-yield savings",
+              "Separate from checking",
+              "Not in the stock market"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Open a separate account",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "BUDGETING",
+          "text": "The simplest budget that actually works"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "50/30/20 splits your take-home pay"
+          },
+          {
+            "type": "stat",
+            "value": 50,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "needs: rent, food, bills"
+          },
+          {
+            "type": "stat",
+            "value": 30,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "wants: dining, travel, fun"
+          },
+          {
+            "type": "stat",
+            "value": 20,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "savings and extra debt payments"
+          },
+          {
+            "type": "chart",
+            "title": "On $4,000 a month",
+            "unit": "$",
+            "bars": [
+              {
+                "label": "Needs",
+                "value": 2000
+              },
+              {
+                "label": "Wants",
+                "value": 1200
+              },
+              {
+                "label": "Savings",
+                "value": 800
+              }
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Try it next month",
+          "sub": "Save this post"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "DEBT TRAP",
+          "text": "Minimum payments cost you thousands"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 5000,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "card balance at 22% APR"
+          },
+          {
+            "type": "stat",
+            "value": 11.4,
+            "prefix": "",
+            "suffix": " yrs",
+            "decimals": 1,
+            "label": "to clear it at $100/month"
+          },
+          {
+            "type": "headline",
+            "text": "About $8,700 in interest alone",
+            "sub": "Paying $13,700 for a $5,000 balance"
+          },
+          {
+            "type": "bullets",
+            "title": "Faster Exit",
+            "items": [
+              "Pay more than minimum",
+              "Avalanche: highest APR first",
+              "Ask for a lower rate"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Check your APR today",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "QUICK MATH",
+          "text": "When will your money double?"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Divide 72 by your annual return",
+            "sub": "The answer is years to double"
+          },
+          {
+            "type": "chart",
+            "title": "Years to double",
+            "unit": "yrs",
+            "bars": [
+              {
+                "label": "4%",
+                "value": 18
+              },
+              {
+                "label": "6%",
+                "value": 12
+              },
+              {
+                "label": "8%",
+                "value": 9
+              },
+              {
+                "label": "12%",
+                "value": 6
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 72,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "the only number to remember"
+          }
+        ],
+        "cta": {
+          "text": "Run your own numbers",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "FREE MONEY",
+          "text": "Are you skipping your 401(k) match?"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "A full match doubles your deposit",
+            "sub": "Dollar for dollar, before any growth"
+          },
+          {
+            "type": "stat",
+            "value": 4,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "contribute at least the match"
+          },
+          {
+            "type": "stat",
+            "value": 2400,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "yearly match on a $60K salary"
+          },
+          {
+            "type": "bullets",
+            "title": "Check This Week",
+            "items": [
+              "Your match formula",
+              "The vesting schedule",
+              "Your current rate"
+            ]
+          },
+          {
+            "type": "quote",
+            "text": "Never leave free money on the table."
+          }
+        ],
+        "cta": {
+          "text": "Log in to HR today",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MONEY LEAK",
+          "text": "Your subscriptions cost more than you think"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "One person's monthly subs",
+            "unit": "$",
+            "bars": [
+              {
+                "label": "Streaming",
+                "value": 32
+              },
+              {
+                "label": "Music",
+                "value": 11
+              },
+              {
+                "label": "Gym",
+                "value": 45
+              },
+              {
+                "label": "Apps",
+                "value": 18
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 1272,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "a year, on autopilot"
+          },
+          {
+            "type": "bullets",
+            "title": "10-Minute Audit",
+            "items": [
+              "Scan 3 months of statements",
+              "Cancel what you forgot",
+              "Rotate streaming services"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Redirect the savings automatically",
+            "sub": "Same day you cancel"
+          }
+        ],
+        "cta": {
+          "text": "Audit your statements tonight",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "FEES MATTER",
+          "text": "That 1% fee isn't small"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "$10K after 30 years",
+            "unit": "K",
+            "bars": [
+              {
+                "label": "0.05% fee",
+                "value": 75.1
+              },
+              {
+                "label": "1% fee",
+                "value": 57.4
+              },
+              {
+                "label": "2% fee",
+                "value": 43.2
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 17.6,
+            "prefix": "$",
+            "suffix": "K",
+            "decimals": 1,
+            "label": "lost to a 1% fee"
+          },
+          {
+            "type": "headline",
+            "text": "Check every fund's expense ratio",
+            "sub": "Assumes 7% yearly return before fees"
+          }
+        ],
+        "cta": {
+          "text": "Look up your fees",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "AUTOPILOT",
+          "text": "Save money without thinking about it"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Pay yourself first, on payday",
+            "sub": "Before rent, before anything else"
+          },
+          {
+            "type": "bullets",
+            "title": "Automate These",
+            "items": [
+              "Savings transfer",
+              "Retirement contribution",
+              "Bill payments",
+              "Extra debt payment"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 10,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "of each paycheck to start"
+          },
+          {
+            "type": "progress",
+            "label": "Savings goal: $1,500 of $2,000",
+            "value": 0.75
+          },
+          {
+            "type": "headline",
+            "text": "Raise it 1% with every raise",
+            "sub": "You won't miss what you never see"
+          }
+        ],
+        "cta": {
+          "text": "Set up one transfer",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "DEBT PAYOFF",
+          "text": "Snowball or avalanche? Pick one."
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Snowball: smallest balance first",
+            "sub": "Quick wins keep you motivated"
+          },
+          {
+            "type": "headline",
+            "text": "Avalanche: highest interest first",
+            "sub": "Saves the most money overall"
+          },
+          {
+            "type": "chart",
+            "title": "Sample debts by APR",
+            "unit": "%",
+            "bars": [
+              {
+                "label": "Card A",
+                "value": 24
+              },
+              {
+                "label": "Card B",
+                "value": 19
+              },
+              {
+                "label": "Car loan",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "Total debt paid off",
+            "value": 0.6
+          }
+        ],
+        "cta": {
+          "text": "List your debts tonight",
+          "sub": "Follow for more"
+        }
+      }
+    ]
+  },
+  "cooking": {
+    "label": "Recipe / Cooking",
+    "icon": "flame",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "STEAK NIGHT",
+          "text": "Steakhouse crust in your own kitchen"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Before It Hits",
+            "items": [
+              "Pat completely dry",
+              "Salt 40 minutes ahead",
+              "Ripping-hot cast iron"
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "Pull temp by doneness",
+            "unit": "F",
+            "bars": [
+              {
+                "label": "Rare",
+                "value": 120
+              },
+              {
+                "label": "Med-rare",
+                "value": 130
+              },
+              {
+                "label": "Medium",
+                "value": 140
+              },
+              {
+                "label": "Med-well",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Flip every minute for even color",
+            "sub": "Temp rises about 5F while resting"
+          },
+          {
+            "type": "stat",
+            "value": 5,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "rest before slicing"
+          }
+        ],
+        "cta": {
+          "text": "Save for steak night",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PASTA HACK",
+          "text": "Stop pouring this down the drain"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Starchy pasta water makes sauce silky",
+            "sub": "It binds fat and water together"
+          },
+          {
+            "type": "bullets",
+            "title": "How To Use It",
+            "items": [
+              "Save 1 cup before draining",
+              "Add splashes as needed",
+              "Toss hard with the sauce"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 1,
+            "prefix": "",
+            "suffix": " cup",
+            "decimals": 0,
+            "label": "reserved per pound of pasta"
+          }
+        ],
+        "cta": {
+          "text": "Try it tonight",
+          "sub": "Follow for more recipes"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "WEEKNIGHT",
+          "text": "Crispy chicken thighs, one pan"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "You Need",
+            "items": [
+              "6 bone-in thighs",
+              "Lemon and garlic",
+              "Smoked paprika",
+              "Salt and pepper"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 425,
+            "prefix": "",
+            "suffix": "F",
+            "decimals": 0,
+            "label": "oven, skin side up"
+          },
+          {
+            "type": "stat",
+            "value": 40,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "roast, no flipping"
+          },
+          {
+            "type": "quote",
+            "text": "Dry skin is crispy skin. Wet skin steams."
+          },
+          {
+            "type": "stat",
+            "value": 175,
+            "prefix": "",
+            "suffix": "F",
+            "decimals": 0,
+            "label": "internal temp for tender thighs"
+          }
+        ],
+        "cta": {
+          "text": "Save this dinner",
+          "sub": "Recipe in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MEAL PREP",
+          "text": "Breakfast ready in 10 seconds"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "Overnight oats base",
+            "unit": "cup",
+            "bars": [
+              {
+                "label": "Oats",
+                "value": 0.5
+              },
+              {
+                "label": "Milk",
+                "value": 0.5
+              },
+              {
+                "label": "Yogurt",
+                "value": 0.25
+              }
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Topping Ideas",
+            "items": [
+              "Berries and honey",
+              "Peanut butter, banana",
+              "Apple and cinnamon"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Mix tonight, grab and go",
+            "sub": "Add 1 tbsp chia for thickness"
+          },
+          {
+            "type": "stat",
+            "value": 4,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "days it keeps refrigerated"
+          }
+        ],
+        "cta": {
+          "text": "Prep five jars Sunday",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "KNIFE SKILLS",
+          "text": "Dice an onion in 30 seconds"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "The Method",
+            "items": [
+              "Halve through the root",
+              "Leave the root on",
+              "Slice, then cross-cut"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Chill it first for fewer tears",
+            "sub": "Cold slows the irritating compounds"
+          },
+          {
+            "type": "stat",
+            "value": 30,
+            "prefix": "",
+            "suffix": " sec",
+            "decimals": 0,
+            "label": "with a little practice"
+          }
+        ],
+        "cta": {
+          "text": "Practice on your next onion",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "RICE 101",
+          "text": "Fluffy rice, never mushy again"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Rinse off the surface starch",
+            "sub": "That starch is what makes it gummy"
+          },
+          {
+            "type": "chart",
+            "title": "Water per cup of rice",
+            "unit": "cup",
+            "bars": [
+              {
+                "label": "Jasmine",
+                "value": 1.25
+              },
+              {
+                "label": "Basmati",
+                "value": 1.5
+              },
+              {
+                "label": "Brown",
+                "value": 2.25
+              }
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Steps",
+            "items": [
+              "Rinse until water runs clear",
+              "Simmer covered on low",
+              "Rest off heat, lid on"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 10,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "rest, and don't peek"
+          },
+          {
+            "type": "headline",
+            "text": "Fluff with a fork, not a spoon"
+          }
+        ],
+        "cta": {
+          "text": "Save this ratio chart",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "BAKING",
+          "text": "One step for better cookies"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Brown your butter first",
+            "sub": "Nutty, toffee flavor in 5 minutes"
+          },
+          {
+            "type": "bullets",
+            "title": "Watch For",
+            "items": [
+              "Foaming, then quiet",
+              "Golden-brown specks",
+              "Toasty, nutty smell"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 24,
+            "prefix": "",
+            "suffix": " h",
+            "decimals": 0,
+            "label": "chill dough for deeper flavor"
+          },
+          {
+            "type": "stat",
+            "value": 350,
+            "prefix": "",
+            "suffix": "F",
+            "decimals": 0,
+            "label": "bake for 10-12 minutes"
+          }
+        ],
+        "cta": {
+          "text": "Bake a batch this weekend",
+          "sub": "Recipe in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "FOOD SAFETY",
+          "text": "How long are leftovers safe?"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 2,
+            "prefix": "",
+            "suffix": " h",
+            "decimals": 0,
+            "label": "max at room temperature"
+          },
+          {
+            "type": "chart",
+            "title": "Fridge life in days",
+            "unit": "d",
+            "bars": [
+              {
+                "label": "Leftovers",
+                "value": 4
+              },
+              {
+                "label": "Raw ground",
+                "value": 2
+              },
+              {
+                "label": "Raw steak",
+                "value": 5
+              },
+              {
+                "label": "Boiled egg",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 40,
+            "prefix": "",
+            "suffix": "F",
+            "decimals": 0,
+            "label": "keep your fridge at or below"
+          }
+        ],
+        "cta": {
+          "text": "Share with your roommate",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PIZZA NIGHT",
+          "text": "Pizzeria crust from a home oven"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "Dough for 4 pizzas",
+            "unit": "g",
+            "bars": [
+              {
+                "label": "Flour",
+                "value": 500
+              },
+              {
+                "label": "Water",
+                "value": 325
+              },
+              {
+                "label": "Salt",
+                "value": 10
+              },
+              {
+                "label": "Yeast",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 65,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "hydration, easy to stretch"
+          },
+          {
+            "type": "headline",
+            "text": "Cold ferment for 24-72 hours",
+            "sub": "More flavor, better blistering"
+          },
+          {
+            "type": "stat",
+            "value": 500,
+            "prefix": "",
+            "suffix": "F",
+            "decimals": 0,
+            "label": "preheat the steel one hour"
+          },
+          {
+            "type": "bullets",
+            "title": "Top It Lightly",
+            "items": [
+              "Crushed San Marzanos",
+              "Torn fresh mozzarella",
+              "Basil after baking"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Start the dough",
+          "sub": "Recipe in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "BREAKFAST",
+          "text": "The jammy egg timer chart"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "Minutes in boiling water",
+            "unit": "min",
+            "bars": [
+              {
+                "label": "Runny",
+                "value": 6
+              },
+              {
+                "label": "Jammy",
+                "value": 7
+              },
+              {
+                "label": "Firm",
+                "value": 9
+              },
+              {
+                "label": "Hard",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Lower eggs into boiling water",
+            "sub": "Peels easier than starting cold"
+          },
+          {
+            "type": "stat",
+            "value": 3,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "ice bath, then peel"
+          },
+          {
+            "type": "bullets",
+            "title": "Serve It On",
+            "items": [
+              "Ramen",
+              "Avocado toast",
+              "Grain bowls"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Save this egg chart",
+          "sub": "Follow for more"
+        }
+      }
+    ]
+  },
+  "travel": {
+    "label": "Travel Destination",
+    "icon": "plane",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "KYOTO, JAPAN",
+          "text": "1,600 temples in one city"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 1600,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "Buddhist temples, plus 400 shrines"
+          },
+          {
+            "type": "bullets",
+            "title": "Don't Miss",
+            "items": [
+              "Fushimi Inari gates",
+              "Arashiyama bamboo grove",
+              "Kiyomizu-dera at dawn"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 17,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "sites in its UNESCO listing"
+          },
+          {
+            "type": "headline",
+            "text": "Go in late November",
+            "sub": "Peak autumn leaves, gentler crowds"
+          }
+        ],
+        "cta": {
+          "text": "Save for your Japan trip",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "ICELAND",
+          "text": "Chase the northern lights this winter"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Best Viewing Tips",
+            "items": [
+              "September to March",
+              "Drive away from city lights",
+              "Check the aurora forecast"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 20,
+            "prefix": "",
+            "suffix": " h",
+            "decimals": 0,
+            "label": "without daylight in late December"
+          },
+          {
+            "type": "headline",
+            "text": "Then soak in a geothermal pool",
+            "sub": "Naturally heated by volcanic activity"
+          }
+        ],
+        "cta": {
+          "text": "Plan your aurora trip",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "BANFF, CANADA",
+          "text": "Canada's first national park"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 1885,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "year the park was founded"
+          },
+          {
+            "type": "stat",
+            "value": 6641,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "square km of wilderness"
+          },
+          {
+            "type": "bullets",
+            "title": "Must-See Lakes",
+            "items": [
+              "Moraine Lake",
+              "Lake Louise",
+              "Peyto Lake"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Glacial rock flour makes it turquoise",
+            "sub": "Fine rock dust scatters the sunlight"
+          },
+          {
+            "type": "headline",
+            "text": "Book lake shuttles weeks ahead",
+            "sub": "No private cars at Moraine Lake"
+          }
+        ],
+        "cta": {
+          "text": "Save for summer",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LISBON",
+          "text": "Seven hills, one perfect weekend"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 7,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "hills, so pack good shoes"
+          },
+          {
+            "type": "bullets",
+            "title": "48-Hour Plan",
+            "items": [
+              "Tram 28 through Alfama",
+              "Custard tarts in Belem",
+              "Sunset at a miradouro"
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "Average high by month",
+            "unit": "F",
+            "bars": [
+              {
+                "label": "Jan",
+                "value": 59
+              },
+              {
+                "label": "Apr",
+                "value": 68
+              },
+              {
+                "label": "Jul",
+                "value": 82
+              },
+              {
+                "label": "Oct",
+                "value": 73
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Rebuilt after the 1755 earthquake",
+            "sub": "Baixa's grid was designed to withstand quakes"
+          }
+        ],
+        "cta": {
+          "text": "Book a spring weekend",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PETRA, JORDAN",
+          "text": "A city carved into rose rock"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Carved by the Nabataeans",
+            "sub": "Around 2,000 years ago"
+          },
+          {
+            "type": "stat",
+            "value": 1812,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "year rediscovered by Western explorers"
+          },
+          {
+            "type": "bullets",
+            "title": "Plan Your Visit",
+            "items": [
+              "Walk the Siq at opening",
+              "Climb to the Monastery",
+              "Stay for Petra by Night"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Add it to your list",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PATAGONIA",
+          "text": "Hike the W Trek in 5 days"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 80,
+            "prefix": "",
+            "suffix": " km",
+            "decimals": 0,
+            "label": "total distance, roughly"
+          },
+          {
+            "type": "bullets",
+            "title": "Pack For",
+            "items": [
+              "Four seasons in a day",
+              "Fierce, gusty winds",
+              "Waterproof layers",
+              "Trekking poles"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Base of the Towers at sunrise",
+            "sub": "Torres del Paine, Chile"
+          },
+          {
+            "type": "stat",
+            "value": 4,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "nights in refugios or camps"
+          },
+          {
+            "type": "headline",
+            "text": "Book refugios months ahead",
+            "sub": "Peak season is December to February"
+          }
+        ],
+        "cta": {
+          "text": "Save this trek",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MARRAKECH",
+          "text": "Get lost in the medina on purpose"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Don't Miss",
+            "items": [
+              "Jemaa el-Fnaa at dusk",
+              "Majorelle Garden",
+              "A traditional hammam"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 1070,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "around when the city was founded"
+          },
+          {
+            "type": "stat",
+            "value": 1985,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "year the medina joined UNESCO"
+          },
+          {
+            "type": "headline",
+            "text": "Haggle with a smile",
+            "sub": "It's part of the souk experience"
+          }
+        ],
+        "cta": {
+          "text": "Plan your Morocco trip",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NORWAY",
+          "text": "Norway's longest fjord, by boat"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 205,
+            "prefix": "",
+            "suffix": " km",
+            "decimals": 0,
+            "label": "long: the Sognefjord"
+          },
+          {
+            "type": "stat",
+            "value": 1308,
+            "prefix": "",
+            "suffix": " m",
+            "decimals": 0,
+            "label": "deep at its deepest point"
+          },
+          {
+            "type": "headline",
+            "text": "Carved by glaciers over ice ages",
+            "sub": "Then flooded by the sea"
+          }
+        ],
+        "cta": {
+          "text": "Save for your fjord trip",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "AUSTRALIA",
+          "text": "The largest coral reef system on Earth"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 2300,
+            "prefix": "",
+            "suffix": " km",
+            "decimals": 0,
+            "label": "long, off the Queensland coast"
+          },
+          {
+            "type": "stat",
+            "value": 2900,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "individual reefs"
+          },
+          {
+            "type": "stat",
+            "value": 1500,
+            "prefix": "",
+            "suffix": "+",
+            "decimals": 0,
+            "label": "species of fish"
+          },
+          {
+            "type": "headline",
+            "text": "Best visibility: June to October",
+            "sub": "Dry season, calmer water"
+          },
+          {
+            "type": "bullets",
+            "title": "Reef-Safe Habits",
+            "items": [
+              "Use reef-safe sunscreen",
+              "Never touch coral",
+              "Book eco-certified tours"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Plan your reef dive",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PERU",
+          "text": "Machu Picchu above the clouds"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 2430,
+            "prefix": "",
+            "suffix": " m",
+            "decimals": 0,
+            "label": "above sea level"
+          },
+          {
+            "type": "stat",
+            "value": 1450,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "built around this year"
+          },
+          {
+            "type": "bullets",
+            "title": "Plan Ahead",
+            "items": [
+              "Book entry months out",
+              "Hike the 4-day Inca Trail",
+              "Acclimatize in Cusco"
+            ]
+          },
+          {
+            "type": "quote",
+            "text": "Some places you visit. Some places change you."
+          }
+        ],
+        "cta": {
+          "text": "Start planning your Peru trip",
+          "sub": "Follow for more"
+        }
+      }
+    ]
+  },
+  "tech_news": {
+    "label": "Tech News",
+    "icon": "chip",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "SECURITY",
+          "text": "Passwords are quietly being replaced"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Passkeys: log in with your face",
+            "sub": "Or fingerprint, or device PIN"
+          },
+          {
+            "type": "bullets",
+            "title": "Why They're Safer",
+            "items": [
+              "Nothing to phish",
+              "Nothing to reuse",
+              "Private key never leaves"
+            ]
+          },
+          {
+            "type": "quote",
+            "text": "The best password is the one you never type."
+          }
+        ],
+        "cta": {
+          "text": "Turn on passkeys today",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "WI-FI 7",
+          "text": "Wi-Fi 7 is here. Need it?"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "Max theoretical speed",
+            "unit": "Gbps",
+            "bars": [
+              {
+                "label": "Wi-Fi 5",
+                "value": 3.5
+              },
+              {
+                "label": "Wi-Fi 6",
+                "value": 9.6
+              },
+              {
+                "label": "Wi-Fi 7",
+                "value": 46
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 320,
+            "prefix": "",
+            "suffix": " MHz",
+            "decimals": 0,
+            "label": "channels, double Wi-Fi 6"
+          },
+          {
+            "type": "bullets",
+            "title": "Key Upgrades",
+            "items": [
+              "Multi-link operation",
+              "4K-QAM modulation",
+              "Lower latency"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Your devices need Wi-Fi 7 too",
+            "sub": "A new router alone won't unlock it"
+          }
+        ],
+        "cta": {
+          "text": "Check your devices first",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "CHIPS",
+          "text": "Billions of switches in your pocket"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 2300,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "transistors on the first CPU, 1971"
+          },
+          {
+            "type": "headline",
+            "text": "Doubling roughly every two years",
+            "sub": "The trend called Moore's law"
+          },
+          {
+            "type": "stat",
+            "value": 10,
+            "prefix": "",
+            "suffix": "B+",
+            "decimals": 0,
+            "label": "in a modern phone chip"
+          },
+          {
+            "type": "headline",
+            "text": "Now nearing atomic-scale limits",
+            "sub": "So chips are going vertical"
+          },
+          {
+            "type": "bullets",
+            "title": "What's Next",
+            "items": [
+              "3D chip stacking",
+              "Chiplet designs",
+              "Gate-all-around transistors"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Follow for chip explainers",
+          "sub": "New posts weekly"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LAUNCH DAY",
+          "text": "This phone folds three ways"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Meet the Arcwave Trio",
+            "sub": "Phone, mini tablet, full tablet"
+          },
+          {
+            "type": "stat",
+            "value": 10.2,
+            "prefix": "",
+            "suffix": " in",
+            "decimals": 1,
+            "label": "screen, fully unfolded"
+          },
+          {
+            "type": "bullets",
+            "title": "Specs",
+            "items": [
+              "5,400 mAh battery",
+              "Titanium hinges",
+              "Under 300 grams"
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "Launch batch already reserved",
+            "value": 0.68
+          },
+          {
+            "type": "stat",
+            "value": 1999,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "launch price"
+          }
+        ],
+        "cta": {
+          "text": "Reserve before it sells out",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "STANDARDS",
+          "text": "One cable to charge everything"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "USB-C is the universal port now",
+            "sub": "The EU requires it on new phones"
+          },
+          {
+            "type": "stat",
+            "value": 240,
+            "prefix": "",
+            "suffix": " W",
+            "decimals": 0,
+            "label": "max power with USB PD 3.1"
+          },
+          {
+            "type": "chart",
+            "title": "Max data rate",
+            "unit": "Gbps",
+            "bars": [
+              {
+                "label": "USB 2.0",
+                "value": 0.48
+              },
+              {
+                "label": "USB 3.2",
+                "value": 20
+              },
+              {
+                "label": "USB4",
+                "value": 40
+              },
+              {
+                "label": "USB4 v2",
+                "value": 80
+              }
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Check your cable specs",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "E-WASTE",
+          "text": "Where do old phones go?"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 62,
+            "prefix": "",
+            "suffix": " Mt",
+            "decimals": 0,
+            "label": "of e-waste generated in 2022"
+          },
+          {
+            "type": "progress",
+            "label": "Formally collected and recycled",
+            "value": 0.22
+          },
+          {
+            "type": "headline",
+            "text": "Your junk drawer holds real gold",
+            "sub": "Plus copper, silver and cobalt"
+          },
+          {
+            "type": "bullets",
+            "title": "Do This Instead",
+            "items": [
+              "Trade in old devices",
+              "Use certified recyclers",
+              "Repair before replacing"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Clear out that drawer",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "SPACE TECH",
+          "text": "Internet from 550 km up"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Many low satellites beat one high one",
+            "sub": "Thousands now circle in low orbit"
+          },
+          {
+            "type": "chart",
+            "title": "Orbit altitude",
+            "unit": "km",
+            "bars": [
+              {
+                "label": "Low orbit",
+                "value": 550
+              },
+              {
+                "label": "GPS",
+                "value": 20200
+              },
+              {
+                "label": "Geo",
+                "value": 35786
+              }
+            ]
+          },
+          {
+            "type": "chart",
+            "title": "Typical round-trip latency",
+            "unit": "ms",
+            "bars": [
+              {
+                "label": "Geo sat",
+                "value": 600
+              },
+              {
+                "label": "Low orbit",
+                "value": 40
+              },
+              {
+                "label": "Fiber",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Closer orbit, faster response",
+            "sub": "Good enough for video calls and gaming"
+          }
+        ],
+        "cta": {
+          "text": "Follow for space tech",
+          "sub": "New posts weekly"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "Y2K 2.0",
+          "text": "Some computers break in 2038"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "32-bit clocks overflow in 2038",
+            "sub": "Jan 19, 03:14:07 UTC, to be exact"
+          },
+          {
+            "type": "stat",
+            "value": 68,
+            "prefix": "",
+            "suffix": " yrs",
+            "decimals": 0,
+            "label": "after 1970, the counter runs out"
+          },
+          {
+            "type": "bullets",
+            "title": "Who's At Risk",
+            "items": [
+              "Old embedded systems",
+              "32-bit databases",
+              "Legacy file formats"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Share with a developer",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "INTERNET",
+          "text": "The internet ran out of addresses"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 4.3,
+            "prefix": "",
+            "suffix": "B",
+            "decimals": 1,
+            "label": "possible IPv4 addresses"
+          },
+          {
+            "type": "headline",
+            "text": "The global IPv4 pool ran dry",
+            "sub": "IANA handed out its last blocks in 2011"
+          },
+          {
+            "type": "bullets",
+            "title": "How We Coped",
+            "items": [
+              "NAT and shared IPs",
+              "Address resale markets",
+              "Gradual IPv6 rollout"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 128,
+            "prefix": "",
+            "suffix": "-bit",
+            "decimals": 0,
+            "label": "IPv6 addresses, versus 32-bit"
+          },
+          {
+            "type": "headline",
+            "text": "More addresses than grains of sand",
+            "sub": "About 3.4 x 10^38 of them"
+          }
+        ],
+        "cta": {
+          "text": "Follow for more",
+          "sub": "New posts weekly"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "QUANTUM",
+          "text": "Quantum computers aren't faster laptops"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Qubits use superposition and entanglement",
+            "sub": "A different kind of math machine"
+          },
+          {
+            "type": "stat",
+            "value": 1024,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "states described by 10 qubits"
+          },
+          {
+            "type": "bullets",
+            "title": "Good At",
+            "items": [
+              "Simulating molecules",
+              "Some optimization problems",
+              "Breaking older encryption"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Error correction is the big hurdle",
+            "sub": "Qubits are fragile and noisy"
+          }
+        ],
+        "cta": {
+          "text": "Follow for quantum basics",
+          "sub": "New posts weekly"
+        }
+      }
+    ]
+  },
+  "motivation": {
+    "label": "Motivational Quote",
+    "icon": "star",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "MONDAY RESET",
+          "text": "1% better every day adds up"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 37.8,
+            "prefix": "",
+            "suffix": "x",
+            "decimals": 1,
+            "label": "1.01 to the 365th power"
+          },
+          {
+            "type": "stat",
+            "value": 0.03,
+            "prefix": "",
+            "suffix": "x",
+            "decimals": 2,
+            "label": "0.99 to the 365th power"
+          },
+          {
+            "type": "headline",
+            "text": "Small habits, compounding quietly",
+            "sub": "Direction matters more than speed"
+          },
+          {
+            "type": "quote",
+            "text": "You don't need a new life. You need a better Tuesday."
+          }
+        ],
+        "cta": {
+          "text": "Pick your 1% today",
+          "sub": "Follow for daily fuel"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "STOIC WISDOM",
+          "text": "What blocks you can build you"
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "The impediment to action advances action. What stands in the way becomes the way.",
+            "author": "Marcus Aurelius"
+          },
+          {
+            "type": "bullets",
+            "title": "Try This Today",
+            "items": [
+              "Name the obstacle",
+              "Ask what it teaches",
+              "Take one small step"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Hard days are training days"
+          }
+        ],
+        "cta": {
+          "text": "Save this for tough days",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "START SMALL",
+          "text": "Stop waiting for the perfect moment"
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "A journey of a thousand miles begins with a single step.",
+            "author": "Lao Tzu"
+          },
+          {
+            "type": "headline",
+            "text": "Action creates motivation, not the reverse"
+          },
+          {
+            "type": "bullets",
+            "title": "Your First Step",
+            "items": [
+              "Open the document",
+              "Lace up the shoes",
+              "Send the email"
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "Week 1 of 4 done",
+            "value": 0.25
+          },
+          {
+            "type": "headline",
+            "text": "Started beats perfect, every time"
+          }
+        ],
+        "cta": {
+          "text": "Take one step now",
+          "sub": "Follow for daily fuel"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "OVERTHINKING",
+          "text": "Most of your fears never arrive"
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "We suffer more often in imagination than in reality.",
+            "author": "Seneca"
+          },
+          {
+            "type": "headline",
+            "text": "Fear is a forecast, not a fact"
+          },
+          {
+            "type": "bullets",
+            "title": "When Anxiety Spikes",
+            "items": [
+              "Write the worst case",
+              "Write what you'd do",
+              "Do the next small thing"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Act on what's in front of you",
+            "sub": "Let tomorrow handle tomorrow"
+          }
+        ],
+        "cta": {
+          "text": "Send this to a friend",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LESS TALK",
+          "text": "Stop announcing. Start doing."
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "Well done is better than well said.",
+            "author": "Benjamin Franklin"
+          },
+          {
+            "type": "bullets",
+            "title": "Quiet Progress",
+            "items": [
+              "Ship it unannounced",
+              "Let results talk",
+              "Track it privately"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Your results will do the talking"
+          }
+        ],
+        "cta": {
+          "text": "Work in silence today",
+          "sub": "Follow for daily fuel"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "TODAY COUNTS",
+          "text": "Someday isn't on the calendar"
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "Begin at once to live, and count each separate day as a separate life.",
+            "author": "Seneca"
+          },
+          {
+            "type": "stat",
+            "value": 4174,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "weeks in an 80-year life"
+          },
+          {
+            "type": "progress",
+            "label": "At 30, weeks already lived",
+            "value": 0.375
+          },
+          {
+            "type": "headline",
+            "text": "Spend this week like it matters",
+            "sub": "Because it's one of the few"
+          },
+          {
+            "type": "bullets",
+            "title": "Make It Count",
+            "items": [
+              "One meaningful task",
+              "One real conversation",
+              "One hour unplugged"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Start today, not someday",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "DISCIPLINE",
+          "text": "Motivation fades. Systems don't."
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Build the system, not the mood"
+          },
+          {
+            "type": "stat",
+            "value": 66,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "days, on average, to automatic"
+          },
+          {
+            "type": "bullets",
+            "title": "Make It Automatic",
+            "items": [
+              "Same time every day",
+              "Prep the night before",
+              "Never miss twice"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Show up on the bad days too",
+            "sub": "Those reps count double"
+          }
+        ],
+        "cta": {
+          "text": "Set your habit time",
+          "sub": "Follow for daily fuel"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "CHARACTER",
+          "text": "Stop debating who you should be"
+        },
+        "beats": [
+          {
+            "type": "quote",
+            "text": "Waste no more time arguing about what a good man should be. Be one.",
+            "author": "Marcus Aurelius"
+          },
+          {
+            "type": "bullets",
+            "title": "Today, Just",
+            "items": [
+              "Keep one promise",
+              "Help one person",
+              "Tell the truth"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Character is what you do daily"
+          }
+        ],
+        "cta": {
+          "text": "Keep one promise today",
+          "sub": "Follow for more"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "KEEP GOING",
+          "text": "Failure is data, not a verdict"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Every no teaches you something",
+            "sub": "Collect them on purpose"
+          },
+          {
+            "type": "stat",
+            "value": 10,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "rejections to aim for monthly"
+          },
+          {
+            "type": "progress",
+            "label": "Rejections collected: 7 of 10",
+            "value": 0.7
+          },
+          {
+            "type": "bullets",
+            "title": "After A Setback",
+            "items": [
+              "Name what happened",
+              "Find one lesson",
+              "Adjust and retry"
+            ]
+          },
+          {
+            "type": "quote",
+            "text": "You are not behind. You are building."
+          }
+        ],
+        "cta": {
+          "text": "Go collect a no",
+          "sub": "Follow for daily fuel"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PERMISSION",
+          "text": "Rest is part of the work"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Burnout isn't a badge of honor"
+          },
+          {
+            "type": "bullets",
+            "title": "Real Rest Looks Like",
+            "items": [
+              "A walk without your phone",
+              "Sleep without guilt",
+              "Saying no, kindly"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 7,
+            "prefix": "",
+            "suffix": "+ h",
+            "decimals": 0,
+            "label": "of sleep, non-negotiable"
+          },
+          {
+            "type": "quote",
+            "text": "Rest so you can return, not so you can escape."
+          }
+        ],
+        "cta": {
+          "text": "Take a real break",
+          "sub": "Follow for more"
+        }
+      }
+    ]
+  },
+  "science": {
+    "label": "Science Fact Explainer",
+    "icon": "atom",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "OCEAN FACT",
+          "text": "This animal has three hearts"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 3,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "hearts: two for gills, one body"
+          },
+          {
+            "type": "headline",
+            "text": "An octopus has blue blood",
+            "sub": "Copper-based hemocyanin carries its oxygen"
+          },
+          {
+            "type": "progress",
+            "label": "Share of neurons in its arms",
+            "value": 0.67
+          },
+          {
+            "type": "bullets",
+            "title": "It Can Also",
+            "items": [
+              "Change color in a flash",
+              "Squeeze through tiny gaps",
+              "Taste with its suckers"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Share this with a friend",
+          "sub": "Follow for daily facts"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "SPACE FACT",
+          "text": "You see the Sun 8 minutes late"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 8.3,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 1,
+            "label": "for sunlight to reach Earth"
+          },
+          {
+            "type": "stat",
+            "value": 300,
+            "prefix": "",
+            "suffix": "K",
+            "decimals": 0,
+            "label": "km per second, light's speed"
+          },
+          {
+            "type": "headline",
+            "text": "If it vanished, we wouldn't know yet",
+            "sub": "Gravity also travels at light speed"
+          }
+        ],
+        "cta": {
+          "text": "Follow for space facts",
+          "sub": "New facts daily"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "WEIRD BUT TRUE",
+          "text": "Your banana is slightly radioactive"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Potassium-40 is the source",
+            "sub": "A natural isotope in all potassium"
+          },
+          {
+            "type": "stat",
+            "value": 0.1,
+            "prefix": "",
+            "suffix": " uSv",
+            "decimals": 1,
+            "label": "dose from eating one banana"
+          },
+          {
+            "type": "chart",
+            "title": "Radiation dose comparison",
+            "unit": "uSv",
+            "bars": [
+              {
+                "label": "Banana",
+                "value": 0.1
+              },
+              {
+                "label": "Dental",
+                "value": 5
+              },
+              {
+                "label": "NY-LA",
+                "value": 40
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Completely safe to eat",
+            "sub": "Your body keeps potassium levels steady"
+          },
+          {
+            "type": "bullets",
+            "title": "Also Radioactive",
+            "items": [
+              "Brazil nuts",
+              "Potatoes",
+              "Your own body"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Share this weird fact",
+          "sub": "Follow for daily facts"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "FOOD SCIENCE",
+          "text": "Why honey almost never spoils"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 17,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 0,
+            "label": "water, too little for microbes"
+          },
+          {
+            "type": "bullets",
+            "title": "Why It Lasts",
+            "items": [
+              "Very low moisture",
+              "Acidic, pH around 3.9",
+              "Makes hydrogen peroxide"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Seal it to keep moisture out"
+          },
+          {
+            "type": "headline",
+            "text": "Crystallized honey is still good",
+            "sub": "Warm it gently to re-liquefy"
+          }
+        ],
+        "cta": {
+          "text": "Check your pantry now",
+          "sub": "Follow for daily facts"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "BODY FACT",
+          "text": "Babies have more bones than you"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 300,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "bones, roughly, at birth"
+          },
+          {
+            "type": "stat",
+            "value": 206,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "bones in an adult skeleton"
+          },
+          {
+            "type": "headline",
+            "text": "They fuse together as you grow",
+            "sub": "Like the plates of your skull"
+          }
+        ],
+        "cta": {
+          "text": "Follow for body facts",
+          "sub": "New facts daily"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PLANET EARTH",
+          "text": "Only a sliver of water is fresh"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "All water on Earth",
+            "unit": "%",
+            "bars": [
+              {
+                "label": "Oceans",
+                "value": 96.5
+              },
+              {
+                "label": "Fresh",
+                "value": 2.5
+              },
+              {
+                "label": "Other salt",
+                "value": 0.9
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Just 2.5% is fresh water",
+            "sub": "And most of it is frozen"
+          },
+          {
+            "type": "progress",
+            "label": "Freshwater locked in ice",
+            "value": 0.69
+          },
+          {
+            "type": "headline",
+            "text": "Groundwater holds most of the rest",
+            "sub": "About 30% of all freshwater"
+          },
+          {
+            "type": "stat",
+            "value": 1.2,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 1,
+            "label": "of freshwater is surface water"
+          }
+        ],
+        "cta": {
+          "text": "Share this with someone",
+          "sub": "Follow for daily facts"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "TINY BUT TOUGH",
+          "text": "The animal that survived open space"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 0.5,
+            "prefix": "",
+            "suffix": " mm",
+            "decimals": 1,
+            "label": "long, the size of most tardigrades"
+          },
+          {
+            "type": "bullets",
+            "title": "It Can Survive",
+            "items": [
+              "Vacuum of space",
+              "Near absolute zero",
+              "Years without water",
+              "Intense radiation"
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "It dries out and shuts down",
+            "sub": "A state called cryptobiosis"
+          },
+          {
+            "type": "stat",
+            "value": 2007,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "year tardigrades survived open space"
+          }
+        ],
+        "cta": {
+          "text": "Follow for weird animals",
+          "sub": "New facts daily"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "WEATHER FACT",
+          "text": "Lightning is hotter than the Sun"
+        },
+        "beats": [
+          {
+            "type": "chart",
+            "title": "Peak temperature",
+            "unit": "F",
+            "bars": [
+              {
+                "label": "Lightning",
+                "value": 50000
+              },
+              {
+                "label": "Sun",
+                "value": 10000
+              },
+              {
+                "label": "Lava",
+                "value": 2000
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 5,
+            "prefix": "",
+            "suffix": "x",
+            "decimals": 0,
+            "label": "hotter than the Sun's surface"
+          },
+          {
+            "type": "headline",
+            "text": "Thunder is air expanding explosively",
+            "sub": "Heated in a few millionths of a second"
+          }
+        ],
+        "cta": {
+          "text": "Share before the next storm",
+          "sub": "Follow for daily facts"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "YOUR DNA",
+          "text": "2 meters of DNA in each cell"
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 2,
+            "prefix": "",
+            "suffix": " m",
+            "decimals": 0,
+            "label": "of DNA in each cell"
+          },
+          {
+            "type": "headline",
+            "text": "Packed into a nucleus 6 microns wide",
+            "sub": "Wound tightly around proteins"
+          },
+          {
+            "type": "stat",
+            "value": 3.1,
+            "prefix": "",
+            "suffix": "B",
+            "decimals": 1,
+            "label": "base pairs in your genome"
+          },
+          {
+            "type": "bullets",
+            "title": "Written In 4 Letters",
+            "items": [
+              "A - adenine",
+              "T - thymine",
+              "C - cytosine",
+              "G - guanine"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 99.9,
+            "prefix": "",
+            "suffix": "%",
+            "decimals": 1,
+            "label": "identical between any two people"
+          }
+        ],
+        "cta": {
+          "text": "Follow for more",
+          "sub": "New facts daily"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "SPACE FACT",
+          "text": "Why space is completely silent"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Sound needs matter to travel through",
+            "sub": "Space is a near-perfect vacuum"
+          },
+          {
+            "type": "chart",
+            "title": "Speed of sound",
+            "unit": "m/s",
+            "bars": [
+              {
+                "label": "Air",
+                "value": 343
+              },
+              {
+                "label": "Water",
+                "value": 1480
+              },
+              {
+                "label": "Steel",
+                "value": 5960
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 4,
+            "prefix": "",
+            "suffix": "x",
+            "decimals": 0,
+            "label": "faster in water than air"
+          },
+          {
+            "type": "headline",
+            "text": "Radio waves don't need air",
+            "sub": "That's how astronauts talk"
+          }
+        ],
+        "cta": {
+          "text": "Follow for space facts",
+          "sub": "New facts daily"
+        }
+      }
+    ]
+  },
+  "music_promo": {
+    "label": "Music Release Promo",
+    "icon": "note",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "NEW SINGLE",
+          "text": "Juno Vale's 'Glass Hours' drops Friday"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "'Glass Hours' - out this Friday",
+            "sub": "Written in one night in Lisbon"
+          },
+          {
+            "type": "quote",
+            "text": "The song I was scared to release.",
+            "author": "Juno Vale"
+          },
+          {
+            "type": "stat",
+            "value": 128,
+            "prefix": "",
+            "suffix": " BPM",
+            "decimals": 0,
+            "label": "made for late-night drives"
+          },
+          {
+            "type": "bullets",
+            "title": "Pre-Save Perks",
+            "items": [
+              "Early lyric video",
+              "Signed poster raffle",
+              "Exclusive acoustic take"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Pre-save now",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "ALBUM ANNOUNCE",
+          "text": "12 tracks. Three years. One album."
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 12,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "tracks on 'Low Tide Radio'"
+          },
+          {
+            "type": "headline",
+            "text": "Copper Lanterns return March 14",
+            "sub": "Vinyl, CD and every streaming service"
+          },
+          {
+            "type": "bullets",
+            "title": "Featuring",
+            "items": [
+              "Lead single 'Driftwood'",
+              "A 7-minute closer",
+              "Two acoustic interludes"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Pre-order the vinyl",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "TOUR DATES",
+          "text": "Maren Sky is coming to you"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "The Northern Lights Tour",
+            "sub": "Spring through summer"
+          },
+          {
+            "type": "stat",
+            "value": 24,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "cities across North America"
+          },
+          {
+            "type": "chart",
+            "title": "Presale sold by city",
+            "unit": "%",
+            "bars": [
+              {
+                "label": "Chicago",
+                "value": 92
+              },
+              {
+                "label": "Denver",
+                "value": 85
+              },
+              {
+                "label": "Austin",
+                "value": 78
+              },
+              {
+                "label": "Seattle",
+                "value": 96
+              }
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "All presale tickets claimed",
+            "value": 0.81
+          },
+          {
+            "type": "quote",
+            "text": "These songs were made for loud rooms.",
+            "author": "Maren Sky"
+          }
+        ],
+        "cta": {
+          "text": "Grab tickets before Friday",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PREMIERE",
+          "text": "One take. No cuts. Watch closely."
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "'Concrete Bloom' video out now",
+            "sub": "Kilo Avenue, shot in one take"
+          },
+          {
+            "type": "stat",
+            "value": 47,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "attempts to nail the shot"
+          },
+          {
+            "type": "bullets",
+            "title": "Spot The Details",
+            "items": [
+              "A hidden album date",
+              "Three surprise cameos",
+              "One reversed verse"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 3.8,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 1,
+            "label": "of nonstop choreography"
+          }
+        ],
+        "cta": {
+          "text": "Watch the full video",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "REMIX PACK",
+          "text": "Your favorite ballad, now for clubs"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Remixes By",
+            "items": [
+              "Sola Drift",
+              "KVN Rotary",
+              "Mira Static"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 124,
+            "prefix": "",
+            "suffix": " BPM",
+            "decimals": 0,
+            "label": "club edit, up from 82"
+          },
+          {
+            "type": "headline",
+            "text": "Lumi and the Tides, reimagined",
+            "sub": "Out now everywhere"
+          }
+        ],
+        "cta": {
+          "text": "Stream the remixes",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "DEBUT EP",
+          "text": "Made in a bedroom. Heard everywhere."
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Velvet Ashby: 'Paper Moons' EP",
+            "sub": "Out this Friday"
+          },
+          {
+            "type": "bullets",
+            "title": "Tracklist",
+            "items": [
+              "1. Paper Moons",
+              "2. Gasoline Prayer",
+              "3. Kitchen Light",
+              "4. Slow Burn Sunday"
+            ]
+          },
+          {
+            "type": "quote",
+            "text": "Every song is a page from my diary.",
+            "author": "Velvet Ashby"
+          },
+          {
+            "type": "stat",
+            "value": 15,
+            "prefix": "",
+            "suffix": " min",
+            "decimals": 0,
+            "label": "of brand-new music"
+          },
+          {
+            "type": "progress",
+            "label": "Pre-save goal",
+            "value": 0.73
+          }
+        ],
+        "cta": {
+          "text": "Pre-save the EP",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MILESTONE",
+          "text": "50 million streams. Something's coming."
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 50,
+            "prefix": "",
+            "suffix": "M",
+            "decimals": 0,
+            "label": "streams on 'Summer Static'"
+          },
+          {
+            "type": "chart",
+            "title": "Harlow Grey monthly listeners",
+            "unit": "K",
+            "bars": [
+              {
+                "label": "Jan",
+                "value": 120
+              },
+              {
+                "label": "Mar",
+                "value": 340
+              },
+              {
+                "label": "May",
+                "value": 610
+              },
+              {
+                "label": "Jul",
+                "value": 980
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Thank you for every replay",
+            "sub": "Deluxe edition drops next week"
+          },
+          {
+            "type": "bullets",
+            "title": "Deluxe Adds",
+            "items": [
+              "Two unreleased songs",
+              "Live from Brooklyn",
+              "A stripped version"
+            ]
+          }
+        ],
+        "cta": {
+          "text": "Turn on notifications",
+          "sub": "@harlowgrey"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LIMITED VINYL",
+          "text": "Only 500 copies. Hand-numbered."
+        },
+        "beats": [
+          {
+            "type": "stat",
+            "value": 500,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "copies of 'Hollow Season'"
+          },
+          {
+            "type": "bullets",
+            "title": "Inside The Sleeve",
+            "items": [
+              "Marbled amber vinyl",
+              "Full lyric booklet",
+              "Signed art print"
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "Already sold",
+            "value": 0.64
+          }
+        ],
+        "cta": {
+          "text": "Claim your copy",
+          "sub": "The Dusk Choir store"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LIVE TONIGHT",
+          "text": "Hear the album before anyone else"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Orion Bay listening party, 8 PM ET",
+            "sub": "Streaming live on our channel"
+          },
+          {
+            "type": "stat",
+            "value": 10,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "unreleased tracks, front to back"
+          },
+          {
+            "type": "bullets",
+            "title": "Tonight",
+            "items": [
+              "Full album playback",
+              "Live Q&A with the band",
+              "Surprise acoustic set"
+            ]
+          },
+          {
+            "type": "quote",
+            "text": "We want you in the room with us.",
+            "author": "Orion Bay"
+          },
+          {
+            "type": "progress",
+            "label": "RSVP spots filled",
+            "value": 0.88
+          }
+        ],
+        "cta": {
+          "text": "RSVP before it fills",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "COLLAB",
+          "text": "Two worlds, one song"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Sable Kid x Indigo Fern",
+            "sub": "'Tidal Lines' out this Friday"
+          },
+          {
+            "type": "chart",
+            "title": "The genre blend",
+            "unit": "%",
+            "bars": [
+              {
+                "label": "R&B",
+                "value": 40
+              },
+              {
+                "label": "Folk",
+                "value": 35
+              },
+              {
+                "label": "House",
+                "value": 25
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 3,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "countries, recorded remotely"
+          },
+          {
+            "type": "headline",
+            "text": "Pre-save to unlock the teaser"
+          }
+        ],
+        "cta": {
+          "text": "Pre-save Tidal Lines",
+          "sub": "Link in bio"
+        }
+      }
+    ]
+  },
+  "ecommerce": {
+    "label": "E-commerce Product Launch",
+    "icon": "bag",
+    "videos": [
+      {
+        "hook": {
+          "kicker": "NEW DROP",
+          "text": "The last backpack you'll buy"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Built For",
+            "items": [
+              "Laptops up to 16 inches",
+              "Carry-on compliant",
+              "Rain, sleet, commutes"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 25,
+            "prefix": "",
+            "suffix": " L",
+            "decimals": 0,
+            "label": "capacity, expands to 32"
+          },
+          {
+            "type": "stat",
+            "value": 1.2,
+            "prefix": "",
+            "suffix": " kg",
+            "decimals": 1,
+            "label": "empty, with 22 pockets"
+          },
+          {
+            "type": "stat",
+            "value": 149,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "Driftline Pack launch price"
+          }
+        ],
+        "cta": {
+          "text": "Shop the drop",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "JUST LAUNCHED",
+          "text": "Your 60-second morning glow routine"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Key Ingredients",
+            "items": [
+              "15% vitamin C",
+              "Ferulic acid",
+              "Hyaluronic acid"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 30,
+            "prefix": "",
+            "suffix": " ml",
+            "decimals": 0,
+            "label": "about two months of mornings"
+          },
+          {
+            "type": "headline",
+            "text": "Morrow Skin Bright Serum",
+            "sub": "Fragrance-free, vegan, small-batch"
+          }
+        ],
+        "cta": {
+          "text": "Try it risk-free",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "PRE-ORDER",
+          "text": "Cafe-level coffee from your counter"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Meet the Grindwell Flat 64",
+            "sub": "Precision burr grinder"
+          },
+          {
+            "type": "stat",
+            "value": 40,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "settings, espresso to cold brew"
+          },
+          {
+            "type": "chart",
+            "title": "Grind time, 18 g dose",
+            "unit": "s",
+            "bars": [
+              {
+                "label": "Espresso",
+                "value": 12
+              },
+              {
+                "label": "Pour-over",
+                "value": 9
+              },
+              {
+                "label": "Press",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "type": "headline",
+            "text": "Quiet enough for 6 AM",
+            "sub": "Under 70 dB while grinding"
+          },
+          {
+            "type": "stat",
+            "value": 249,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "early-bird price"
+          }
+        ],
+        "cta": {
+          "text": "Pre-order yours",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LAUNCH WEEK",
+          "text": "This bottle reminds you to drink"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Tidewell Smart Bottle",
+            "items": [
+              "Glows when you fall behind",
+              "Tracks every sip",
+              "Cold for 24 hours"
+            ]
+          },
+          {
+            "type": "progress",
+            "label": "Today's hydration goal",
+            "value": 0.7
+          },
+          {
+            "type": "stat",
+            "value": 20,
+            "prefix": "",
+            "suffix": " oz",
+            "decimals": 0,
+            "label": "insulated stainless steel"
+          },
+          {
+            "type": "stat",
+            "value": 59,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "launch price, free shipping"
+          }
+        ],
+        "cta": {
+          "text": "Get yours this week",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "BACK IN STOCK",
+          "text": "Sold out twice. Restock drops Friday."
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Halden Cloudstep 2 returns",
+            "sub": "Friday, 10 AM ET"
+          },
+          {
+            "type": "chart",
+            "title": "Weight per shoe",
+            "unit": "g",
+            "bars": [
+              {
+                "label": "Gen 1",
+                "value": 285
+              },
+              {
+                "label": "Gen 2",
+                "value": 241
+              },
+              {
+                "label": "Avg runner",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 128,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "same price as launch"
+          }
+        ],
+        "cta": {
+          "text": "Set a restock reminder",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NEW ARRIVAL",
+          "text": "The desk lamp that follows the sun"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Shifts color through your day",
+            "sub": "Cool at noon, warm by evening"
+          },
+          {
+            "type": "chart",
+            "title": "Color temp by hour",
+            "unit": "K",
+            "bars": [
+              {
+                "label": "9 AM",
+                "value": 5000
+              },
+              {
+                "label": "1 PM",
+                "value": 5500
+              },
+              {
+                "label": "6 PM",
+                "value": 3500
+              },
+              {
+                "label": "9 PM",
+                "value": 2700
+              }
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 95,
+            "prefix": "",
+            "suffix": "+",
+            "decimals": 0,
+            "label": "CRI for true-to-life color"
+          },
+          {
+            "type": "bullets",
+            "title": "In The Box",
+            "items": [
+              "Lumora aluminum arm lamp",
+              "USB-C power adapter",
+              "Desk clamp and base"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 129,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "launch price"
+          }
+        ],
+        "cta": {
+          "text": "Upgrade your desk",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "MADE TO LAST",
+          "text": "One pan for the next century"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "Why It's Different",
+            "items": [
+              "Machined smooth surface",
+              "Pre-seasoned 3 times",
+              "Cast in Ohio"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 5.1,
+            "prefix": "",
+            "suffix": " lb",
+            "decimals": 1,
+            "label": "10-inch skillet, lighter than most"
+          },
+          {
+            "type": "headline",
+            "text": "Oven, grill, campfire. Done.",
+            "sub": "Harth Cookware No. 10"
+          },
+          {
+            "type": "stat",
+            "value": 95,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "launch price"
+          }
+        ],
+        "cta": {
+          "text": "Shop the skillet",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NEW BOX",
+          "text": "8 small-batch snacks, every month"
+        },
+        "beats": [
+          {
+            "type": "bullets",
+            "title": "In December's Box",
+            "items": [
+              "Chili mango crisps",
+              "Miso caramel popcorn",
+              "Sea salt rye crackers"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 24,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "per Crumb Club box, cancel anytime"
+          },
+          {
+            "type": "progress",
+            "label": "December boxes claimed",
+            "value": 0.9
+          }
+        ],
+        "cta": {
+          "text": "Claim your box",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "LAUNCH DAY",
+          "text": "36 hours of music. Zero wires."
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Meet Aurelle Buds",
+            "sub": "Noise canceling, all-day comfort"
+          },
+          {
+            "type": "chart",
+            "title": "Battery life",
+            "unit": "h",
+            "bars": [
+              {
+                "label": "Buds",
+                "value": 8
+              },
+              {
+                "label": "Case",
+                "value": 28
+              },
+              {
+                "label": "Total",
+                "value": 36
+              }
+            ]
+          },
+          {
+            "type": "bullets",
+            "title": "Highlights",
+            "items": [
+              "Adaptive noise canceling",
+              "IPX5 sweat resistant",
+              "Multipoint pairing"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 8,
+            "prefix": "",
+            "suffix": " h",
+            "decimals": 0,
+            "label": "per charge, ANC on"
+          },
+          {
+            "type": "stat",
+            "value": 99,
+            "prefix": "$",
+            "suffix": "",
+            "decimals": 0,
+            "label": "launch price"
+          }
+        ],
+        "cta": {
+          "text": "Order yours today",
+          "sub": "Link in bio"
+        }
+      },
+      {
+        "hook": {
+          "kicker": "NEW FLAVOR",
+          "text": "Protein that tastes like dessert"
+        },
+        "beats": [
+          {
+            "type": "headline",
+            "text": "Field Fuel Salted Cacao Crunch",
+            "sub": "Now in stores and online"
+          },
+          {
+            "type": "stat",
+            "value": 25,
+            "prefix": "",
+            "suffix": " g",
+            "decimals": 0,
+            "label": "plant protein per scoop"
+          },
+          {
+            "type": "bullets",
+            "title": "Made With",
+            "items": [
+              "Pea and pumpkin seed",
+              "Real cacao",
+              "No added sugar"
+            ]
+          },
+          {
+            "type": "stat",
+            "value": 30,
+            "prefix": "",
+            "suffix": "",
+            "decimals": 0,
+            "label": "servings per bag"
+          }
+        ],
+        "cta": {
+          "text": "Grab the new flavor",
+          "sub": "Link in bio"
+        }
+      }
+    ]
+  }
+}

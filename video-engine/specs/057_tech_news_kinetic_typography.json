@@ -1,0 +1,102 @@
+{
+  "audio": {
+    "seed": 395
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 57,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "Wi-Fi 7 is here. Need it?"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "kicker": "WI-FI 7",
+          "size": "xl",
+          "text": "Wi-Fi 7 is here. Need it?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Wi-Fi 5",
+              "value": 3.5
+            },
+            {
+              "label": "Wi-Fi 6",
+              "value": 9.6
+            },
+            {
+              "label": "Wi-Fi 7",
+              "value": 46
+            }
+          ],
+          "title": "Max theoretical speed",
+          "type": "bar_chart",
+          "unit": "Gbps"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "channels, double Wi-Fi 6",
+          "suffix": " MHz",
+          "type": "stat_counter",
+          "value": 320
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Multi-link operation",
+            "4K-QAM modulation",
+            "Lower latency"
+          ],
+          "title": "Key Upgrades",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "A new router alone won't unlock it",
+          "text": "Your devices need Wi-Fi 7 too",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Check your devices first",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

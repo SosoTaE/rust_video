@@ -1,0 +1,81 @@
+{
+  "audio": {
+    "seed": 304
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 44,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "Norway's longest fjord, by boat"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "plane",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NORWAY",
+          "size": "xl",
+          "text": "Norway's longest fjord, by boat",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "long: the Sognefjord",
+          "suffix": " km",
+          "type": "stat_counter",
+          "value": 205
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "deep at its deepest point",
+          "suffix": " m",
+          "type": "stat_counter",
+          "value": 1308
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Then flooded by the sea",
+          "text": "Carved by glaciers over ice ages",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save for your fjord trip",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

@@ -1,0 +1,99 @@
+{
+  "audio": {
+    "seed": 612
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 88,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Made in a bedroom. Heard everywhere."
+  },
+  "scenes": [
+    {
+      "duration": 2.1,
+      "layers": [
+        {
+          "kicker": "DEBUT EP",
+          "size": "xl",
+          "text": "Made in a bedroom. Heard everywhere.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "sub": "Out this Friday",
+          "text": "Velvet Ashby: 'Paper Moons' EP",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "items": [
+            "1. Paper Moons",
+            "2. Gasoline Prayer",
+            "3. Kitchen Light",
+            "4. Slow Burn Sunday"
+          ],
+          "title": "Tracklist",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "author": "Velvet Ashby",
+          "text": "Every song is a page from my diary.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "of brand-new music",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 15
+        }
+      ]
+    },
+    {
+      "duration": 2.1,
+      "layers": [
+        {
+          "label": "Pre-save goal",
+          "type": "progress_bar",
+          "value": 0.73
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Pre-save the EP",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

@@ -1,0 +1,78 @@
+{
+  "audio": {
+    "seed": 94
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 14,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "The free supplement nobody takes"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "RECOVERY",
+          "size": "xl",
+          "text": "The free supplement nobody takes",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Training is only the signal",
+          "text": "Sleep is when muscle rebuilds",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "nightly sleep for adults",
+          "suffix": "+ h",
+          "type": "stat_counter",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Same wake time daily",
+            "Cool, dark bedroom",
+            "No caffeine after 2 PM"
+          ],
+          "title": "Sleep Better Tonight",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Go to bed earlier",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

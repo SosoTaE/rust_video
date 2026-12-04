@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 136
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 20,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "landscape",
+    "style": "minimal_clean",
+    "title": "Fix your squat with 3 cues"
+  },
+  "scenes": [
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "name": "dumbbell",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LEG DAY",
+          "size": "xl",
+          "text": "Fix your squat with 3 cues",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "items": [
+            "Tripod foot, grip floor",
+            "Brace before you drop",
+            "Knees track over toes"
+          ],
+          "title": "The 3 Cues",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "Not back like a chair",
+          "text": "Sit down between your heels",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.0,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "slow lowering on every rep",
+          "suffix": " sec",
+          "type": "stat_counter",
+          "value": 3
+        }
+      ]
+    },
+    {
+      "duration": 3.9,
+      "layers": [
+        {
+          "sub": "Check depth and back angle",
+          "text": "Film one set from the side",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this for leg day",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

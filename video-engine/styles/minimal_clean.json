@@ -1,0 +1,40 @@
+{
+  "name": "minimal_clean",
+  "label": "Minimal Clean",
+  "description": "Warm off-white page, one coral accent, light grotesk type, generous whitespace, calm fade-ups and crossfades.",
+  "suits": ["real_estate", "finance", "tech_news", "ecommerce", "science"],
+  "palette": {
+    "bg": "#F6F4F0", "bg2": "#FFFFFF", "surface": "#FFFFFF",
+    "text": "#161616", "muted": "#6B665F",
+    "accent": "#E4572E", "accent2": "#D6D1C9", "accent3": "#A39E96", "on_accent": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": ["segoeuil.ttf", "DejaVuSans-ExtraLight.ttf", "LiberationSans-Regular.ttf"],
+    "body": ["segoeui.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"],
+    "accent": ["seguisb.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"]
+  },
+  "type": {
+    "heading_size": 108, "body_size": 42, "kicker_size": 28, "stat_size": 260,
+    "heading_tracking": -0.02, "kicker_tracking": 0.3, "line_height": 1.04,
+    "align": "left", "heading_color": "text"
+  },
+  "layout": { "margin_x": 0.1, "margin_y": 0.15, "gap": 70, "valign": "center" },
+  "motion": {
+    "enter": "fade_up", "split": "lines", "easing": "ease_out_expo", "duration": 0.9,
+    "stagger": 0.1, "block_stagger": 0.35, "start": 0.15, "exit": "none", "ambient": "none"
+  },
+  "transition": { "type": "crossfade", "duration": 0.45, "easing": "ease_in_out" },
+  "card": { "kind": "none" },
+  "decor": { "kicker": "text", "underline": "bar", "bullet": "dash", "button": "underline", "hook_icon": false },
+  "scene_decor": [
+    { "type": "shape", "shape": "rect", "w": 56, "h": 4, "x": 0.126, "y": 0.075, "color": "accent", "enter": {"type": "fade", "at": 0.1} },
+    { "type": "text", "text": "{scene} / {scenes}", "x": 0.1, "y": 0.93, "align": "left", "size": 24, "font": "accent", "color": "muted", "tracking": 0.2, "enter": {"type": "fade", "at": 0.2} }
+  ],
+  "music": {
+    "bpm": 92, "root": 60, "scale": "major", "progressions": [[1, 5, 6, 4], [6, 4, 1, 5], [1, 6, 4, 5]],
+    "kick": "x.......x.......", "snare": "....x.......x...", "hat": "..x...x...x...x.",
+    "bass_wave": "sine", "bass_pattern": "x.......x...x...", "bass_cutoff": 500,
+    "pad": "sine", "pad_level": 0.35, "lead": "bell", "lead_pattern": "x.....x.....x...", "lead_level": 0.12, "lead_octave": 5,
+    "sfx": "whoosh", "level": 0.8
+  }
+}

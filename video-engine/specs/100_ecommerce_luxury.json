@@ -1,0 +1,119 @@
+{
+  "audio": {
+    "seed": 696
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1080,
+    "w": 1920
+  },
+  "meta": {
+    "index": 100,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "landscape",
+    "style": "luxury",
+    "title": "36 hours of music. Zero wires."
+  },
+  "scenes": [
+    {
+      "duration": 2.1,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LAUNCH DAY",
+          "size": "xl",
+          "text": "36 hours of music. Zero wires.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.1,
+      "layers": [
+        {
+          "sub": "Noise canceling, all-day comfort",
+          "text": "Meet Aurelle Buds",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Buds",
+              "value": 8
+            },
+            {
+              "label": "Case",
+              "value": 28
+            },
+            {
+              "label": "Total",
+              "value": 36
+            }
+          ],
+          "title": "Battery life",
+          "type": "bar_chart",
+          "unit": "h"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "items": [
+            "Adaptive noise canceling",
+            "IPX5 sweat resistant",
+            "Multipoint pairing"
+          ],
+          "title": "Highlights",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "per charge, ANC on",
+          "suffix": " h",
+          "type": "stat_counter",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "duration": 2.1,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "launch price",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 99
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Order yours today",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "luxury"
+}

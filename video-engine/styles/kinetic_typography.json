@@ -1,0 +1,38 @@
+{
+  "name": "kinetic_typography",
+  "label": "Kinetic Typography",
+  "description": "Words are the visuals: heavy condensed-black caps, every line scaled to fill the width, words slamming in on the beat over colour-cycled backgrounds.",
+  "suits": ["motivation", "fitness", "music_promo", "tech_news"],
+  "palette": {
+    "bg": "#0A0A0A", "bg2": "#1F3BFF", "surface": "#161616",
+    "text": "#FFFFFF", "muted": "#D0D0D0",
+    "accent": "#FFE14D", "accent2": "#FF4D4D", "accent3": "#4DD8FF", "on_accent": "#0A0A0A"
+  },
+  "fonts": {
+    "heading": ["seguibl.ttf", "ariblk.ttf", "DejaVuSans-Bold.ttf"],
+    "body": ["segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"],
+    "accent": ["seguibl.ttf", "ariblk.ttf", "DejaVuSans-Bold.ttf"]
+  },
+  "type": {
+    "heading_size": 230, "body_size": 46, "kicker_size": 34, "stat_size": 330,
+    "heading_upper": true, "heading_tracking": -0.03, "kicker_tracking": 0.15, "line_height": 0.9,
+    "align": "center", "heading_mode": "fit_lines", "heading_color": "text", "line_colors": ["text", "accent"]
+  },
+  "layout": { "margin_x": 0.07, "margin_y": 0.12, "gap": 50, "valign": "center" },
+  "motion": {
+    "enter": "slam", "split": "words", "easing": "ease_out_expo", "duration": 0.45,
+    "stagger": 0.17, "block_stagger": 0.3, "start": 0.1, "exit": "zoom_out", "exit_duration": 0.2, "ambient": "pulse",
+    "count_duration": 0.9
+  },
+  "transition": { "type": "zoom", "duration": 0.3, "easing": "ease_in_out_expo", "color": "accent", "cycle": ["zoom", "slide:up", "flash", "slide:left"] },
+  "card": { "kind": "none" },
+  "decor": { "kicker": "pill", "underline": "none", "bullet": "number", "button": "block", "hook_icon": false },
+  "bg_cycle": ["#0A0A0A", "#1F3BFF", "#0A0A0A", "#D81E2C"],
+  "music": {
+    "bpm": 124, "root": 57, "scale": "minor", "progressions": [[1, 6, 7, 5], [1, 4, 6, 7]],
+    "kick": "x...x...x...x...", "snare": "....x.......x...", "hat": "..o...o...o...o.",
+    "bass_wave": "saw", "bass_pattern": "x.o.x.o.x.o.x.o.", "bass_cutoff": 900,
+    "pad": "none", "lead": "square", "lead_pattern": "x..x..x...x..x..", "lead_level": 0.12, "lead_octave": 5,
+    "sfx": "thump", "level": 0.85
+  }
+}

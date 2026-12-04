@@ -1,0 +1,95 @@
+{
+  "audio": {
+    "seed": 661
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 95,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "corporate_professional",
+    "title": "This bottle reminds you to drink"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "LAUNCH WEEK",
+          "size": "xl",
+          "text": "This bottle reminds you to drink",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Glows when you fall behind",
+            "Tracks every sip",
+            "Cold for 24 hours"
+          ],
+          "title": "Tidewell Smart Bottle",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "label": "Today's hydration goal",
+          "type": "progress_bar",
+          "value": 0.7
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "insulated stainless steel",
+          "suffix": " oz",
+          "type": "stat_counter",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "launch price, free shipping",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 59
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Get yours this week",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "corporate_professional"
+}

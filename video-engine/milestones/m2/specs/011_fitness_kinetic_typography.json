@@ -1,0 +1,92 @@
+{
+  "audio": {
+    "seed": 73
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 11,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "Why slow cardio makes you faster"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "ZONE 2",
+          "size": "xl",
+          "text": "Why slow cardio makes you faster",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Roughly 60-70% of max heart rate",
+          "text": "Zone 2: you can still talk",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "weekly moderate cardio, WHO minimum",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 150
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Mon",
+              "value": 40
+            },
+            {
+              "label": "Wed",
+              "value": 40
+            },
+            {
+              "label": "Fri",
+              "value": 35
+            },
+            {
+              "label": "Sun",
+              "value": 45
+            }
+          ],
+          "title": "Sample zone 2 week",
+          "type": "bar_chart",
+          "unit": "min"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Try it this week",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

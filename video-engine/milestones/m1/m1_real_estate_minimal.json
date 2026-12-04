@@ -1,0 +1,27 @@
+{
+  "canvas": { "w": 1080, "h": 1920, "fps": 30 },
+  "style": "minimal_clean",
+  "audio": { "seed": 7 },
+  "meta": { "niche": "real_estate", "title": "Lake views from every room" },
+  "scenes": [
+    { "duration": 2.6, "layers": [
+      { "type": "icon", "name": "house", "size": 150 },
+      { "type": "headline", "kicker": "JUST LISTED", "text": "Lake views from every room", "size": "xl" }
+    ]},
+    { "duration": 3.0, "layers": [
+      { "type": "stat_counter", "value": 4, "suffix": " BD", "label": "bedrooms, 3 full baths" }
+    ]},
+    { "duration": 3.2, "layers": [
+      { "type": "bullet_list", "title": "Inside", "items": ["Chef's kitchen", "Heated oak floors", "Walk-in pantry"] }
+    ]},
+    { "duration": 3.0, "layers": [
+      { "type": "headline", "text": "Private dock. Zero neighbors.", "sub": "2.1 acres on Cedar Lake" }
+    ]},
+    { "duration": 2.8, "layers": [
+      { "type": "stat_counter", "value": 849, "prefix": "$", "suffix": "K", "label": "asking price" }
+    ]},
+    { "duration": 3.0, "layers": [
+      { "type": "cta", "text": "Book a private tour", "sub": "Link in bio" }
+    ]}
+  ]
+}

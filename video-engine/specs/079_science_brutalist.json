@@ -1,0 +1,108 @@
+{
+  "audio": {
+    "seed": 549
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 79,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Only a sliver of water is fresh"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "kicker": "PLANET EARTH",
+          "size": "xl",
+          "text": "Only a sliver of water is fresh",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Oceans",
+              "value": 96.5
+            },
+            {
+              "label": "Fresh",
+              "value": 2.5
+            },
+            {
+              "label": "Other salt",
+              "value": 0.9
+            }
+          ],
+          "title": "All water on Earth",
+          "type": "bar_chart",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "And most of it is frozen",
+          "text": "Just 2.5% is fresh water",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "label": "Freshwater locked in ice",
+          "type": "progress_bar",
+          "value": 0.69
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "About 30% of all freshwater",
+          "text": "Groundwater holds most of the rest",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "of freshwater is surface water",
+          "suffix": "%",
+          "type": "stat_counter",
+          "value": 1.2
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for daily facts",
+          "text": "Share this with someone",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

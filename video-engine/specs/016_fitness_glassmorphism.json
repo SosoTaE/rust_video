@@ -1,0 +1,110 @@
+{
+  "audio": {
+    "seed": 108
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 16,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "glassmorphism",
+    "title": "Planks: quality beats minutes"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "dumbbell",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "CORE",
+          "size": "xl",
+          "text": "Planks: quality beats minutes",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "perfect hold beats sloppy minutes",
+          "suffix": " sec",
+          "type": "stat_counter",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Squeeze glutes hard",
+            "Ribs down, neck long",
+            "Push the floor away"
+          ],
+          "title": "Form Check",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Plank",
+              "value": 30
+            },
+            {
+              "label": "Side L",
+              "value": 20
+            },
+            {
+              "label": "Side R",
+              "value": 20
+            },
+            {
+              "label": "Dead bug",
+              "value": 40
+            }
+          ],
+          "title": "Core circuit",
+          "type": "bar_chart",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "text": "Rest 30 seconds, repeat 3 rounds",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this core circuit",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "glassmorphism"
+}

@@ -1,0 +1,76 @@
+{
+  "audio": {
+    "seed": 521
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 75,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "You see the Sun 8 minutes late"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "SPACE FACT",
+          "size": "xl",
+          "text": "You see the Sun 8 minutes late",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "for sunlight to reach Earth",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 8.3
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "km per second, light's speed",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 300
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Gravity also travels at light speed",
+          "text": "If it vanished, we wouldn't know yet",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "New facts daily",
+          "text": "Follow for space facts",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

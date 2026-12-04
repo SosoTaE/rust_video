@@ -1,0 +1,111 @@
+{
+  "audio": {
+    "seed": 227
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 33,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Fluffy rice, never mushy again"
+  },
+  "scenes": [
+    {
+      "duration": 1.9,
+      "layers": [
+        {
+          "kicker": "RICE 101",
+          "size": "xl",
+          "text": "Fluffy rice, never mushy again",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "That starch is what makes it gummy",
+          "text": "Rinse off the surface starch",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Jasmine",
+              "value": 1.25
+            },
+            {
+              "label": "Basmati",
+              "value": 1.5
+            },
+            {
+              "label": "Brown",
+              "value": 2.25
+            }
+          ],
+          "title": "Water per cup of rice",
+          "type": "bar_chart",
+          "unit": "cup"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "items": [
+            "Rinse until water runs clear",
+            "Simmer covered on low",
+            "Rest off heat, lid on"
+          ],
+          "title": "Steps",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "rest, and don't peek",
+          "suffix": " min",
+          "type": "stat_counter",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "text": "Fluff with a fork, not a spoon",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save this ratio chart",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

@@ -1,0 +1,98 @@
+{
+  "audio": {
+    "seed": 52
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 8,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "Ski-in cabin with real booking history"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "house",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "MOUNTAIN RETREAT",
+          "size": "xl",
+          "text": "Ski-in cabin with real booking history",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "nights booked last year",
+          "type": "stat_counter",
+          "value": 212
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Winter",
+              "value": 98
+            },
+            {
+              "label": "Spring",
+              "value": 31
+            },
+            {
+              "label": "Summer",
+              "value": 54
+            },
+            {
+              "label": "Fall",
+              "value": 29
+            }
+          ],
+          "title": "Nights booked by season",
+          "type": "bar_chart"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "sold fully furnished",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 535
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "DM us",
+          "text": "Request the rental data",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

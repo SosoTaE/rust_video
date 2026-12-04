@@ -1,0 +1,79 @@
+{
+  "audio": {
+    "seed": 31
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 5,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "A 1962 time capsule, fully restored"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "OPEN HOUSE",
+          "size": "xl",
+          "text": "A 1962 time capsule, fully restored",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "author": "The original owners",
+          "text": "We designed every window around the afternoon light.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Original terrazzo floors",
+            "Walnut built-ins",
+            "Sunken living room"
+          ],
+          "title": "Restored Details",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "asking price",
+          "prefix": "$",
+          "suffix": "K",
+          "type": "stat_counter",
+          "value": 725
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "1-4 PM, link in bio",
+          "text": "Come see it Sunday",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

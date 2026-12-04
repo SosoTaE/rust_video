@@ -1,0 +1,45 @@
+{
+  "name": "corporate_professional",
+  "label": "Corporate Professional",
+  "description": "Cool grey-blue page with a dot grid, navy Calibri type, white shadowed data cards, check bullets, tidy charts and counters, push-slide transitions.",
+  "suits": ["finance", "tech_news", "real_estate", "ecommerce", "science"],
+  "palette": {
+    "bg": "#EEF2F7", "bg2": "#FFFFFF", "surface": "#FFFFFF",
+    "text": "#0F2440", "muted": "#53637A",
+    "accent": "#1F6FEB", "accent2": "#A9BEDA", "accent3": "#13B38B", "on_accent": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": ["calibrib.ttf", "Carlito-Bold.ttf", "DejaVuSans-Bold.ttf"],
+    "body": ["calibri.ttf", "Carlito-Regular.ttf", "DejaVuSans.ttf"],
+    "accent": ["calibrib.ttf", "Carlito-Bold.ttf", "DejaVuSans-Bold.ttf"]
+  },
+  "type": {
+    "heading_size": 100, "body_size": 46, "kicker_size": 30, "stat_size": 230,
+    "heading_tracking": -0.005, "kicker_tracking": 0.12, "line_height": 1.06,
+    "align": "left", "heading_color": "text"
+  },
+  "layout": { "margin_x": 0.085, "margin_y": 0.13, "gap": 56, "valign": "center" },
+  "motion": {
+    "enter": "slide_right", "split": "lines", "easing": "ease_out", "duration": 0.6,
+    "stagger": 0.08, "block_stagger": 0.25, "start": 0.2, "exit": "none", "ambient": "none"
+  },
+  "transition": { "type": "slide", "dir": "left", "duration": 0.5, "easing": "ease_in_out" },
+  "card": { "kind": "solid", "radius": 18, "padding": 52, "color": "surface", "border": "#DCE3EC", "border_width": 2, "shadow": true,
+            "apply_to": ["stat_counter", "bullet_list", "bar_chart", "progress_bar", "quote"] },
+  "decor": { "kicker": "pill", "underline": "none", "bullet": "check", "button": "pill" },
+  "background": [
+    { "type": "pattern", "pattern": "dots", "color": "#0F2440@0.07", "spacing": 44, "thickness": 2.2 }
+  ],
+  "scene_decor": [
+    { "type": "shape", "shape": "rect", "w": 4000, "h": 18, "x": 0.5, "y": 0.0, "color": "accent" },
+    { "type": "shape", "shape": "rect", "w": 160, "h": 6, "x": 0.16, "y": 0.955, "color": "accent2" },
+    { "type": "text", "text": "{scene} / {scenes}", "x": 0.915, "y": 0.955, "align": "right", "size": 28, "font": "accent", "color": "muted" }
+  ],
+  "music": {
+    "bpm": 108, "root": 62, "scale": "major", "progressions": [[1, 4, 6, 5], [1, 5, 4, 5], [6, 4, 1, 5]],
+    "kick": "x.......x.......", "snare": "....x.......x...", "hat": "x.x.x.x.x.x.x.x.",
+    "bass_wave": "sine", "bass_pattern": "x...x...x...x...", "bass_cutoff": 500,
+    "pad": "organ", "pad_level": 0.2, "lead": "pluck", "lead_pattern": "x...x...x.x.x...", "lead_level": 0.16, "lead_octave": 5,
+    "sfx": "whoosh", "level": 0.78
+  }
+}

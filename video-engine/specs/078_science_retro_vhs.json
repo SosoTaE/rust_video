@@ -1,0 +1,74 @@
+{
+  "audio": {
+    "seed": 542
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 78,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "Babies have more bones than you"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "BODY FACT",
+          "size": "xl",
+          "text": "Babies have more bones than you",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "bones, roughly, at birth",
+          "type": "stat_counter",
+          "value": 300
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "bones in an adult skeleton",
+          "type": "stat_counter",
+          "value": 206
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Like the plates of your skull",
+          "text": "They fuse together as you grow",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "New facts daily",
+          "text": "Follow for body facts",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

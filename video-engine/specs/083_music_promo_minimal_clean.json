@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 577
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 83,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "Juno Vale's 'Glass Hours' drops Friday"
+  },
+  "scenes": [
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NEW SINGLE",
+          "size": "xl",
+          "text": "Juno Vale's 'Glass Hours' drops Friday",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "sub": "Written in one night in Lisbon",
+          "text": "'Glass Hours' - out this Friday",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.7,
+      "layers": [
+        {
+          "author": "Juno Vale",
+          "text": "The song I was scared to release.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "made for late-night drives",
+          "suffix": " BPM",
+          "type": "stat_counter",
+          "value": 128
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "items": [
+            "Early lyric video",
+            "Signed poster raffle",
+            "Exclusive acoustic take"
+          ],
+          "title": "Pre-Save Perks",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Pre-save now",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

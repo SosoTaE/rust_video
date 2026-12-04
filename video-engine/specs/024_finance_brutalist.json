@@ -1,0 +1,99 @@
+{
+  "audio": {
+    "seed": 164
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 24,
+    "niche": "finance",
+    "niche_label": "Personal Finance Tip",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "Are you skipping your 401(k) match?"
+  },
+  "scenes": [
+    {
+      "duration": 1.9,
+      "layers": [
+        {
+          "kicker": "FREE MONEY",
+          "size": "xl",
+          "text": "Are you skipping your 401(k) match?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "Dollar for dollar, before any growth",
+          "text": "A full match doubles your deposit",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "contribute at least the match",
+          "suffix": "%",
+          "type": "stat_counter",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "yearly match on a $60K salary",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 2400
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "items": [
+            "Your match formula",
+            "The vesting schedule",
+            "Your current rate"
+          ],
+          "title": "Check This Week",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "text": "Never leave free money on the table.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Log in to HR today",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

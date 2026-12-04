@@ -1,0 +1,116 @@
+{
+  "audio": {
+    "seed": 591
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 85,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Maren Sky is coming to you"
+  },
+  "scenes": [
+    {
+      "duration": 2.1,
+      "layers": [
+        {
+          "name": "note",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "TOUR DATES",
+          "size": "xl",
+          "text": "Maren Sky is coming to you",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.0,
+      "layers": [
+        {
+          "sub": "Spring through summer",
+          "text": "The Northern Lights Tour",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "cities across North America",
+          "type": "stat_counter",
+          "value": 24
+        }
+      ]
+    },
+    {
+      "duration": 3.6,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Chicago",
+              "value": 92
+            },
+            {
+              "label": "Denver",
+              "value": 85
+            },
+            {
+              "label": "Austin",
+              "value": 78
+            },
+            {
+              "label": "Seattle",
+              "value": 96
+            }
+          ],
+          "title": "Presale sold by city",
+          "type": "bar_chart",
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "duration": 2.5,
+      "layers": [
+        {
+          "label": "All presale tickets claimed",
+          "type": "progress_bar",
+          "value": 0.81
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "author": "Maren Sky",
+          "text": "These songs were made for loud rooms.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Grab tickets before Friday",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

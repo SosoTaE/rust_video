@@ -1,0 +1,116 @@
+{
+  "audio": {
+    "seed": 38
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 6,
+    "niche": "real_estate",
+    "niche_label": "Real Estate Listing",
+    "orientation": "portrait",
+    "style": "brutalist",
+    "title": "11 offers in just 6 days"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "kicker": "JUST SOLD",
+          "size": "xl",
+          "text": "11 offers in just 6 days",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "offers on a 3-bed farmhouse",
+          "type": "stat_counter",
+          "value": 11
+        }
+      ]
+    },
+    {
+      "duration": 3.3,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Day 1",
+              "value": 3
+            },
+            {
+              "label": "Day 2",
+              "value": 4
+            },
+            {
+              "label": "Day 3",
+              "value": 2
+            },
+            {
+              "label": "Day 4",
+              "value": 2
+            }
+          ],
+          "title": "Offers by day",
+          "type": "bar_chart"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "of asking price",
+          "suffix": "%",
+          "type": "stat_counter",
+          "value": 104
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "items": [
+            "Pro photos and video",
+            "Pre-listing inspection",
+            "Weekend open house"
+          ],
+          "title": "What Worked",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Get a free home valuation",
+          "text": "Thinking of selling this spring?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Request your valuation",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "brutalist"
+}

@@ -1,0 +1,78 @@
+{
+  "audio": {
+    "seed": 647
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 93,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "Your 60-second morning glow routine"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "JUST LAUNCHED",
+          "size": "xl",
+          "text": "Your 60-second morning glow routine",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "15% vitamin C",
+            "Ferulic acid",
+            "Hyaluronic acid"
+          ],
+          "title": "Key Ingredients",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "about two months of mornings",
+          "suffix": " ml",
+          "type": "stat_counter",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Fragrance-free, vegan, small-batch",
+          "text": "Morrow Skin Bright Serum",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Try it risk-free",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

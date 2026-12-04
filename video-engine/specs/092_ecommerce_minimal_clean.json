@@ -1,0 +1,97 @@
+{
+  "audio": {
+    "seed": 640
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 92,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "minimal_clean",
+    "title": "The last backpack you'll buy"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "bag",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "NEW DROP",
+          "size": "xl",
+          "text": "The last backpack you'll buy",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Laptops up to 16 inches",
+            "Carry-on compliant",
+            "Rain, sleet, commutes"
+          ],
+          "title": "Built For",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "capacity, expands to 32",
+          "suffix": " L",
+          "type": "stat_counter",
+          "value": 25
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "empty, with 22 pockets",
+          "suffix": " kg",
+          "type": "stat_counter",
+          "value": 1.2
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "Driftline Pack launch price",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 149
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Shop the drop",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "minimal_clean"
+}

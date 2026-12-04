@@ -1,0 +1,97 @@
+{
+  "audio": {
+    "seed": 115
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 17,
+    "niche": "fitness",
+    "niche_label": "Fitness Tip",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "Stuck at the same weight?"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "dumbbell",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "STRENGTH",
+          "size": "xl",
+          "text": "Stuck at the same weight?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "It's called double progression",
+          "text": "Add reps before you add weight",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Week 1",
+              "value": 8
+            },
+            {
+              "label": "Week 2",
+              "value": 10
+            },
+            {
+              "label": "Week 3",
+              "value": 12
+            },
+            {
+              "label": "W4 +5 lb",
+              "value": 8
+            }
+          ],
+          "title": "Reps per set, same weight",
+          "type": "bar_chart",
+          "unit": "reps"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "jump once you hit 12",
+          "suffix": " lb",
+          "type": "stat_counter",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Log your next session",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

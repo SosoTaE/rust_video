@@ -1,0 +1,232 @@
+{
+  "name": "glassmorphism",
+  "label": "Glassmorphism",
+  "description": "Pastel gradient with drifting colour blobs behind frosted translucent cards (real blur of what is beneath), Century Gothic, soft rise-ins and slide-ups.",
+  "suits": [
+    "tech_news",
+    "ecommerce",
+    "finance",
+    "travel",
+    "science"
+  ],
+  "palette": {
+    "bg": "#D9DBFF",
+    "bg2": "#FBD3E9",
+    "surface": "#FFFFFF",
+    "text": "#1C1838",
+    "muted": "#433E68",
+    "accent": "#4426C8",
+    "accent2": "#FF7EB6",
+    "accent3": "#33B6FF",
+    "on_accent": "#FFFFFF"
+  },
+  "fonts": {
+    "heading": [
+      "GOTHICB.TTF",
+      "URWGothic-Demi.otf",
+      "DejaVuSans-Bold.ttf"
+    ],
+    "body": [
+      "GOTHIC.TTF",
+      "URWGothic-Book.otf",
+      "DejaVuSans.ttf"
+    ],
+    "accent": [
+      "GOTHICB.TTF",
+      "URWGothic-Demi.otf",
+      "DejaVuSans-Bold.ttf"
+    ]
+  },
+  "type": {
+    "heading_size": 96,
+    "body_size": 44,
+    "kicker_size": 28,
+    "stat_size": 230,
+    "heading_tracking": -0.01,
+    "kicker_tracking": 0.2,
+    "line_height": 1.1,
+    "align": "center",
+    "heading_color": "text"
+  },
+  "layout": {
+    "margin_x": 0.09,
+    "margin_y": 0.13,
+    "gap": 48,
+    "valign": "center"
+  },
+  "motion": {
+    "enter": "rise",
+    "split": "lines",
+    "easing": "ease_out_expo",
+    "duration": 1.0,
+    "stagger": 0.12,
+    "block_stagger": 0.3,
+    "start": 0.15,
+    "exit": "none",
+    "ambient": "float"
+  },
+  "transition": {
+    "type": "slide",
+    "dir": "up",
+    "duration": 0.6,
+    "easing": "ease_in_out_expo"
+  },
+  "card": {
+    "kind": "glass",
+    "radius": 48,
+    "padding": 58,
+    "color": "white@0.16",
+    "border": "white@0.65",
+    "border_width": 2,
+    "blur": 46,
+    "shadow": true,
+    "apply_to": [
+      "headline",
+      "stat_counter",
+      "bullet_list",
+      "bar_chart",
+      "progress_bar",
+      "quote",
+      "paragraph"
+    ]
+  },
+  "decor": {
+    "kicker": "pill",
+    "underline": "none",
+    "bullet": "glass_dot",
+    "button": "glass"
+  },
+  "background": [
+    {
+      "type": "gradient",
+      "colors": [
+        "#B9C3FF",
+        "#E2C8FF",
+        "#FFD3E6"
+      ],
+      "angle": 160
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "r": 520,
+      "soft": true,
+      "color": "#7B5CFF@0.85",
+      "x": 0.15,
+      "y": 0.22,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0,
+            "value": 0.12
+          },
+          {
+            "t": 20,
+            "value": 0.42,
+            "easing": "ease_in_out_sine"
+          }
+        ],
+        "y": [
+          {
+            "t": 0,
+            "value": 0.2
+          },
+          {
+            "t": 20,
+            "value": 0.34,
+            "easing": "ease_in_out_sine"
+          }
+        ]
+      }
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "r": 480,
+      "soft": true,
+      "color": "#FF6FAE@0.8",
+      "x": 0.85,
+      "y": 0.62,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0,
+            "value": 0.9
+          },
+          {
+            "t": 20,
+            "value": 0.6,
+            "easing": "ease_in_out_sine"
+          }
+        ],
+        "y": [
+          {
+            "t": 0,
+            "value": 0.66
+          },
+          {
+            "t": 20,
+            "value": 0.5,
+            "easing": "ease_in_out_sine"
+          }
+        ]
+      }
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "r": 420,
+      "soft": true,
+      "color": "#2FC4FF@0.75",
+      "x": 0.3,
+      "y": 0.88,
+      "keyframes": {
+        "x": [
+          {
+            "t": 0,
+            "value": 0.25
+          },
+          {
+            "t": 20,
+            "value": 0.5,
+            "easing": "ease_in_out_sine"
+          }
+        ]
+      }
+    }
+  ],
+  "music": {
+    "bpm": 96,
+    "root": 64,
+    "scale": "lydian",
+    "progressions": [
+      [
+        1,
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        5,
+        2,
+        4
+      ]
+    ],
+    "kick": "x.......x..x....",
+    "snare": "....x.......x...",
+    "hat": ".x.x.x.x.x.x.x.x",
+    "bass_wave": "sine",
+    "bass_pattern": "x.......x..x....",
+    "bass_cutoff": 450,
+    "pad": "saw",
+    "pad_level": 0.32,
+    "pad_cutoff": 900,
+    "lead": "bell",
+    "lead_pattern": "x..x..x.x..x..x.",
+    "lead_level": 0.12,
+    "lead_octave": 5,
+    "sfx": "whoosh",
+    "level": 0.78
+  }
+}

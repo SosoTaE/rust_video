@@ -1,0 +1,103 @@
+{
+  "audio": {
+    "seed": 339
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 49,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "neon_synthwave",
+    "title": "Canada's first national park"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "plane",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "BANFF, CANADA",
+          "size": "xl",
+          "text": "Canada's first national park",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "year the park was founded",
+          "type": "stat_counter",
+          "value": 1885
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "square km of wilderness",
+          "type": "stat_counter",
+          "value": 6641
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "items": [
+            "Moraine Lake",
+            "Lake Louise",
+            "Peyto Lake"
+          ],
+          "title": "Must-See Lakes",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "Fine rock dust scatters the sunlight",
+          "text": "Glacial rock flour makes it turquoise",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.4,
+      "layers": [
+        {
+          "sub": "No private cars at Moraine Lake",
+          "text": "Book lake shuttles weeks ahead",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Save for summer",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "neon_synthwave"
+}

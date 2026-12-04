@@ -1,0 +1,78 @@
+{
+  "audio": {
+    "seed": 220
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 32,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "Dice an onion in 30 seconds"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "KNIFE SKILLS",
+          "size": "xl",
+          "text": "Dice an onion in 30 seconds",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Halve through the root",
+            "Leave the root on",
+            "Slice, then cross-cut"
+          ],
+          "title": "The Method",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Cold slows the irritating compounds",
+          "text": "Chill it first for fewer tears",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "with a little practice",
+          "suffix": " sec",
+          "type": "stat_counter",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Practice on your next onion",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

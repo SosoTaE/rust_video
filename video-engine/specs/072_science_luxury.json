@@ -1,0 +1,108 @@
+{
+  "audio": {
+    "seed": 500
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 72,
+    "niche": "science",
+    "niche_label": "Science Fact Explainer",
+    "orientation": "portrait",
+    "style": "luxury",
+    "title": "2 meters of DNA in each cell"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "atom",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "YOUR DNA",
+          "size": "xl",
+          "text": "2 meters of DNA in each cell",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "of DNA in each cell",
+          "suffix": " m",
+          "type": "stat_counter",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "Wound tightly around proteins",
+          "text": "Packed into a nucleus 6 microns wide",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "base pairs in your genome",
+          "suffix": "B",
+          "type": "stat_counter",
+          "value": 3.1
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "items": [
+            "A - adenine",
+            "T - thymine",
+            "C - cytosine",
+            "G - guanine"
+          ],
+          "title": "Written In 4 Letters",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.7,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "identical between any two people",
+          "suffix": "%",
+          "type": "stat_counter",
+          "value": 99.9
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "New facts daily",
+          "text": "Follow for more",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "luxury"
+}

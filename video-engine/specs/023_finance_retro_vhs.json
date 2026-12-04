@@ -1,0 +1,91 @@
+{
+  "audio": {
+    "seed": 157
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 23,
+    "niche": "finance",
+    "niche_label": "Personal Finance Tip",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "When will your money double?"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "QUICK MATH",
+          "size": "xl",
+          "text": "When will your money double?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "The answer is years to double",
+          "text": "Divide 72 by your annual return",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "4%",
+              "value": 18
+            },
+            {
+              "label": "6%",
+              "value": 12
+            },
+            {
+              "label": "8%",
+              "value": 9
+            },
+            {
+              "label": "12%",
+              "value": 6
+            }
+          ],
+          "title": "Years to double",
+          "type": "bar_chart",
+          "unit": "yrs"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "the only number to remember",
+          "type": "stat_counter",
+          "value": 72
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Run your own numbers",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

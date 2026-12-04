@@ -1,0 +1,93 @@
+{
+  "audio": {
+    "seed": 318
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 46,
+    "niche": "travel",
+    "niche_label": "Travel Destination",
+    "orientation": "portrait",
+    "style": "playful_bouncy",
+    "title": "Machu Picchu above the clouds"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "plane",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "PERU",
+          "size": "xl",
+          "text": "Machu Picchu above the clouds",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.6,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "above sea level",
+          "suffix": " m",
+          "type": "stat_counter",
+          "value": 2430
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "built around this year",
+          "type": "stat_counter",
+          "value": 1450
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Book entry months out",
+            "Hike the 4-day Inca Trail",
+            "Acclimatize in Cusco"
+          ],
+          "title": "Plan Ahead",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "text": "Some places you visit. Some places change you.",
+          "type": "quote"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Start planning your Peru trip",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "playful_bouncy"
+}

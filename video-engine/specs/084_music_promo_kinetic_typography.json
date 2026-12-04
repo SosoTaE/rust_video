@@ -1,0 +1,77 @@
+{
+  "audio": {
+    "seed": 584
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 84,
+    "niche": "music_promo",
+    "niche_label": "Music Release Promo",
+    "orientation": "portrait",
+    "style": "kinetic_typography",
+    "title": "12 tracks. Three years. One album."
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "ALBUM ANNOUNCE",
+          "size": "xl",
+          "text": "12 tracks. Three years. One album.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "tracks on 'Low Tide Radio'",
+          "type": "stat_counter",
+          "value": 12
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "sub": "Vinyl, CD and every streaming service",
+          "text": "Copper Lanterns return March 14",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "items": [
+            "Lead single 'Driftwood'",
+            "A 7-minute closer",
+            "Two acoustic interludes"
+          ],
+          "title": "Featuring",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Pre-order the vinyl",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "kinetic_typography"
+}

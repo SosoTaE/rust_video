@@ -1,0 +1,99 @@
+{
+  "audio": {
+    "seed": 241
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 35,
+    "niche": "cooking",
+    "niche_label": "Recipe / Cooking",
+    "orientation": "portrait",
+    "style": "hand_drawn",
+    "title": "How long are leftovers safe?"
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "name": "flame",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "FOOD SAFETY",
+          "size": "xl",
+          "text": "How long are leftovers safe?",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "max at room temperature",
+          "suffix": " h",
+          "type": "stat_counter",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Leftovers",
+              "value": 4
+            },
+            {
+              "label": "Raw ground",
+              "value": 2
+            },
+            {
+              "label": "Raw steak",
+              "value": 5
+            },
+            {
+              "label": "Boiled egg",
+              "value": 7
+            }
+          ],
+          "title": "Fridge life in days",
+          "type": "bar_chart",
+          "unit": "d"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "keep your fridge at or below",
+          "suffix": "F",
+          "type": "stat_counter",
+          "value": 40
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Follow for more",
+          "text": "Share with your roommate",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "hand_drawn"
+}

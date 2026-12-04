@@ -1,0 +1,88 @@
+{
+  "audio": {
+    "seed": 668
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 96,
+    "niche": "ecommerce",
+    "niche_label": "E-commerce Product Launch",
+    "orientation": "portrait",
+    "style": "retro_vhs",
+    "title": "Sold out twice. Restock drops Friday."
+  },
+  "scenes": [
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "kicker": "BACK IN STOCK",
+          "size": "xl",
+          "text": "Sold out twice. Restock drops Friday.",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "layers": [
+        {
+          "sub": "Friday, 10 AM ET",
+          "text": "Halden Cloudstep 2 returns",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "layers": [
+        {
+          "bars": [
+            {
+              "label": "Gen 1",
+              "value": 285
+            },
+            {
+              "label": "Gen 2",
+              "value": 241
+            },
+            {
+              "label": "Avg runner",
+              "value": 300
+            }
+          ],
+          "title": "Weight per shoe",
+          "type": "bar_chart",
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "duration": 2.9,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "same price as launch",
+          "prefix": "$",
+          "type": "stat_counter",
+          "value": 128
+        }
+      ]
+    },
+    {
+      "duration": 2.8,
+      "layers": [
+        {
+          "sub": "Link in bio",
+          "text": "Set a restock reminder",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "retro_vhs"
+}

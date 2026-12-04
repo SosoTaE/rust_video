@@ -1,0 +1,105 @@
+{
+  "audio": {
+    "seed": 374
+  },
+  "canvas": {
+    "fps": 30,
+    "h": 1920,
+    "w": 1080
+  },
+  "meta": {
+    "index": 54,
+    "niche": "tech_news",
+    "niche_label": "Tech News",
+    "orientation": "portrait",
+    "style": "luxury",
+    "title": "The internet ran out of addresses"
+  },
+  "scenes": [
+    {
+      "duration": 2.0,
+      "layers": [
+        {
+          "name": "chip",
+          "size": 150,
+          "type": "icon"
+        },
+        {
+          "kicker": "INTERNET",
+          "size": "xl",
+          "text": "The internet ran out of addresses",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.2,
+      "layers": [
+        {
+          "decimals": 1,
+          "label": "possible IPv4 addresses",
+          "suffix": "B",
+          "type": "stat_counter",
+          "value": 4.3
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "IANA handed out its last blocks in 2011",
+          "text": "The global IPv4 pool ran dry",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "items": [
+            "NAT and shared IPs",
+            "Address resale markets",
+            "Gradual IPv6 rollout"
+          ],
+          "title": "How We Coped",
+          "type": "bullet_list"
+        }
+      ]
+    },
+    {
+      "duration": 2.4,
+      "layers": [
+        {
+          "decimals": 0,
+          "label": "IPv6 addresses, versus 32-bit",
+          "suffix": "-bit",
+          "type": "stat_counter",
+          "value": 128
+        }
+      ]
+    },
+    {
+      "duration": 3.5,
+      "layers": [
+        {
+          "sub": "About 3.4 x 10^38 of them",
+          "text": "More addresses than grains of sand",
+          "type": "headline"
+        }
+      ]
+    },
+    {
+      "duration": 2.3,
+      "layers": [
+        {
+          "sub": "New posts weekly",
+          "text": "Follow for more",
+          "type": "cta"
+        }
+      ]
+    }
+  ],
+  "style": "luxury"
+}

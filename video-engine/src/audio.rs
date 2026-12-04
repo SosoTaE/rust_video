@@ -289,15 +289,30 @@ fn mix_tracks(p: &AudioParams, n: usize) -> Result<(Vec<f32>, Vec<f32>, Vec<f32>
     let (mut l, mut r) = (vec![0.0f32; n], vec![0.0f32; n]);
     let (mut ml, mut mr) = (vec![0.0f32; n], vec![0.0f32; n]);
     let mut voice = vec![0.0f32; n];
-    for tr in p.tracks {
+    // Decode every track in parallel (each is an ffmpeg launch), then mix in order.
+    let decoded: Vec<Option<Result<(Vec<f32>, Vec<f32>)>>> = std::thread::scope(|s| {
+        let hs: Vec<_> = p
+            .tracks
+            .iter()
+            .map(|tr| {
+                s.spawn(move || {
+                    let total = p.duration - tr.start;
+                    if total <= 0.0 {
+                        return None;
+                    }
+                    let want = tr.dur.unwrap_or(total).min(total);
+                    let decode_dur = if tr.looped { None } else { Some(want) };
+                    Some(crate::media::decode_audio(&tr.path, tr.trim, decode_dur, tr.tempo))
+                })
+            })
+            .collect();
+        hs.into_iter().map(|h| h.join().unwrap_or_else(|_| Some(Err(anyhow::anyhow!("audio decoder thread panicked"))))).collect()
+    });
+    for (tr, dec) in p.tracks.iter().zip(decoded) {
+        let Some(dec) = dec else { continue };
+        let (dl, dr) = dec.with_context(|| format!("audio track {}", tr.path.display()))?;
         let total = p.duration - tr.start;
-        if total <= 0.0 {
-            continue;
-        }
         let want = tr.dur.unwrap_or(total).min(total);
-        let decode_dur = if tr.looped { None } else { Some(want) };
-        let (dl, dr) = crate::media::decode_audio(&tr.path, tr.trim, decode_dur, tr.tempo)
-            .with_context(|| format!("audio track {}", tr.path.display()))?;
         if dl.is_empty() {
             continue;
         }

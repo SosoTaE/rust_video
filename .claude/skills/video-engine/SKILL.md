@@ -1,13 +1,13 @@
 ---
 name: video-engine
-description: Render short-form marketing videos, explainers, animated diagrams, motion graphics and scripted simulations or generative visuals (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
+description: Render short-form marketing videos, explainers, animated diagrams, motion graphics, scripted simulations or generative visuals, and footage-based shorts with voice-over, music and word-highlighted captions (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to decode media and encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
 ---
 
 # video-engine
 
 A from-scratch Rust renderer: spec JSON → compiled node tree → frames (tiny-skia + fontdue, rayon) →
-raw RGBA piped into ffmpeg (libx264, yuv420p, +faststart) together with a procedurally synthesized WAV.
-There are no video or animation libraries, no stock assets and no network access.
+raw RGBA piped into ffmpeg (libx264, yuv420p, +faststart) together with a WAV mixed from a procedural
+synth and any audio files. There are no video or animation libraries, no stock assets and no network access.
 
 ## When to use / when not
 
@@ -18,12 +18,15 @@ There are no video or animation libraries, no stock assets and no network access
   with draw-on, arrows and morphing, motion paths, a scene camera, and repeaters. See **`references/composition.md`**.
 - Simulations, physics, generative art, recursive shapes and live plots: `script` layers in Rhai. See
   **`references/scripting.md`**.
+- Footage-based shorts: `video` layers (full-bleed or picture-in-picture clips), voice-over and music
+  `tracks` with automatic ducking, and `captions` with word highlighting. See **`references/media.md`**.
 - Fixing a spec that fails validation or looks wrong, and QA of rendered MP4s.
 - Extending the engine: new layer type, shape, icon, easing, transition, style preset.
 
 **Don't use** for:
-- Editing real footage, cutting clips, captions over camera video, or lip-sync. The engine has no video input. `image` layers take only still PNG/JPEG.
-- Voice-over or speech. Audio is synthesized music plus SFX only.
+- Multi-clip editing with many cuts, colour grading or lip-sync. The engine composites a few clips per
+  scene; it isn't an NLE. Footage, voice and music must be supplied as files; there are no stock assets.
+- Generating speech in the cloud. Offline voice-over is possible with Windows SAPI (`references/media.md`).
 - Long-form (> 60 s), 3D, or anything needing a timeline editor UI. Use a real NLE.
 - Brand-exact work with licensed fonts that aren't installed. Fonts are resolved from the system; see `video-engine/assets/fonts/LICENSES.md`.
 
@@ -110,6 +113,8 @@ JSON has no comments: strip them. Full field reference: **`references/spec-refer
 - **Script** (`references/scripting.md`): a `script` layer runs Rhai code every frame with `t` and draws through
   canvas-style calls (`circle line polygon text push/translate/rotate ...`). `fn setup()` precomputes state once.
   Frames render in parallel, so a frame may depend only on `t`, `P` and `S`.
+- **Media** (`references/media.md`): `video` layer (`path fit trim speed loop volume radius`), top-level
+  `tracks` (voice/music/sfx audio files; music ducks under voice) and `captions` (cues or SRT, word highlight).
 - **Common fields**: `start end x y opacity scale rotation enter exit keyframes ambient card blend motion_path`.
 - **Keyframes**: `{"dy": [{"t":0,"value":80},{"t":0.6,"value":0,"easing":"back_out"}]}`.
   - The easing shapes the segment *arriving* at that key.
@@ -213,6 +218,12 @@ before calling it a bug.
 17. **Rhai shared values fail under parallel rendering** ("Data race detected", frames silently missing the
     layer). The engine now gives each rendering thread its own copy of the script state. Script gotchas
     (integer division, functions can't see top-level variables) are in `references/scripting.md`.
+18. **Video layers were 3× slower than they needed to be, and CPU sat at 20–50%.** The cause wasn't
+    ffmpeg. One synchronous decoder under a lock, an RGBA copy plus a blit per frame, and ~0.4 s per
+    ffprobe/ffmpeg launch run one after another, all added up. Now there's a prefetch thread per clip,
+    YUV is converted straight into the canvas, and media is probed and decoded in parallel. Profile with
+    `VE_PROFILE=1` (compile, render, encoder backpressure) and `VE_DEBUG_MEDIA=1` (decoder restarts)
+    before guessing. Media pitfalls (SAPI timing, captions) are in `references/media.md`.
 
 ## Performance
 
@@ -220,6 +231,8 @@ Measured on a 20-thread machine:
 - **Single video:** 150–250 fps (5–8× realtime for a 15 s 1080x1920 video).
 - **Batch:** 100 videos (1848 s of video) take about 196 s at 10 concurrent jobs, a throughput of 283 fps aggregate (9.4× realtime).
 - **Per-frame cost (`bench`):** corporate ≈3 ms, minimal ≈3.6, hand_drawn ≈3.7, brutalist ≈4.4, luxury ≈5, kinetic ≈6, playful ≈6.6, vhs ≈12, glass ≈13.5, synthwave ≈20.
+
+- **Footage:** `media_demo` (full-bleed 1080x1920 clip + PIP + voice, music and captions) renders at ≈90 fps (3× realtime).
 
 If something is slow, profile it with `bench` plus `VE_SKIP` before guessing. Details are in `video-engine/DECISIONS.md`.
 

@@ -142,6 +142,7 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
     let warnings = RefCell::new(Vec::new());
     let clip_tracks = RefCell::new(Vec::new());
     let spec_dir = spec_path.parent().unwrap_or(Path::new("."));
+    crate::media::probe_all(media_paths(spec, spec_dir));
     let n_scenes = spec.scenes.len();
     let title = spec.meta.get("title").and_then(|v| v.as_str()).unwrap_or("").to_uppercase();
     let mk_ctx = |scene_idx: usize, scene_dur: f32, where_: String| BuildCtx {
@@ -434,6 +435,35 @@ fn camera(v: &serde_json::Value, content: Vec<Node>, ctx: &BuildCtx) -> Result<N
     }
     outer.children = vec![inner];
     Ok(outer)
+}
+
+/// Every video layer and audio track file the spec names, to probe them in parallel up front.
+fn media_paths(spec: &Spec, spec_dir: &Path) -> Vec<std::path::PathBuf> {
+    use serde_json::Value;
+    fn walk(v: &Value, dir: &Path, out: &mut Vec<std::path::PathBuf>) {
+        match v {
+            Value::Object(m) => {
+                if m.get("type").and_then(|t| t.as_str()) == Some("video") {
+                    if let Some(p) = m.get("path").and_then(|p| p.as_str()) {
+                        out.push(if Path::new(p).is_absolute() { p.into() } else { dir.join(p) });
+                    }
+                }
+                m.values().for_each(|c| walk(c, dir, out));
+            }
+            Value::Array(a) => a.iter().for_each(|c| walk(c, dir, out)),
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    for sc in &spec.scenes {
+        sc.layers.iter().for_each(|l| walk(l, spec_dir, &mut out));
+    }
+    for t in &spec.tracks {
+        if let Some(p) = t.get("path").and_then(|p| p.as_str()) {
+            out.push(if Path::new(p).is_absolute() { p.into() } else { spec_dir.join(p) });
+        }
+    }
+    out
 }
 
 pub fn load_and_compile(spec_path: &Path, root: &Path) -> Result<(Spec, Compiled)> {

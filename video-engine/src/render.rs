@@ -642,8 +642,13 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
             NodeKind::Morph(m) => draw_morph(pm, m, tf, op, s.morph, s.progress),
             NodeKind::Script(sc) => sc.draw(pm, t, tf, op),
             NodeKind::Video { stream, t0, fps, radius } => {
-                let k = ((t - t0) * fps + 1e-3).floor() as i64;
-                if let Some(fr) = stream.frame(stream.index_for(k)) {
+                let k = stream.index_for(((t - t0) * fps + 1e-3).floor() as i64);
+                let (w, h) = stream.size();
+                let ft = tf.pre_translate(-(w as f32) / 2.0, -(h as f32) / 2.0);
+                if *radius <= 0.0 && ft.sx == 1.0 && ft.sy == 1.0 && ft.kx == 0.0 && ft.ky == 0.0 {
+                    // Untransformed (the usual full-bleed or placed clip): YUV straight into the canvas.
+                    stream.draw_direct(k, pm, ft.tx.round() as i32, ft.ty.round() as i32, op);
+                } else if let Some(fr) = stream.frame(k) {
                     draw_video(pm, &fr, tf, op, *radius);
                 }
             }
@@ -844,15 +849,10 @@ fn draw_comp(pm: &mut Pixmap, n: &Node, c: &Comp, t: f32, tf: Transform, op: f32
     pool_give(layer);
 }
 
+/// A video frame with a transform or rounded corners: fill a (rounded) rect with it as a pattern.
 fn draw_video(pm: &mut Pixmap, fr: &Pixmap, tf: Transform, op: f32, radius: f32) {
     let (w, h) = (fr.width() as f32, fr.height() as f32);
     let tf = tf.pre_translate(-w / 2.0, -h / 2.0);
-    let translate_only = tf.sx == 1.0 && tf.sy == 1.0 && tf.kx == 0.0 && tf.ky == 0.0;
-    if radius <= 0.0 && translate_only {
-        blit(pm, fr, tf.tx.round() as i32, tf.ty.round() as i32, op);
-        return;
-    }
-    // Rounded corners or a transform: fill a (rounded) rect with the frame as a pattern.
     let Some(path) = rrect_path(0.0, 0.0, w, h, radius) else { return };
     let mut p = Paint::default();
     p.anti_alias = true;

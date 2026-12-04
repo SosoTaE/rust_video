@@ -233,8 +233,7 @@ for the semantic layer and the composition layer to describe the same node tree.
 - **Placed semantic blocks centre on x/y.** Building them with the style's column alignment
   (left in several styles) shifted them sideways and made rotation orbit the column centre.
   The fix changed no existing video, since none of the 100 specs place semantic blocks.
-- **Not added yet:** video/audio file input (that would use ffmpeg as a decoder, beyond the original
-  encode-only rule) and true 3D.
+- **Not added yet:** true 3D. (Video and audio input came later; see "Media input" below.)
 
 ## Scripting (`script` layers, Rhai)
 
@@ -266,3 +265,47 @@ Design:
   otherwise fails with "Function not found"), and math functions get integer overloads.
 - **Text in scripts** goes through the same sprite rasteriser as JSON text and is cached per
   (font, string, size, colour).
+
+## Media input (video layers, audio tracks, captions)
+
+**ffmpeg as a decoder** is a deliberate step beyond the original encode-only rule. Footage, voice-over
+and music are what most short-form videos are made of, and decoding H.264/AAC/MP3 ourselves would mean
+codec crates (several with C code) for a worse result. ffmpeg is already a hard requirement, so
+decoding through it adds no dependency. All compositing still happens in the engine, so a clip
+is just another layer: masks, blend modes, groups, keyframes and the camera all apply to it.
+
+- **Streaming, not extraction.** Each `video` layer owns a `VideoStream`. On first use a background thread
+  starts `ffmpeg -ss <t> -i clip -vf fps,scale,crop -f rawvideo -pix_fmt yuv420p pipe:1` (resampled to
+  one decoded frame per output frame, already sized to the layer's box) and reads ahead into a
+  frame cache. Render threads wait only for the frame they need. A request behind the decoder or far
+  ahead of it restarts ffmpeg with a fast, accurate seek, so previews and loops work without
+  temporary files.
+- **YUV over the pipe, converted in the render threads.** The pipe carries 1.5 bytes/px instead of 4.
+  For an untransformed clip, the requesting thread converts YUV straight into the canvas: one pass,
+  in parallel, with no 8 MB intermediate. Transformed or rounded clips convert once into a shared RGBA
+  frame and are drawn as a pattern. ffmpeg outputs full-range BT.601 whatever the source's matrix, so
+  one fixed-point conversion is correct for every input.
+- **Why it was slow first (1.3× realtime, CPU at 20–50%), measured with `VE_PROFILE`:**
+  - The first decoder read frames synchronously under the stream's lock.
+  - Every frame made an RGBA copy and a second full-frame blit. Under 20 threads these memory-bound
+    passes ran about 10× slower than on one thread.
+  - Each ffprobe/ffmpeg launch costs about 0.4 s on Windows, and there was one per file, run one after another.
+
+  Fixes: prefetch thread, direct YUV draw, probes run in parallel (with a cache) and audio tracks decoded
+  in parallel. `media_demo` went from 13.3 s to 5.8 s for 17.4 s of video.
+- **Tried and rejected:**
+  - A larger pipe buffer via `CreatePipe` was slower.
+  - Decoding at source size and upscaling in tiny-skia was much slower (bilinear pattern fill of 2 MP
+    takes about 250 ms under load).
+- The decoder ffmpeg runs at above-normal priority on Windows. The render threads keep every core busy,
+  and a starved decoder stalls all of them; at normal priority its reads were twice as slow under load.
+- **Audio files** are decoded to 44.1 kHz stereo f32 by ffmpeg (with `atempo` chains for clip speed)
+  and mixed in the engine. Mixing roles:
+  - Voice drives a ducking envelope (attack 60 ms, hold 250 ms, release 450 ms).
+  - Music, including the synth, is multiplied by it.
+  - A soft limiter protects the master.
+
+  The synth defaults to off when a music track is present, so two scores never clash.
+- **Captions are ordinary nodes** built at compile time: a word sprite, plus a highlighted twin
+  shown during that word's time. The plain word hides while the twin is visible, because the pop made
+  both visible at different scales.

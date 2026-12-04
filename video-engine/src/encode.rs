@@ -137,8 +137,11 @@ pub fn render_video(c: &Compiled, spec: &Spec, out: &Path, opts: &EncodeOpts) ->
     let (tx, rx) = mpsc::sync_channel::<Vec<u8>>(chunk * 2);
     let (ret_tx, ret_rx) = mpsc::channel::<Vec<u8>>();
     let writer = std::thread::spawn(move || -> std::io::Result<()> {
+        let discard = std::env::var_os("VE_NO_ENCODE").is_some();
         for buf in rx {
-            stdin.write_all(&buf)?;
+            if !discard {
+                stdin.write_all(&buf)?;
+            }
             let _ = ret_tx.send(buf);
         }
         stdin.flush()?;
@@ -148,13 +151,17 @@ pub fn render_video(c: &Compiled, spec: &Spec, out: &Path, opts: &EncodeOpts) ->
     let mut pool: Vec<Vec<u8>> = Vec::new();
     let mut f0 = 0u32;
     let mut send_err = false;
+    let mut prof = (0.0f64, 0.0f64);
     while f0 < plan.frames {
         let n = chunk.min((plan.frames - f0) as usize);
         while let Ok(b) = ret_rx.try_recv() {
             pool.push(b);
         }
         let mut bufs: Vec<Vec<u8>> = (0..n).map(|_| pool.pop().unwrap_or_else(|| vec![0u8; frame_bytes])).collect();
+        let tr = std::time::Instant::now();
         bufs.par_iter_mut().enumerate().for_each(|(k, buf)| plan.render_frame(f0 + k as u32, buf));
+        prof.0 += tr.elapsed().as_secs_f64();
+        let ts = std::time::Instant::now();
         for (k, buf) in bufs.into_iter().enumerate() {
             let f = f0 + k as u32;
             if f == thumb_frame {
@@ -168,12 +175,16 @@ pub fn render_video(c: &Compiled, spec: &Spec, out: &Path, opts: &EncodeOpts) ->
                 break;
             }
         }
+        prof.1 += ts.elapsed().as_secs_f64();
         if send_err {
             break;
         }
         f0 += n as u32;
     }
     drop(tx);
+    if std::env::var_os("VE_PROFILE").is_some() {
+        eprintln!("[profile] render {:.2}s, blocked sending to encoder {:.2}s, loop ended at {:.2}s", prof.0, prof.1, t_start.elapsed().as_secs_f64());
+    }
     let wres = writer.join().map_err(|_| anyhow!("writer thread panicked"))?;
     let status = child.wait()?;
     let err = err_thread.join().unwrap_or_default();

@@ -160,6 +160,9 @@ fn render_one(spec_path: &Path, root: &Path, out_dir: &Path, opts: &encode::Enco
     let t0 = Instant::now();
     let (spec, c) = compile::load_and_compile(spec_path, root)?;
     let compile_secs = t0.elapsed().as_secs_f32();
+    if std::env::var_os("VE_PROFILE").is_some() {
+        eprintln!("[profile] compile {:.2}s", compile_secs);
+    }
     let out = out_dir.join(format!("{}.mp4", stem(spec_path)));
     let mut st = encode::render_video(&c, &spec, &out, opts)?;
     st.wall_secs += compile_secs;

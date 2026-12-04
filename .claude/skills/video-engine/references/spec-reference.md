@@ -10,14 +10,18 @@ rejects unknown fields with a "did you mean" suggestion. Run `video-engine valid
   "canvas": { "w": 1080, "h": 1920, "fps": 30 },   // even w/h. Defaults are shown. Landscape: 1920x1080
   "duration": 16.2,          // optional. If given it must equal the sum of scene durations (±1 frame)
   "style": "minimal_clean",  // or { "preset": "luxury", "overrides": { ...deep-merged into the preset... } }
-  "audio": { "enabled": true, "bpm": 96, "seed": 7, "volume": 1.0, "sfx": true },  // all optional
+  "audio": { "enabled": true, "bpm": 96, "seed": 7, "volume": 1.0, "sfx": true, "synth": true, "duck": 0.3 },  // all optional
   "meta": { "title": "Lake views from every room", "niche": "real_estate" },     // free-form. title feeds {title}
-  "scenes": [ ... ]
+  "scenes": [ ... ],
+  "tracks": [ { "path": "media/voice.wav", "role": "voice" } ],   // optional audio files (media.md)
+  "captions": { "srt": "media/subs.srt" }                          // optional subtitles (media.md)
 }
 ```
 
 - `audio.bpm` overrides the style's tempo. `seed` varies chords and patterns (give every video its own).
   `sfx` adds whooshes/hits on scene cuts. `volume` is a linear gain on the normalised mix.
+- `audio.synth` (default: true unless a `music` track exists) turns the procedural score and its cut SFX
+  on or off. `audio.duck` is the music level while a voice track plays (1 = no ducking).
 - `style.overrides` can change any style field (palette, fonts, type, layout, motion, transition, card,
   decor, background, overlay, post, music). Objects merge deeply and arrays replace whole.
   `landscape` is not allowed here; it belongs in the preset.
@@ -180,6 +184,14 @@ Details and recipes are in [composition.md](composition.md).
 | `repeat` | `layer` `count` | `arrange` (row/column/grid/circle) `cols` `dx` `dy` `center` `radius` `start_angle` `sweep` `orient` `rotate` `scale_step` `opacity_step` `delay` `vary` `pivot` |
 
 `morph` (0..1) is keyframable on paths that have `morph_to`.
+
+## Media layers
+
+Details, tracks and captions are in [media.md](media.md).
+
+| Type | Required | Optional |
+|---|---|---|
+| `video` | `path` | `w` `h` `fit` (cover/contain) `trim` `speed` (0.1..10) `loop` `volume` (clip audio, 0 = silent) `radius` |
 
 ## Style file fields (for `overrides` or new presets)
 

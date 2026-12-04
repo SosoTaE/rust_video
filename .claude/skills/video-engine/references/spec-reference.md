@@ -107,6 +107,7 @@ Props: `x y dx dy scale scale_x scale_y rotation opacity progress morph blur`.
 | `slam` | Appears instantly at 2.4× and snaps to 1× (kinetic). |
 | `spin` | −120° plus scale 0.2→1. |
 | `typewriter` | Fade per piece. Pair it with `animate: "chars"` for typing. |
+| `write` | Handwriting (text layers): a soft-edged sweep uncovers the text left to right over `duration`, line after line. Other layers fade in. |
 | `draw` | Strokes drawn on (`progress` 0→1). |
 
 The style sets the default per-block entrance (`motion.enter`), split (`block | lines | words | chars`),

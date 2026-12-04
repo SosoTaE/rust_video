@@ -87,6 +87,16 @@ pub struct StrokeStyle {
     pub width: f32,
 }
 
+/// How a sprite is uncovered left to right by its `progress`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Reveal {
+    None,
+    /// Hard clip at the edge (typewriter).
+    Hard,
+    /// Feathered edge about half the line height wide (handwriting, chalk).
+    Soft,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Grow {
     /// Width grows from the left edge with `progress`.
@@ -228,8 +238,8 @@ pub enum NodeKind {
     },
     Sprite {
         sprite: Arc<Sprite>,
-        /// Left-to-right reveal with `progress` (typewriter).
-        reveal: bool,
+        /// Left-to-right reveal with `progress`: typewriter (hard edge) or handwriting (soft edge).
+        reveal: Reveal,
         blend: BlendMode,
     },
     Counter(Arc<CounterData>),
@@ -289,7 +299,7 @@ impl Node {
         Node::new(
             NodeKind::Sprite {
                 sprite: s,
-                reveal: false,
+                reveal: Reveal::None,
                 blend: BlendMode::SourceOver,
             },
             x,
@@ -308,7 +318,7 @@ impl Node {
                 paths, draw_on, ..
             } => paths.len() == 1 && !draw_on,
             NodeKind::Comp(c) => c.mask.as_ref().map(|m| m.iter().all(|n| n.is_static())).unwrap_or(true),
-            NodeKind::Sprite { reveal, .. } => !reveal,
+            NodeKind::Sprite { reveal, .. } => *reveal == Reveal::None,
             NodeKind::Tiled { vx, vy, .. } => *vx == 0.0 && *vy == 0.0,
             _ => false,
         };
@@ -424,17 +434,33 @@ pub(crate) fn draw_sprite(
     tf: Transform,
     opacity: f32,
     blend: BlendMode,
-    reveal: Option<f32>,
+    reveal: Option<(f32, f32)>,
 ) {
     let tf = tf.pre_translate(-sp.ox, -sp.oy);
-    if let Some(p) = reveal {
-        let w = ((sp.pix.width() as f32) * p.clamp(0.0, 1.0)).ceil() as u32;
+    // reveal = (progress, feather px). The edge runs from 0 to width + feather so the
+    // feathered fringe has fully left the text by progress 1.
+    if let Some((p, feather)) = reveal {
+        let sw = sp.pix.width();
+        let edge = (sw as f32 + feather) * p.clamp(0.0, 1.0);
+        let w = edge.ceil().min(sw as f32) as u32;
         if w == 0 {
             return;
         }
-        if let Some(sub) = tiny_skia::IntRect::from_xywh(0, 0, w.min(sp.pix.width()), sp.pix.height())
-            .and_then(|r| sp.pix.clone_rect(r))
-        {
+        if let Some(mut sub) = tiny_skia::IntRect::from_xywh(0, 0, w, sp.pix.height()).and_then(|r| sp.pix.clone_rect(r)) {
+            if feather > 0.0 {
+                let x0 = (edge - feather).max(0.0).floor() as u32;
+                let sw = sub.width() as usize;
+                let data = sub.data_mut();
+                for row in data.chunks_exact_mut(sw * 4) {
+                    for x in x0 as usize..sw {
+                        let a = ((edge - (x as f32 + 0.5)) / feather).clamp(0.0, 1.0);
+                        let k = (a * a * (3.0 - 2.0 * a) * 256.0) as u32;
+                        for c in &mut row[x * 4..x * 4 + 4] {
+                            *c = ((*c as u32 * k) >> 8) as u8;
+                        }
+                    }
+                }
+            }
             pm.draw_pixmap(
                 0,
                 0,
@@ -770,7 +796,11 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
                 reveal,
                 blend,
             } => {
-                let r = if *reveal { Some(s.progress) } else { None };
+                let r = match reveal {
+                    Reveal::None => None,
+                    Reveal::Hard => Some((s.progress, 0.0)),
+                    Reveal::Soft => Some((s.progress, sprite.pix.height() as f32 * 0.45)),
+                };
                 draw_sprite(pm, sprite, tf, op, *blend, r);
             }
             NodeKind::Counter(c) => draw_counter(pm, c, tf, op, s.progress, t),
@@ -1306,4 +1336,38 @@ pub fn bake(nodes: &[Node], w: u32, h: u32, base: Option<Rgba>) -> Pixmap {
     let ctx = Ctx { w, h };
     render_nodes(&mut pm, nodes, 0.0, Transform::identity(), 1.0, &ctx);
     pm
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A white 100x20 sprite drawn with a reveal at `p`: alpha of the row's pixels.
+    fn revealed(p: f32, feather: f32) -> Vec<u8> {
+        let mut pix = Pixmap::new(100, 20).unwrap();
+        pix.fill(tiny_skia::Color::WHITE);
+        let sp = Sprite { soft: false, pix, ox: 0.0, oy: 0.0 };
+        let mut pm = Pixmap::new(100, 20).unwrap();
+        draw_sprite(&mut pm, &sp, Transform::identity(), 1.0, BlendMode::SourceOver, Some((p, feather)));
+        (0..100).map(|x| pm.pixel(x, 10).unwrap().alpha()).collect()
+    }
+
+    #[test]
+    fn hard_reveal_clips_at_progress() {
+        let a = revealed(0.5, 0.0);
+        assert!(a[..50].iter().all(|&v| v == 255));
+        assert!(a[50..].iter().all(|&v| v == 0));
+    }
+
+    #[test]
+    fn soft_reveal_feathers_the_edge_and_ends_complete() {
+        assert!(revealed(0.0, 9.0).iter().all(|&v| v == 0));
+        assert!(revealed(1.0, 9.0).iter().all(|&v| v == 255));
+        // Edge at (100 + 9) * 0.5 = 54.5: solid well before it, a ramp across the feather, empty after.
+        let a = revealed(0.5, 9.0);
+        assert_eq!(a[40], 255);
+        assert!(a[50] > 0 && a[50] < 255);
+        assert!(a[47] >= a[50] && a[50] >= a[53]);
+        assert_eq!(a[60], 0);
+    }
 }

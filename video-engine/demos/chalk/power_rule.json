@@ -1,0 +1,61 @@
+{
+  "id": "chalk_power_rule",
+  "title": "The power rule, on a chalkboard",
+  "source": {
+    "site": "https://knowledge.tae.software/",
+    "book": "calculus-made-easy",
+    "lesson": "rules-1",
+    "original": "Silvanus P. Thompson, Calculus Made Easy (1914), ch. IV, public domain"
+  },
+  "header": "Calculus Made Easy · ch. IV",
+  "voice": {
+    "dir": "media/chalk/power_rule",
+    "clips": [
+      {"name": "n1", "step": 1, "gap": 0.4},
+      {"name": "n2", "step": 2, "gap": 0.7, "step_lead": 0.6},
+      {"name": "n3", "step": 3, "gap": 1.6, "step_lead": 0.3},
+      {"name": "n4", "step": 4, "gap": 0.6, "step_lead": 0.3}
+    ]
+  },
+  "board": [
+    {"id": "given", "math": "y = x^3", "x": 96, "base": 520, "size": 150,
+     "at": ["n1", "Y"], "until": ["n1", "What"]},
+    {"id": "question", "math": "dy/dx = |?", "x": 96, "base": 700, "size": 120,
+     "at": ["n1", "What"], "until": ["n1", "x?"]},
+    {"id": "result", "math": "3x^2", "color": "yellow", "x": "question.?", "base": 700, "size": 130,
+     "at": ["n2", "three"], "until": ["n2", "squared"]},
+
+    {"id": "why", "math": "why?", "color": "pink", "x": 96, "base": 850, "size": 84,
+     "at": ["n3", "Here"], "until": ["n3", "Let"]},
+    {"id": "grow", "math": "x -> x + dx", "x": 330, "base": 850, "size": 84,
+     "at": ["n3", "Let"], "until": ["n3", "Then"]},
+    {"id": "expand", "math": "(x+dx)^3 = x^3 + 3x^2 dx", "x": 96, "base": 975, "size": 84,
+     "at": ["n3", "Then"], "until": ["n3", "plus bits"]},
+    {"id": "tiny", "math": "+ 3x dx^2 + dx^3", "x": 380, "base": 1080, "size": 84,
+     "at": ["n3", "plus bits"], "until": ["n3", "Those"]},
+    {"id": "drop", "math": "too small!", "color": "pink", "x": 96, "base": 1080, "size": 60,
+     "at": ["n3", "so small"], "until": ["n3", "we throw"]},
+    {"id": "left", "math": "dy = 3x^2 dx", "x": 96, "base": 1195, "size": 96,
+     "at": ["n3", "left"], "until": ["n3", "That's"]},
+    {"id": "rule_name", "math": "Power rule:", "color": "yellow", "x": 96, "base": 1340, "size": 76,
+     "at": ["n3", "That's the"], "until": ["n3", "rule."]},
+    {"id": "rule", "math": "x^n -> nx^{n−1}", "color": "yellow", "x": 450, "base": 1340, "size": 110,
+     "at": ["n3", "rule."], "dur": 1.0},
+
+    {"id": "summary", "math": "power down, minus one", "x": 96, "base": 1465, "size": 84,
+     "at": ["n4", "Power"], "until": ["n4", "Next"]},
+    {"id": "next", "math": "next: constants ->", "color": "blue", "x": 470, "base": 1560, "size": 64,
+     "at": ["n4", "Next"], "until": ["n4", "what"]}
+  ],
+  "marks": [
+    {"kind": "circle", "on": ["given", "3"], "color": "pink", "at": ["n1", "cubed"], "dur": 0.45},
+    {"kind": "erase", "on": ["question", "?"], "at": ["n2", "It's"], "lead": 0.55},
+    {"kind": "box", "on": ["question", "dy/dx"], "to": ["result", "2"], "color": "yellow", "at": ["n2", "squared"], "delay": 0.7, "dur": 0.7},
+    {"kind": "underline", "on": ["grow", "dx"], "color": "pink", "at": ["n3", "d x."], "delay": 0.25, "dur": 0.35},
+    {"kind": "strike", "on": ["tiny", "+ 3x dx2 + dx3"], "color": "pink", "at": ["n3", "throw"], "dur": 0.5},
+    {"kind": "arrow", "from": ["rule", "n"], "to": ["rule", "nx"], "color": "pink", "at": ["n3", "comes down"], "dur": 0.6},
+    {"kind": "circle", "on": ["rule", "−1"], "color": "pink", "at": ["n3", "one less"], "dur": 0.45},
+    {"kind": "underline", "on": ["summary", "power down, minus one"], "color": "yellow", "at": ["n4", "one."], "dur": 0.5},
+    {"kind": "press", "on": ["next", "next: constants"], "color": "blue", "at": ["n4", "constants"], "delay": 0.2, "dur": 0.4}
+  ]
+}

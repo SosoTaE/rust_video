@@ -4,7 +4,7 @@
 use super::{apply_enter, BuildCtx, EnterSpec};
 use crate::color::Rgba;
 use crate::effects;
-use crate::render::{Grow, Node, NodeKind, Sprite, Fill};
+use crate::render::{Fill, Grow, Node, NodeKind, Reveal, Sprite};
 use crate::text::{self, Align, Layout, TextFill, TextStyle};
 use crate::timeline::{key, Easing, Prop};
 use fontdue::Font;
@@ -187,6 +187,7 @@ pub fn text_block(text: &str, opts: &TextOpts, enter: &EnterSpec, ctx: &BuildCtx
     let mut piece = 0usize;
     let mut end = enter.at;
     let n_lines = layout.lines.len();
+    let total_chars: f32 = layout.lines.iter().map(|l| line_text(l).chars().count() as f32).sum();
     for (li, line) in layout.lines.iter().enumerate() {
         let line_style = TextStyle {
             size: line.size,
@@ -245,12 +246,17 @@ pub fn text_block(text: &str, opts: &TextOpts, enter: &EnterSpec, ctx: &BuildCtx
             let s = text::raster_run(&line_style, &line_text(line), line.size, line.line_h, &fill);
             let mut nodes = word_nodes(s, opts, 0.0, 0.0, ctx);
             let chars = line_text(line).chars().count() as f32;
-            let per_char = (enter.stagger * 0.5).clamp(0.02, 0.06);
             let t0 = end.max(enter.at);
-            let t1 = t0 + chars * per_char;
+            // typewriter: a fixed time per character, hard edge. write (handwriting): the
+            // enter's `dur` shared between lines by character count, feathered edge.
+            let (t1, mode) = if enter.kind == "write" {
+                (t0 + enter.dur * chars / total_chars.max(1.0), Reveal::Soft)
+            } else {
+                (t0 + chars * (enter.stagger * 0.5).clamp(0.02, 0.06), Reveal::Hard)
+            };
             for n in nodes.iter_mut() {
                 if let NodeKind::Sprite { reveal, .. } = &mut n.kind {
-                    *reveal = true;
+                    *reveal = mode;
                 }
                 n.anim.set_track(Prop::Progress, vec![key(t0, 0.0, Easing::Linear), key(t1, 1.0, Easing::Linear)]);
             }

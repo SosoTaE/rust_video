@@ -22,6 +22,9 @@ synth and any audio files. There are no video or animation libraries, no stock a
   `tracks` with automatic ducking, and `captions` with word highlighting. See **`references/media.md`**.
 - Learning-card shorts (given → result → rule → next, synced to a voice-over): fill a content file and
   run `video-engine/demos/src/make_card_video.py` (see its docstring; example `demos/cards/`).
+- Chalkboard lessons (handwritten chalk on a classroom board, written in step with the voice):
+  run `demos/src/make_chalk_assets.py` once, then `demos/src/make_chalk_video.py` on a content file
+  (example `demos/chalk/power_rule.json`: board lines with superscripts, circles, strike-outs, arrows).
 - Fixing a spec that fails validation or looks wrong, and QA of rendered MP4s.
 - Extending the engine: new layer type, shape, icon, easing, transition, style preset.
 
@@ -152,7 +155,7 @@ JSON has no comments: strip them. Full field reference: **`references/spec-refer
   - `x`, `y` and `progress` override; `dx`, `dy` and `rotation` add; `scale` and `opacity` multiply.
 - **Easings**: `linear ease_in ease_out ease_in_out ease_out_quad ease_in_out_sine ease_out_expo
   ease_in_out_expo back_out spring bounce elastic hold`.
-- **Enter**: `none cut fade fade_up fade_down rise slide_left slide_right slide_up pop zoom_in drop slam spin typewriter draw`.
+- **Enter**: `none cut fade fade_up fade_down rise slide_left slide_right slide_up pop zoom_in drop slam spin typewriter draw write` (`write`: soft-edged handwriting reveal of a text layer over `duration`).
 - **Exit**: `none cut fade fade_down slide_left zoom_out pop_out`.
 - **Transitions** (how a scene enters): `cut crossfade slide wipe zoom glitch flash`. Use `"slide:up"` shorthand,
   or `{type, duration, easing, dir, color}`.
@@ -259,6 +262,11 @@ before calling it a bug.
     no caption ever wrapped. English happened to fit, but the Georgian version ran off the frame.
     Validation now warns when it's above 1. For voice-over videos in another language, drive timing
     from the TTS timestamps (`references/media.md`, "Syncing a video to a voice-over").
+20. **Handwriting is `write`, not `typewriter`.** `typewriter` reveals a fixed time per character
+    with a hard edge, and retro_vhs depends on that exact look. `write` is a separate, opt-in enter: a
+    feathered edge sweeping across the text over the enter's `duration`, shared between lines by
+    character count. Pieces placed side by side (a superscript next to its base) need their own text
+    layers with back-to-back `at` times; the chalk generator does that from the font's advances.
 
 ## Performance
 

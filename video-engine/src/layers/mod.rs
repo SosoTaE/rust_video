@@ -112,6 +112,7 @@ pub struct EnterSpec {
 pub const ENTER_NAMES: &[&str] = &[
     "none", "cut", "fade", "fade_up", "fade_down", "rise", "slide_left", "slide_right", "slide_up",
     "pop", "zoom_in", "drop", "slam", "spin", "typewriter", "draw",
+    "write",
 ];
 pub const EXIT_NAMES: &[&str] = &["none", "cut", "fade", "fade_down", "slide_left", "zoom_out", "pop_out"];
 
@@ -170,6 +171,8 @@ pub fn apply_enter(anim: &mut crate::timeline::Anim, kind: &str, at: f32, dur: f
             anim.add_keys(Prop::Opacity, &[key(at, 0.0, lin), key(at + 0.001, 1.0, Easing::Hold)]);
         }
         "fade" | "typewriter" => fade_in(anim, dur),
+        // Handwriting reveal; text layers draw it themselves, elsewhere it is a fade.
+        "write" => fade_in(anim, dur.min(0.4)),
         "fade_up" => {
             fade_in(anim, dur * 0.7);
             anim.add_keys(Prop::Dy, &[key(at, 70.0 * u, lin), key(at + dur, 0.0, ease)]);
@@ -925,6 +928,9 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
             if let Some(v) = ls.obj.get("enter") {
                 e = EnterSpec::parse(Some(v), &e, p)?;
             }
+            if e.kind == "write" {
+                o.split = text::Split::Chars;
+            }
             let tb = text::text_block(&txt, &o, &e, ctx);
             size_hint = tb.h;
             let mut n = tb.node;
@@ -976,7 +982,7 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
                 }
             }
             size_hint = ch as f32;
-            Node::new(NodeKind::Sprite { sprite: Arc::new(Sprite { soft: false, ox: cw as f32 / 2.0, oy: ch as f32 / 2.0, pix: out }), reveal: false, blend: BlendMode::SourceOver }, x, y)
+            Node::new(NodeKind::Sprite { sprite: Arc::new(Sprite { soft: false, ox: cw as f32 / 2.0, oy: ch as f32 / 2.0, pix: out }), reveal: crate::render::Reveal::None, blend: BlendMode::SourceOver }, x, y)
         }
         "path" => return build_path(ls, ctx),
         "video" => {

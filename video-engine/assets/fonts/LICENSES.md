@@ -1,8 +1,14 @@
 # Fonts
 
-**The only bundled fonts are FiraGO** (`FiraGO-*.ttf`, SIL Open Font License 1.1, text in
-`FiraGO-OFL.txt`; redistribution allowed). They cover Georgian and are used by the learning-card
-template. Every other font is resolved at runtime
+**The only bundled fonts are FiraGO and Caveat**, both under the SIL Open Font License 1.1
+(redistribution allowed):
+
+- `FiraGO-*.ttf` (text in `FiraGO-OFL.txt`) cover Georgian and are used by the learning-card template.
+- `Caveat-Bold.ttf` (text in `Caveat-OFL.txt`) is a static instance, at weight 700, of the Caveat
+  variable font from Google Fonts, made with fontTools' instancer. It is the chalk handwriting of
+  the chalkboard template.
+
+Every other font is resolved at runtime
 (`src/fonts.rs`). It searches these places, in order:
 
 1. `assets/fonts/` (drop a `.ttf`/`.otf` here to override or to make a render reproducible)

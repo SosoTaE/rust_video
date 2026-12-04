@@ -358,6 +358,32 @@ engine's location goes in the `VIDEO_ENGINE` environment variable.
 - **`render --out`** now accepts a file name ending in `.mp4` as well as a folder. Treating `x.mp4` as
   a folder name had produced `x.mp4/x.mp4`.
 
+## Chalkboard template
+
+`demos/src/make_chalk_video.py` writes a lesson on a classroom chalkboard, in the same given →
+result → rule → next rhythm as the learning card, with every line written by hand while the voice
+says it. A content file (`demos/chalk/*.json`) lists board lines and chalk marks; the board, font,
+colours, grain, progress marks and sounds are fixed.
+- **Chalk look without a chalk renderer:** a handwriting font (Caveat, OFL, bundled as a static
+  Bold instance) in off-white and pastel chalk colours, drawn inside one group whose luma mask
+  is a grain texture (`make_chalk_assets.py`): dark specks and horizontal drag streaks punch holes
+  in everything written. The board is a generated PNG (slate, old eraser smudges, wooden frame and
+  chalk tray), so it costs one blit per frame.
+- **`write` enter (engine):** a feathered left-to-right reveal of a text layer's lines over the
+  enter's duration. It is a new enter rather than a change to `typewriter`, whose hard clip
+  retro_vhs depends on; the regression frames are unchanged. Sprites now carry a `Reveal` mode
+  (none / hard / soft) instead of a bool.
+- **Maths:** `^3` and `^{n−1}` become separate, smaller, raised text layers placed by the font's
+  advances (measured with PIL; the engine's right edges match to the pixel). The baseline is at
+  centre + 0.325 × size for Caveat, measured from a render. Caveat has no →, so arrows are drawn.
+- **Marks:** circles, underlines, strike-outs, boxes and curved arrows are `path` layers with a
+  slight wobble, drawn on when their word is spoken. Erasing fades a piece out under a faint smudge.
+- **Sound:** a quiet looped chalk scratch while a line is written, taps for marks, an eraser swipe,
+  and the card template's accent and click. No music.
+- **Content:** knowledge.tae.software returned 502 while this was built, so the first board
+  (`power_rule.json`) follows the book behind that lesson (Thompson, *Calculus Made Easy*, ch. IV,
+  public domain): grow x by dx, drop the tiny bits, read off dy/dx.
+
 ## Learning-card template
 
 `demos/src/make_card_video.py` turns one content file (`demos/cards/*.json`) into a 9:16 short with

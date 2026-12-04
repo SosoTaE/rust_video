@@ -129,6 +129,34 @@ pub struct Comp {
     /// coordinate system and local time.
     pub mask: Option<Vec<Node>>,
     pub mask_mode: MaskMode,
+    /// Drop shadow / glow drawn from the content; the content's own blur comes from the node's
+    /// animatable `blur` prop.
+    pub filters: Option<Box<Filters>>,
+}
+
+/// Layer filters. Radii and offsets are px.
+#[derive(Clone, Debug)]
+pub struct Filters {
+    /// px per blur unit (the node's `blur` prop is in units).
+    pub unit: f32,
+    pub shadow: Option<Shadow>,
+    pub glow: Option<Glow>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Shadow {
+    pub color: Rgba,
+    pub dx: f32,
+    pub dy: f32,
+    pub blur: f32,
+}
+
+#[derive(Clone, Debug)]
+pub struct Glow {
+    /// None = glow in the content's own colours.
+    pub color: Option<Rgba>,
+    pub radius: f32,
+    pub strength: f32,
 }
 
 /// Maps a group's time to its children's time: (t - offset) * speed, optionally looped.
@@ -636,7 +664,7 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
         match &n.kind {
             NodeKind::Group => {}
             NodeKind::Comp(c) => {
-                draw_comp(pm, n, c, ct, tf, op, ctx);
+                draw_comp(pm, n, c, ct, tf, op, s.blur, ctx);
                 continue;
             }
             NodeKind::Morph(m) => draw_morph(pm, m, tf, op, s.morph, s.progress),
@@ -805,7 +833,8 @@ fn pool_give(p: Pixmap) {
     });
 }
 
-fn draw_comp(pm: &mut Pixmap, n: &Node, c: &Comp, t: f32, tf: Transform, op: f32, ctx: &Ctx) {
+#[allow(clippy::too_many_arguments)]
+fn draw_comp(pm: &mut Pixmap, n: &Node, c: &Comp, t: f32, tf: Transform, op: f32, blur_units: f32, ctx: &Ctx) {
     let (w, h) = (pm.width(), pm.height());
     let mut layer = pool_take(w, h);
     render_nodes(&mut layer, &n.children, t, tf, 1.0, ctx);
@@ -834,6 +863,18 @@ fn draw_comp(pm: &mut Pixmap, n: &Node, c: &Comp, t: f32, tf: Transform, op: f32
         }
         pool_give(m);
     }
+    let blur = blur_units * c.filters.as_ref().map_or(1.0, |f| f.unit);
+    if c.filters.is_some() || blur >= 0.5 {
+        if c.blend == BlendMode::SourceOver {
+            // Filter straight onto the canvas: no second full-size layer.
+            apply_filters(pm, &layer, c.filters.as_deref(), blur, op);
+            pool_give(layer);
+            return;
+        }
+        let mut out = pool_take(w, h);
+        apply_filters(&mut out, &layer, c.filters.as_deref(), blur, 1.0);
+        pool_give(std::mem::replace(&mut layer, out));
+    }
     if c.blend == BlendMode::SourceOver {
         blit(pm, &layer, 0, 0, op);
     } else {
@@ -847,6 +888,172 @@ fn draw_comp(pm: &mut Pixmap, n: &Node, c: &Comp, t: f32, tf: Transform, op: f32
         );
     }
     pool_give(layer);
+}
+
+/// Bounding box (x0, y0, x1, y1) of the pixels with any alpha, or None if fully transparent.
+fn alpha_bbox(pm: &Pixmap) -> Option<(i32, i32, i32, i32)> {
+    let (w, h) = (pm.width() as usize, pm.height() as usize);
+    let d = pm.data();
+    let row_has = |y: usize| d[y * w * 4..(y + 1) * w * 4].chunks_exact(4).any(|p| p[3] != 0);
+    let y0 = (0..h).find(|&y| row_has(y))?;
+    let y1 = (y0..h).rev().find(|&y| row_has(y)).unwrap_or(y0) + 1;
+    let (mut x0, mut x1) = (w, 0);
+    for y in y0..y1 {
+        let r = &d[y * w * 4..(y + 1) * w * 4];
+        if let Some(a) = (0..x0.min(w)).find(|&x| r[x * 4 + 3] != 0) {
+            x0 = a;
+        }
+        if let Some(b) = (x1..w).rev().find(|&x| r[x * 4 + 3] != 0) {
+            x1 = b + 1;
+        }
+    }
+    (x0 < x1).then_some((x0 as i32, y0 as i32, x1 as i32, y1 as i32))
+}
+
+/// A blurred copy of `rect` of `src`, at 1/f resolution (box-downsampled first, so large radii
+/// stay cheap). Returns (small, f).
+fn blurred_region(src: &Pixmap, rect: (i32, i32, i32, i32), radius: f32) -> Option<(Pixmap, i32)> {
+    let (x0, y0, x1, y1) = rect;
+    let f = ((radius / 3.0) as i32).clamp(1, 4);
+    let (sw, sh) = (((x1 - x0) + f - 1) / f, ((y1 - y0) + f - 1) / f);
+    let mut small = Pixmap::new(sw.max(1) as u32, sh.max(1) as u32)?;
+    let (w, h) = (src.width() as i32, src.height() as i32);
+    let sd = src.data();
+    let dd = small.data_mut();
+    let n = (f * f) as u32;
+    for sy in 0..sh {
+        for sx in 0..sw {
+            let mut acc = [0u32; 4];
+            for yy in 0..f {
+                let y = y0 + sy * f + yy;
+                if y < 0 || y >= h {
+                    continue;
+                }
+                for xx in 0..f {
+                    let x = x0 + sx * f + xx;
+                    if x < 0 || x >= w {
+                        continue;
+                    }
+                    let i = ((y * w + x) * 4) as usize;
+                    for c in 0..4 {
+                        acc[c] += sd[i + c] as u32;
+                    }
+                }
+            }
+            let o = ((sy * sw + sx) * 4) as usize;
+            for c in 0..4 {
+                dd[o + c] = ((acc[c] + n / 2) / n) as u8;
+            }
+        }
+    }
+    effects::blur(&mut small, radius / f as f32);
+    Some((small, f))
+}
+
+/// Draw `small` (a 1/f-scale image of the area whose top-left is (ox, oy)) onto `dst`, upscaled
+/// bilinearly. `tint` replaces the colour (keeping coverage); `gain` scales alpha (clamped).
+#[allow(clippy::too_many_arguments)]
+fn upscale_over(dst: &mut Pixmap, small: &Pixmap, f: i32, ox: i32, oy: i32, tint: Option<Rgba>, gain: f32, op: f32) {
+    let (dw, dh) = (dst.width() as i32, dst.height() as i32);
+    let (sw, sh) = (small.width() as i32, small.height() as i32);
+    let (x0, y0) = (ox.max(0), oy.max(0));
+    let (x1, y1) = ((ox + sw * f).min(dw), (oy + sh * f).min(dh));
+    if x0 >= x1 || y0 >= y1 {
+        return;
+    }
+    // Source coordinate of each destination column/row in 8.8 fixed point.
+    let coord = |d: i32, o: i32, max: i32| -> (usize, usize, u32) {
+        let v = (((d - o) * 256 + 128) / f - 128).max(0);
+        let i = (v >> 8).min(max - 1);
+        let j = (i + 1).min(max - 1);
+        (i as usize, j as usize, if i == max - 1 { 0 } else { (v & 255) as u32 })
+    };
+    let cols: Vec<_> = (x0..x1).map(|x| coord(x, ox, sw)).collect();
+    let sdat = small.data();
+    let px = |i: usize, j: usize| -> [u32; 4] {
+        let o = (j * sw as usize + i) * 4;
+        [sdat[o] as u32, sdat[o + 1] as u32, sdat[o + 2] as u32, sdat[o + 3] as u32]
+    };
+    let g = (gain.max(0.0) * 256.0) as u32;
+    let opi = (op.clamp(0.0, 1.0) * 256.0).round() as u32;
+    // Premultiplied tint, 0..255.
+    let tint = tint.map(|c| {
+        let [r, g, b, a] = c.to_u8().map(|v| v as u32);
+        [r * a / 255, g * a / 255, b * a / 255, a]
+    });
+    let dd = dst.data_mut();
+    for y in y0..y1 {
+        let (r0, r1, wy) = coord(y, oy, sh);
+        let row = ((y * dw) * 4) as usize;
+        for (k, &(c0, c1, wx)) in cols.iter().enumerate() {
+            let (a, b, c, d) = (px(c0, r0), px(c1, r0), px(c0, r1), px(c1, r1));
+            let mut s = [0u32; 4];
+            for ch in 0..4 {
+                let top = a[ch] * (256 - wx) + b[ch] * wx;
+                let bot = c[ch] * (256 - wx) + d[ch] * wx;
+                s[ch] = (top * (256 - wy) + bot * wy) >> 16;
+            }
+            if s[3] == 0 {
+                continue;
+            }
+            let mut sp = match &tint {
+                Some(t) => [t[0] * s[3] / 255, t[1] * s[3] / 255, t[2] * s[3] / 255, t[3] * s[3] / 255],
+                None => s,
+            };
+            if g != 256 {
+                for v in sp.iter_mut() {
+                    *v = ((*v * g) >> 8).min(255);
+                }
+                // Keep premultiplied colour <= alpha after the gain clamp.
+                for ch in 0..3 {
+                    sp[ch] = sp[ch].min(sp[3]);
+                }
+            }
+            if opi < 256 {
+                for v in sp.iter_mut() {
+                    *v = (*v * opi) >> 8;
+                }
+            }
+            let o = row + ((x0 as usize + k) * 4);
+            let ia = 255 - sp[3];
+            for ch in 0..4 {
+                dd[o + ch] = (sp[ch] + (dd[o + ch] as u32 * ia + 127) / 255).min(255) as u8;
+            }
+        }
+    }
+}
+
+/// Draw an offscreen layer onto `dst` with its shadow, glow and blur, at opacity `op`.
+fn apply_filters(dst: &mut Pixmap, layer: &Pixmap, f: Option<&Filters>, blur: f32, op: f32) {
+    let (w, h) = (layer.width() as i32, layer.height() as i32);
+    let Some((bx0, by0, bx1, by1)) = alpha_bbox(layer) else { return };
+    let region = |r: f32| {
+        let p = (r * 1.6).ceil() as i32 + 2;
+        ((bx0 - p).max(0), (by0 - p).max(0), (bx1 + p).min(w), (by1 + p).min(h))
+    };
+    if let Some(sh) = f.and_then(|f| f.shadow.as_ref()) {
+        let r = region(sh.blur);
+        if let Some((small, k)) = blurred_region(layer, r, sh.blur.max(0.5)) {
+            upscale_over(dst, &small, k, r.0 + sh.dx.round() as i32, r.1 + sh.dy.round() as i32, Some(sh.color), 1.0, op);
+        }
+    }
+    if let Some(gl) = f.and_then(|f| f.glow.as_ref()) {
+        let r = region(gl.radius);
+        if let Some((small, k)) = blurred_region(layer, r, gl.radius.max(0.5)) {
+            upscale_over(dst, &small, k, r.0, r.1, gl.color, gl.strength, op);
+        }
+    }
+    if blur >= 0.5 {
+        let r = region(blur);
+        if let Some((small, k)) = blurred_region(layer, r, blur) {
+            upscale_over(dst, &small, k, r.0, r.1, None, 1.0, op);
+        }
+    } else {
+        // Sharp content: copy only its bounding box.
+        if let Some(sub) = layer.clone_rect(tiny_skia::IntRect::from_ltrb(bx0, by0, bx1, by1).unwrap()) {
+            blit(dst, &sub, bx0, by0, op);
+        }
+    }
 }
 
 /// A video frame with a transform or rounded corners: fill a (rounded) rect with it as a pattern.

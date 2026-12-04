@@ -1,0 +1,45 @@
+{
+ "canvas": { "w": 1080, "h": 1920, "fps": 30 },
+ "style": "neon_synthwave",
+ "audio": { "seed": 21 },
+ "meta": { "title": "Layer filters", "note": "Showcase for blur (keyframable), shadow and glow on any layer or group." },
+ "scenes": [
+  { "duration": 3.4, "note": "Focus pull: blur keyframed from 36 units to sharp, then a soft defocus of the subtitle.",
+    "layers": [
+     { "type": "text", "text": "FOCUS", "font": "heading", "size": 230, "y": 0.4, "color": "text",
+       "keyframes": { "blur": [ {"t":0,"value":36}, {"t":1.3,"value":0,"easing":"ease_out"} ], "scale": [ {"t":0,"value":1.12}, {"t":1.3,"value":1,"easing":"ease_out"} ] } },
+     { "type": "text", "text": "pull any layer into focus", "font": "body", "size": 52, "y": 0.52, "color": "muted",
+       "enter": { "type": "fade", "at": 1.0, "duration": 0.6 },
+       "keyframes": { "blur": [ {"t":2.5,"value":0}, {"t":3.4,"value":14,"easing":"ease_in"} ] } }
+    ] },
+  { "duration": 3.6, "note": "Glow: a neon path drawing on, and text glowing in its own colour.",
+    "layers": [
+     { "type": "path", "d": "M -420 0 C -220 -260 -60 260 120 0 S 330 -200 420 0", "y": 0.36, "stroke": "accent", "stroke_width": 12, "draw_on": true,
+       "enter": { "type": "draw", "at": 0.1, "duration": 1.4 }, "glow": { "radius": 34, "strength": 2.2 } },
+     { "type": "text", "text": "NEON", "font": "heading", "size": 250, "y": 0.58, "color": "accent2",
+       "enter": { "type": "fade", "at": 0.6, "duration": 0.5 }, "glow": { "radius": 46, "strength": 1.8 },
+       "ambient": "pulse" },
+     { "type": "text", "text": "glow: true", "font": "body", "size": 48, "y": 0.72, "color": "muted",
+       "enter": { "type": "fade", "at": 1.2, "duration": 0.6 } }
+    ] },
+  { "duration": 3.6, "note": "Drop shadows on cards and on a whole group.",
+    "layers": [
+     { "type": "shape", "shape": "rect", "w": 760, "h": 380, "radius": 44, "color": "#FFFFFF", "y": 0.33,
+       "shadow": { "dy": 26, "blur": 46, "color": "#000000@0.7" }, "enter": { "type": "rise", "at": 0.1, "duration": 0.7 } },
+     { "type": "text", "text": "Cards lift off", "font": "heading", "size": 76, "y": 0.33, "color": "#1A1033",
+       "enter": { "type": "rise", "at": 0.1, "duration": 0.7 } },
+     { "type": "group", "y": 0.64, "enter": { "type": "pop", "at": 0.7, "duration": 0.6 },
+       "shadow": { "dy": 30, "blur": 50, "color": "#000000@0.75" },
+       "layers": [
+        { "type": "shape", "shape": "circle", "r": 120, "color": "accent", "x": 0.27 },
+        { "type": "shape", "shape": "star", "r": 140, "color": "#FFE14D", "x": 0.5 },
+        { "type": "shape", "shape": "circle", "r": 120, "color": "accent2", "x": 0.73 }
+       ] }
+    ] },
+  { "duration": 3.0,
+    "layers": [
+     { "type": "headline", "text": "Blur. Shadow. Glow.", "kicker": "ANY LAYER", "glow": { "radius": 30, "strength": 1.4 } },
+     { "type": "cta", "text": "Follow for more", "sub": "Every frame is code" }
+    ] }
+ ]
+}

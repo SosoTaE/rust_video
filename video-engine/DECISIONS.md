@@ -309,3 +309,22 @@ is just another layer: masks, blend modes, groups, keyframes and the camera all 
 - **Captions are ordinary nodes** built at compile time: a word sprite, plus a highlighted twin
   shown during that word's time. The plain word hides while the twin is visible, because the pop made
   both visible at different scales.
+
+## Layer filters (blur, shadow, glow)
+
+- Filters reuse the offscreen comp that masks and blend modes already used. A layer with
+  `blur`/`shadow`/`glow` is wrapped in a comp node, and the comp node carries the animatable `blur`
+  (its keyframe tracks are moved from the layer to the wrapper at build time). Groups carry it directly.
+- **Cost control:**
+  - The work is limited to the alpha bounding box of the offscreen layer, padded by 1.6× the radius.
+  - The box is box-downsampled by up to 4× (radius/3) before the three-pass box blur, then upscaled
+    with integer bilinear while compositing.
+  - tiny-skia's bilinear pattern draw was not an option. It cost about 250 ms per 2 MP frame under
+    load when tried for video upscaling.
+  - With normal blending, the shadow, glow and content composite straight onto the canvas, with no
+    second full-size buffer.
+
+  The six-filter test scene went from 52 to 37 ms per frame single-threaded; the showcase renders at
+  about 160 fps.
+- Blur radii are in units and don't follow the layer's scale (screen-space blur). That's what a
+  camera focus pull looks like, and it keeps shadows consistent across scaled copies.

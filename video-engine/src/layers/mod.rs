@@ -390,21 +390,20 @@ pub fn strip_enter(ls: &LayerSpec) -> LayerSpec {
 /// Build any explicitly placed layer: primitives, containers (group, repeat) and semantic blocks
 /// that carry their own x/y (or sit inside a group).
 pub fn build_layer(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
-    // `blend` on a non-group layer: draw it offscreen and composite it with that blend mode.
-    if ls.ty != "group" {
-        if let Some(b) = ls.s("blend")? {
-            let mode = parse_blend(&b).map_err(|e| anyhow!("{}: {}", ls.path, e))?;
-            let mut inner = LayerSpec { ty: ls.ty.clone(), path: ls.path.clone(), obj: ls.obj.clone() };
-            inner.obj.remove("blend");
-            let n = build_layer(&inner, ctx)?;
-            if mode == BlendMode::SourceOver {
-                return Ok(n);
-            }
-            let mut c = Node::new(NodeKind::Comp(Box::new(crate::render::Comp { blend: mode, mask: None, mask_mode: crate::render::MaskMode::Alpha })), 0.0, 0.0);
-            c.children = vec![n];
-            return Ok(c);
+    // `blend`, `blur`, `shadow` or `glow` on a non-group layer: draw it offscreen, filter it and
+    // composite it (groups handle these themselves).
+    if ls.ty != "group" && (ls.has("blend") || wants_filters(ls)) {
+        let mut inner = LayerSpec { ty: ls.ty.clone(), path: ls.path.clone(), obj: ls.obj.clone() };
+        for k in ["blend", "blur", "shadow", "glow"] {
+            inner.obj.remove(k);
         }
+        let n = build_layer_inner(&inner, ctx)?;
+        return wrap_effects(ls, ctx, n);
     }
+    build_layer_inner(ls, ctx)
+}
+
+fn build_layer_inner(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
     match ls.ty.as_str() {
         "group" => build_group(ls, ctx),
         "repeat" => build_repeat(ls, ctx),
@@ -424,6 +423,87 @@ pub fn build_layer(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
         }
         _ => build_primitive(ls, ctx),
     }
+}
+
+/// True if the layer asks for a blur (static or keyframed), a shadow or a glow.
+pub fn wants_filters(ls: &LayerSpec) -> bool {
+    ls.has("blur") || ls.has("shadow") || ls.has("glow") || ls.obj.get("keyframes").and_then(|k| k.get("blur")).is_some()
+}
+
+/// Parse `shadow` and `glow` (each `true` for the defaults, or an object). Units become px.
+pub fn parse_filters(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Option<crate::render::Filters>> {
+    if !wants_filters(ls) {
+        return Ok(None);
+    }
+    let u = ctx.unit;
+    let obj = |k: &str, keys: &[&str]| -> Result<Option<serde_json::Map<String, Value>>> {
+        match ls.obj.get(k) {
+            None | Some(Value::Bool(false)) => Ok(None),
+            Some(Value::Bool(true)) => Ok(Some(serde_json::Map::new())),
+            Some(Value::Object(m)) => {
+                for key in m.keys() {
+                    if !keys.contains(&key.as_str()) {
+                        bail!("{}: {}: unknown key '{}' (valid: {})", ls.path, k, key, keys.join(", "));
+                    }
+                }
+                Ok(Some(m.clone()))
+            }
+            Some(_) => bail!("{}: '{}' must be true or an object {{{}}}", ls.path, k, keys.join(", ")),
+        }
+    };
+    let num = |m: &serde_json::Map<String, Value>, k: &str, d: f32| -> Result<f32> {
+        match m.get(k) {
+            None => Ok(d),
+            Some(v) => v.as_f64().map(|x| x as f32).ok_or_else(|| anyhow!("{}: '{}' must be a number", ls.path, k)),
+        }
+    };
+    let shadow = match obj("shadow", &["color", "dx", "dy", "blur"])? {
+        None => None,
+        Some(m) => Some(crate::render::Shadow {
+            color: ctx.color(m.get("color").and_then(|c| c.as_str()).unwrap_or("#000000@0.45"))?,
+            dx: num(&m, "dx", 0.0)? * u,
+            dy: num(&m, "dy", 14.0)? * u,
+            blur: num(&m, "blur", 28.0)?.max(0.0) * u,
+        }),
+    };
+    let glow = match obj("glow", &["color", "radius", "strength"])? {
+        None => None,
+        Some(m) => Some(crate::render::Glow {
+            color: match m.get("color").and_then(|c| c.as_str()) {
+                None | Some("self") => None,
+                Some(c) => Some(ctx.color(c)?),
+            },
+            radius: num(&m, "radius", 24.0)?.max(0.0) * u,
+            strength: num(&m, "strength", 1.2)?.clamp(0.0, 4.0),
+        }),
+    };
+    if ls.has("blur") && ls.f("blur", 0.0)? < 0.0 {
+        bail!("{}: blur must be >= 0", ls.path);
+    }
+    Ok(Some(crate::render::Filters { unit: u, shadow, glow }))
+}
+
+/// Wrap a built node in an offscreen comp for `blend`, `blur`, `shadow` and `glow`. Blur keyframes
+/// move from the node to the wrapper, which is where the comp reads them.
+pub fn wrap_effects(ls: &LayerSpec, ctx: &BuildCtx, mut n: Node) -> Result<Node> {
+    let blend = parse_blend(&ls.s("blend")?.unwrap_or_else(|| "normal".into())).map_err(|e| anyhow!("{}: {}", ls.path, e))?;
+    let filters = parse_filters(ls, ctx)?;
+    if blend == BlendMode::SourceOver && filters.is_none() {
+        return Ok(n);
+    }
+    let mut c = Node::new(
+        NodeKind::Comp(Box::new(crate::render::Comp { blend, mask: None, mask_mode: crate::render::MaskMode::Alpha, filters: filters.map(Box::new) })),
+        0.0,
+        0.0,
+    );
+    c.base.blur = ls.f("blur", 0.0)?;
+    let (blur, rest): (Vec<_>, Vec<_>) = std::mem::take(&mut n.anim.tracks).into_iter().partition(|(p, _)| *p == crate::timeline::Prop::Blur);
+    n.anim.tracks = rest;
+    c.anim.tracks = blur;
+    c.start = n.start;
+    c.end = n.end;
+    c.children = vec![n];
+    Ok(c)
 }
 
 pub fn parse_blend(s: &str) -> Result<BlendMode> {
@@ -498,16 +578,19 @@ pub fn build_group(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
     if ls.obj.contains_key("mask") && mask.is_empty() {
         bail!("{}: 'mask' is empty", ls.path);
     }
-    let kind = if !mask.is_empty() || blend != BlendMode::SourceOver {
+    let filters = parse_filters(ls, ctx)?;
+    let kind = if !mask.is_empty() || blend != BlendMode::SourceOver || filters.is_some() {
         NodeKind::Comp(Box::new(crate::render::Comp {
             blend,
             mask: if mask.is_empty() { None } else { Some(vec![Node::group(-px, -py, mask)]) },
             mask_mode,
+            filters: filters.map(Box::new),
         }))
     } else {
         NodeKind::Group
     };
     let mut node = Node::new(kind, x, y);
+    node.base.blur = ls.f("blur", 0.0)?.max(0.0);
     node.children = vec![Node::group(-px, -py, children)];
     if start.is_some() || speed != 1.0 || looped.is_some() {
         node.child_time = Some(crate::render::TimeMap { offset: start.unwrap_or(0.0), speed, looped });

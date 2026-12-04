@@ -70,13 +70,17 @@ The engine clamps duration to ≤ 0.5 × each adjacent scene. The first scene's 
 | `ambient` | `float` \| `pulse` \| `wobble` \| `spin`: continuous motion on top of everything else. |
 | `card` | `false` keeps this block out of the style's card. |
 | `blend` | Blend mode for this layer (multiply, screen, overlay, add, ...). See [composition.md](composition.md). |
+| `blur` | Gaussian blur radius in units (0 = sharp). Keyframable as `blur` (focus pulls, defocus). |
+| `shadow` | Drop shadow: `true`, or `{ "color": "#000000@0.45", "dx": 0, "dy": 14, "blur": 28 }` (units). |
+| `glow` | Glow: `true`, or `{ "color": "self", "radius": 24, "strength": 1.2 }`. `self` glows in the layer's own colours. |
 | `motion_path` | Move along a curve: `{ "points" or "d" (canvas fractions), "start", "duration", "easing", "orient", "orient_offset" }`. |
 
 ### Keyframes
 
-Props: `x y dx dy scale scale_x scale_y rotation opacity progress`.
+Props: `x y dx dy scale scale_x scale_y rotation opacity progress morph blur`.
 
 - `x`/`y` values are canvas fractions and **override** the position. `dx`/`dy` are units and **add**.
+- `blur` (units) **overrides**; it works on any layer and on groups.
 - `scale*` and `opacity` **multiply** the base. `rotation` **adds**. `progress` (0..1) drives draw-on shapes, bars and typewriter reveals.
 - A keyframe's `easing` shapes the segment **arriving** at it (default `ease_in_out`).
 - Before the first key the first value holds, and after the last key the last value holds.

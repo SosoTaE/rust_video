@@ -258,6 +258,7 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
             if st.motion.exit != "none" && !ls.has("exit") && next_is_cut {
                 apply_exit(&mut n.anim, &st.motion.exit, sc.duration, st.motion.exit_duration, unit);
             }
+            let n = layers::wrap_effects(ls, &ctx, n)?;
             placed.push((j, n));
         }
         placed.sort_by_key(|(j, _)| *j);

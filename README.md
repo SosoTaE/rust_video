@@ -26,7 +26,7 @@ This repo includes 100 rendered videos: 10 niches × 10 visual styles, 1080×192
 | `video-engine/out/` | The 100 MP4s, `thumbs/`, `contact/` sheets, `render_log.csv`, `qa_probe.csv` |
 | `video-engine/gallery/index.html` | Gallery filterable by niche and style (open it locally) |
 | `video-engine/milestones/` | Milestone 1 (one video) and milestone 2 (10 styles + contact sheet) |
-| `video-engine/demos/` | Explainer showcase (`how_planes_fly.json`), scripted simulations (`bell_curve.json`: random walks, a Galton board, a recursive tree), a footage short with voice-over, ducked music and captions (`media_demo.json`, inputs in `demos/media/`) and a feature test for groups, masks, blend modes, paths, morphing, motion paths, camera and repeat. Renders are in `demos/out/` |
+| `video-engine/demos/` | Explainer showcase (`how_planes_fly.json`), scripted simulations (`bell_curve.json`: random walks, a Galton board, a recursive tree), a footage short with voice-over, ducked music and captions (`media_demo.json`, inputs in `demos/media/`), a layer-filters showcase (`fx_showcase.json`: focus-pull blur, neon glow, drop shadows) and a feature test for groups, masks, blend modes, paths, morphing, motion paths, camera and repeat. Renders are in `demos/out/` |
 | `video-engine/QA.md` | QA method, issues found, and fixes |
 | `video-engine/DECISIONS.md` | Design and dependency decisions |
 | `.claude/skills/video-engine/` | A Claude Code skill: how to write specs, pick styles, QA, and the pitfalls hit along the way |

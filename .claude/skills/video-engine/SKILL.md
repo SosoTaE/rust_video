@@ -115,7 +115,8 @@ JSON has no comments: strip them. Full field reference: **`references/spec-refer
   Frames render in parallel, so a frame may depend only on `t`, `P` and `S`.
 - **Media** (`references/media.md`): `video` layer (`path fit trim speed loop volume radius`), top-level
   `tracks` (voice/music/sfx audio files; music ducks under voice) and `captions` (cues or SRT, word highlight).
-- **Common fields**: `start end x y opacity scale rotation enter exit keyframes ambient card blend motion_path`.
+- **Common fields**: `start end x y opacity scale rotation enter exit keyframes ambient card blend motion_path
+  blur shadow glow`. `blur` is keyframable (focus pulls); `shadow`/`glow` take `true` or an object (`references/composition.md`).
 - **Keyframes**: `{"dy": [{"t":0,"value":80},{"t":0.6,"value":0,"easing":"back_out"}]}`.
   - The easing shapes the segment *arriving* at that key.
   - `x`, `y` and `progress` override; `dx`, `dy` and `rotation` add; `scale` and `opacity` multiply.

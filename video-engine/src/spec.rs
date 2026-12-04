@@ -169,7 +169,7 @@ pub struct Spec {
 
 pub const COMMON_FIELDS: &[&str] = &[
     "type", "id", "start", "end", "x", "y", "keyframes", "enter", "exit", "opacity", "scale",
-    "rotation", "ambient", "note", "card", "motion_path", "blend",
+    "rotation", "ambient", "note", "card", "motion_path", "blend", "blur", "shadow", "glow",
 ];
 
 /// (type, specific fields, required fields, is_semantic)

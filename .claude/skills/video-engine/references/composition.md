@@ -66,6 +66,28 @@ color_burn, hard_light, soft_light, difference, exclusion, hue, saturation, colo
 - **On a group:** the finished group blends as one image. Children overlap each other normally
   first, then the result blends with the background.
 
+## Filters: blur, shadow, glow (any layer or group)
+
+```jsonc
+{ "type": "text", "text": "FOCUS", "keyframes": { "blur": [ {"t":0,"value":36}, {"t":1.3,"value":0,"easing":"ease_out"} ] } }
+{ "type": "shape", "shape": "rect", "w": 760, "h": 380, "radius": 44, "color": "#FFFFFF",
+  "shadow": { "dy": 26, "blur": 46, "color": "#000000@0.7" } }
+{ "type": "path", "d": "...", "stroke": "accent", "draw_on": true, "glow": { "radius": 34, "strength": 2.2 } }
+```
+
+- `blur` (units) blurs the layer itself; keyframe it for focus pulls and defocus-out exits.
+- `shadow` is drawn from the layer's shape (its alpha), offset by `dx`/`dy`, under the layer.
+- `glow` is a blurred copy under the layer. It uses the layer's own colours by default, or a given
+  `color`. `strength` (0..4) multiplies its opacity; neon looks want about 2.
+- **On a group** the filter applies to the finished group, so one shadow sits under all the children
+  together. Put the shadow on each child instead if each should cast its own.
+- **Cost:** each filtered layer renders offscreen (one full-canvas pass) plus blurs of its bounding
+  box. Big radii are blurred at reduced resolution, so a 40-unit blur costs about the same as a
+  10-unit one. Expect ~3 ms per filtered layer per frame on one core. Fine for a handful per scene,
+  but filter a group rather than 30 separate layers.
+- Works through masks and blend modes: mask first, then the filters, then the blend.
+- Working example: `video-engine/demos/fx_showcase.json`.
+
 ## path (SVG path data)
 
 ```jsonc

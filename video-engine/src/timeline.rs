@@ -211,10 +211,12 @@ pub enum Prop {
     Progress,
     /// 0 = the path's own shape, 1 = its `morph_to` shape (path layers).
     Morph,
+    /// Gaussian blur radius in units (layers with `blur`, `shadow` or `glow`, or any group).
+    Blur,
 }
 
 pub const PROP_NAMES: &[&str] = &[
-    "x", "y", "dx", "dy", "scale", "scale_x", "scale_y", "rotation", "opacity", "progress", "morph",
+    "x", "y", "dx", "dy", "scale", "scale_x", "scale_y", "rotation", "opacity", "progress", "morph", "blur",
 ];
 
 impl Prop {
@@ -231,6 +233,7 @@ impl Prop {
             "opacity" | "alpha" => Prop::Opacity,
             "progress" => Prop::Progress,
             "morph" => Prop::Morph,
+            "blur" => Prop::Blur,
             _ => bail!(
                 "unknown animatable property '{}'. Valid: {}",
                 s,
@@ -250,6 +253,8 @@ pub struct PropState {
     pub opacity: f32,
     pub progress: f32,
     pub morph: f32,
+    /// Blur radius in units (0 = sharp).
+    pub blur: f32,
 }
 
 impl Default for PropState {
@@ -263,6 +268,7 @@ impl Default for PropState {
             opacity: 1.0,
             progress: 1.0,
             morph: 0.0,
+            blur: 0.0,
         }
     }
 }
@@ -353,6 +359,7 @@ impl Anim {
                 Prop::Opacity => s.opacity *= v,
                 Prop::Progress => s.progress = v,
                 Prop::Morph => s.morph = v,
+                Prop::Blur => s.blur = v.max(0.0),
             }
         }
         if let Some(a) = self.ambient {

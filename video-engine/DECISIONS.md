@@ -344,3 +344,16 @@ is just another layer: masks, blend modes, groups, keyframes and the camera all 
 - X labels thin themselves to every k-th so they never touch. The last label always shows,
   replacing a neighbour that would crowd it.
 
+
+## Using the engine from other projects
+
+The skill is meant to be installed globally (a junction or symlink from `~/.claude/skills/video-engine`
+to this repo's `.claude/skills/video-engine`, so there is one copy, and it updates with `git pull`). The
+engine's location goes in the `VIDEO_ENGINE` environment variable.
+- **Root discovery** already fell back to the executable's location, so the binary can be run by its
+  full path from any directory.
+- **Default output** used to be `<root>/out` for every spec, which sent other projects' videos into
+  this repo. A spec outside the engine folder now renders to `out/` next to itself. Specs inside the
+  engine folder keep `<root>/out`, so in-repo commands and docs are unchanged.
+- **`render --out`** now accepts a file name ending in `.mp4` as well as a folder. Treating `x.mp4` as
+  a folder name had produced `x.mp4/x.mp4`.

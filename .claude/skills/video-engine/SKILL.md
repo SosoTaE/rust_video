@@ -1,6 +1,6 @@
 ---
 name: video-engine
-description: Render short-form marketing videos, explainers, animated diagrams, motion graphics, scripted simulations or generative visuals, and footage-based shorts with voice-over, music and word-highlighted captions (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to decode media and encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
+description: Render short-form marketing videos, explainers, animated diagrams, motion graphics, scripted simulations or generative visuals, and footage-based shorts with voice-over, music and word-highlighted captions (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the rust_video Rust engine (at $VIDEO_ENGINE, or video-engine/ in that repo), usable from any project, which draws every frame itself and uses ffmpeg only to decode media and encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
 ---
 
 # video-engine
@@ -26,9 +26,36 @@ synth and any audio files. There are no video or animation libraries, no stock a
 **Don't use** for:
 - Multi-clip editing with many cuts, colour grading or lip-sync. The engine composites a few clips per
   scene; it isn't an NLE. Footage, voice and music must be supplied as files; there are no stock assets.
-- Generating speech in the cloud. Offline voice-over is possible with Windows SAPI (`references/media.md`).
+- Generating the voice itself. Make it with a TTS tool (ElevenLabs MCP if available, or offline Windows SAPI)
+  and sync to its timestamps (`references/media.md`).
 - Long-form (> 60 s), 3D, or anything needing a timeline editor UI. Use a real NLE.
 - Brand-exact work with licensed fonts that aren't installed. Fonts are resolved from the system; see `video-engine/assets/fonts/LICENSES.md`.
+
+## Where the engine is
+
+The skill works from any project. The engine lives in the rust_video repository
+(github.com/SosoTaE/rust_video), in its `video-engine/` folder. On this machine **`$VIDEO_ENGINE`** points
+there (set in Claude's user settings). Paths written `video-engine/...` in this skill and its references
+are relative to that repo, so read them as `$VIDEO_ENGINE/...`. Examples worth copying from are in
+`$VIDEO_ENGINE/demos/`.
+
+From another project, keep specs and media in that project and call the binary by its full path:
+
+```bash
+BIN="$VIDEO_ENGINE/target/release/video-engine"   # .exe on Windows; build it first if missing
+$BIN validate video/promo.json
+$BIN render video/promo.json                        # → video/out/promo.mp4 (+ video/out/thumbs/)
+$BIN render video/promo.json --out dist/promo.mp4   # or name the file
+$BIN preview video/promo.json --frames 0,50%        # → video/out/preview/
+```
+
+- The binary finds its styles and fonts from its own location, so the current directory doesn't matter.
+- Media paths in a spec are relative to the spec file.
+- Default output: a spec outside the engine folder renders to `out/` next to the spec. Specs inside the
+  engine folder render to `$VIDEO_ENGINE/out` as before.
+- Engine changes (new layers, styles, fixes) are made in `$VIDEO_ENGINE`, and committed and pushed there.
+
+If `$VIDEO_ENGINE` is unset (another machine), clone the repo, build it, and use its `video-engine/` folder.
 
 ## Build and run
 
@@ -41,7 +68,7 @@ BIN=./target/release/video-engine   # .exe on Windows
 
 $BIN validate specs/001_real_estate_minimal_clean.json      # parse + compile + layout/contrast warnings
 $BIN preview  specs/001_real_estate_minimal_clean.json --frames 0,25%,50%,75%,95%   # PNGs, no encode
-$BIN render   specs/001_real_estate_minimal_clean.json      # → out/<name>.mp4 + out/thumbs/<name>.png
+$BIN render   specs/001_real_estate_minimal_clean.json      # → out/<name>.mp4 + out/thumbs/<name>.png (--out dir or x.mp4)
 $BIN render-batch specs --out out [--jobs N] [--only luxury] [--skip-existing]
                                    # N concurrent videos (default cores/2) → out/render_log.csv
 $BIN gen-specs --content content/niches.json --out specs     # 10 niches × 10 styles = 100 specs
@@ -52,7 +79,7 @@ $BIN styles                        # list presets with their `suits`
 $BIN bench <spec> --frames 120     # single-thread ms/frame. VE_SKIP=bg,scene,overlay,post isolates stages
 ```
 
-The binary finds its root (the folder with `styles/` and `Cargo.toml`) from the current directory, or from `--root`.
+The binary finds its root (the folder with `styles/` and `Cargo.toml`) from the current directory, then from its own location, or from `--root`.
 
 ## Workflow
 

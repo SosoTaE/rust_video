@@ -43,7 +43,8 @@ enum Cmd {
     /// Render one spec to MP4 (+ thumbnail).
     Render {
         spec: PathBuf,
-        /// Output folder (default: <root>/out)
+        /// Output folder, or an .mp4 file name (default: <root>/out for specs inside the engine
+        /// folder, otherwise an out/ folder next to the spec)
         #[arg(long)]
         out: Option<PathBuf>,
         #[arg(long, default_value = "veryfast")]
@@ -156,15 +157,37 @@ fn stem(p: &Path) -> String {
     p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "video".into())
 }
 
+/// Default output folder: `<root>/out` for specs inside the engine folder, so the repo's own
+/// workflow is unchanged; `out/` next to the spec (or inside the spec folder) for anything else, so
+/// the engine can be used from any project.
+fn default_out(spec_or_dir: &Path, root: &Path, sub: Option<&str>) -> PathBuf {
+    let canon = |p: &Path| std::fs::canonicalize(p).unwrap_or_else(|_| p.to_path_buf());
+    let sp = canon(spec_or_dir);
+    let base = if sp.starts_with(canon(root)) {
+        root.join("out")
+    } else if sp.is_dir() {
+        spec_or_dir.join("out")
+    } else {
+        spec_or_dir.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new(".")).join("out")
+    };
+    match sub {
+        Some(s) => base.join(s),
+        None => base,
+    }
+}
+
 fn render_one(spec_path: &Path, root: &Path, out_dir: &Path, opts: &encode::EncodeOpts) -> Result<(encode::RenderStats, Vec<String>)> {
+    render_to(spec_path, root, &out_dir.join(format!("{}.mp4", stem(spec_path))), opts)
+}
+
+fn render_to(spec_path: &Path, root: &Path, out: &Path, opts: &encode::EncodeOpts) -> Result<(encode::RenderStats, Vec<String>)> {
     let t0 = Instant::now();
     let (spec, c) = compile::load_and_compile(spec_path, root)?;
     let compile_secs = t0.elapsed().as_secs_f32();
     if std::env::var_os("VE_PROFILE").is_some() {
         eprintln!("[profile] compile {:.2}s", compile_secs);
     }
-    let out = out_dir.join(format!("{}.mp4", stem(spec_path)));
-    let mut st = encode::render_video(&c, &spec, &out, opts)?;
+    let mut st = encode::render_video(&c, &spec, out, opts)?;
     st.wall_secs += compile_secs;
     st.fps = st.frames as f32 / st.wall_secs.max(1e-3);
     Ok((st, c.plan.warnings.clone()))
@@ -191,13 +214,19 @@ fn main() -> Result<()> {
     fonts::set_root(&root);
     match cli.cmd {
         Cmd::Render { spec, out, preset, crf } => {
-            let out_dir = out.unwrap_or_else(|| root.join("out"));
+            let target = out.unwrap_or_else(|| default_out(&spec, &root, None));
+            let file = if target.extension().is_some_and(|e| e.eq_ignore_ascii_case("mp4")) {
+                target
+            } else {
+                target.join(format!("{}.mp4", stem(&spec)))
+            };
+            let out_dir = file.parent().map(Path::to_path_buf).unwrap_or_default();
             let opts = encode::EncodeOpts { preset, crf, thumb_dir: Some(out_dir.join("thumbs")), ..Default::default() };
-            let (st, w) = render_one(&spec, &root, &out_dir, &opts)?;
+            let (st, w) = render_to(&spec, &root, &file, &opts)?;
             print_warnings(&stem(&spec), &w);
             println!(
                 "rendered {} : {} frames, {:.1}s video in {:.2}s wall = {:.1} fps ({:.2}x realtime; audio synth {:.2}s)",
-                out_dir.join(format!("{}.mp4", stem(&spec))).display(),
+                file.display(),
                 st.frames,
                 st.duration,
                 st.wall_secs,
@@ -207,7 +236,7 @@ fn main() -> Result<()> {
             );
         }
         Cmd::RenderBatch { dir, out, jobs, only, skip_existing, preset, crf } => {
-            let out_dir = out.unwrap_or_else(|| root.join("out"));
+            let out_dir = out.unwrap_or_else(|| default_out(&dir, &root, None));
             std::fs::create_dir_all(&out_dir)?;
             let mut specs: Vec<PathBuf> = std::fs::read_dir(&dir)
                 .with_context(|| format!("cannot read {}", dir.display()))?
@@ -299,7 +328,7 @@ fn main() -> Result<()> {
             let (_, c) = compile::load_and_compile(&spec, &root)?;
             print_warnings(&stem(&spec), &c.plan.warnings);
             let fr = parse_frames(&frames, c.plan.frames)?;
-            let out_dir = out.unwrap_or_else(|| root.join("out").join("preview"));
+            let out_dir = out.unwrap_or_else(|| default_out(&spec, &root, Some("preview")));
             let t0 = Instant::now();
             let files = encode::preview(&c, &fr, &out_dir, &stem(&spec))?;
             for f in &files {

@@ -215,6 +215,7 @@ pub const LAYER_TYPES: &[(&str, &[&str], &[&str], bool)] = &[
     ),
     ("timecode", &["size", "font", "color", "align", "from"], &[], false),
     ("group", &["layers", "pivot", "mask", "mask_mode", "speed", "loop"], &["layers"], false),
+    ("script", &["code", "file", "params", "seed"], &[], false),
     (
         "repeat",
         &[

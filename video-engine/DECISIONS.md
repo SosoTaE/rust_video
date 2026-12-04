@@ -15,6 +15,7 @@ that bug is named. QA.md has the per-video detail.
 | hound | Writes the synthesized WAV. |
 | clap | CLI. |
 | anyhow | Errors with context chains. Spec errors read like `scene 3 layer 2 (bullet_list): ...`. |
+| rhai 1 (`sync`) | Added later for `script` layers: a sandboxed, pure-Rust scripting language. Justified in "Scripting" below. |
 
 **No other crates.** Batch concurrency uses `std::thread` with an `AtomicUsize` work index. The writer
 pipe uses `std::sync::mpsc::sync_channel`. Hashing and RNG are small integer hashes (`effects::hash01`).
@@ -232,5 +233,36 @@ for the semantic layer and the composition layer to describe the same node tree.
 - **Placed semantic blocks centre on x/y.** Building them with the style's column alignment
   (left in several styles) shifted them sideways and made rotation orbit the column centre.
   The fix changed no existing video, since none of the 100 specs place semantic blocks.
-- **Not added yet:** a scripting escape hatch for procedural or simulated motion, video/audio file
-  input (that would use ffmpeg as a decoder, beyond the original encode-only rule), and true 3D.
+- **Not added yet:** video/audio file input (that would use ffmpeg as a decoder, beyond the original
+  encode-only rule) and true 3D.
+
+## Scripting (`script` layers, Rhai)
+
+**Dependency: `rhai` (sync feature)**, beyond the originally allowed crate list. The justification:
+- Some videos need logic, not description: simulations, recursion, noise and data-driven geometry.
+  JSON can't express them, and recompiling Rust per video would be slow and fragile.
+- Rhai is pure Rust (no C toolchain or runtime), sandboxed by design (no file, network or process
+  access), embeddable in a few lines, and it has operation and call-depth limits, so a runaway loop
+  fails one frame instead of hanging a batch.
+- Alternatives considered:
+  - Lua (mlua) needs a C build and has a weaker sandbox story on Windows.
+  - JavaScript engines (boa, quickjs) are much larger or need C.
+  - WASM needs a toolchain for authors.
+- Rhai's syntax is close to Rust/JS, so LLMs write it well.
+
+Design:
+- **Immediate-mode drawing API.** Calls record commands into a thread-local buffer, then the
+  renderer draws them through the node's transform and opacity. Scripts therefore compose with
+  groups, masks, blend, camera and keyframes like any other layer.
+- **Frames stay pure functions of time.** The top-level code runs per frame with `t`. `setup()`
+  runs once at compile time and its result is the constant `S`. This keeps parallel, out-of-order
+  rendering valid. Anything stateful is simulated in `setup()` and looked up per frame.
+- **Per-layer pool of scopes rather than Rhai shared values.** `Dynamic::into_shared` uses a
+  try-lock: under 20 rendering threads it failed with "Data race detected" and the layer vanished
+  from those frames. Each thread now takes a scope from the layer's pool, with its own copy of `S`,
+  then rewinds and returns it. There is no locking while scripts run.
+- **Validation dry-runs the script** every 0.5 s of the scene, so most errors surface in
+  `validate` with line and position. Native functions accept ints or floats (a mixed-type call
+  otherwise fails with "Function not found"), and math functions get integer overloads.
+- **Text in scripts** goes through the same sprite rasteriser as JSON text and is cached per
+  (font, string, size, colour).

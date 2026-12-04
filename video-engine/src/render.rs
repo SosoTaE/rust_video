@@ -167,6 +167,8 @@ pub enum NodeKind {
     Group,
     Comp(Box<Comp>),
     Morph(Arc<MorphPath>),
+    /// Procedural drawing from a Rhai script, evaluated per frame.
+    Script(Arc<crate::script::ScriptLayer>),
     /// Fills the whole canvas (device space). Used for backgrounds.
     FullFill(Fill),
     Shape {
@@ -379,7 +381,7 @@ fn blit_row_bytes(sr: &[u8], dr: &mut [u8], op: u32) {
     }
 }
 
-fn draw_sprite(
+pub(crate) fn draw_sprite(
     pm: &mut Pixmap,
     sp: &Sprite,
     tf: Transform,
@@ -631,6 +633,7 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
                 continue;
             }
             NodeKind::Morph(m) => draw_morph(pm, m, tf, op, s.morph, s.progress),
+            NodeKind::Script(sc) => sc.draw(pm, t, tf, op),
             NodeKind::FullFill(fill) => {
                 if let (Fill::Solid(c), true) = (fill, op >= 0.999) {
                     if c.a >= 0.999 {

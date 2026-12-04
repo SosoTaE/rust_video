@@ -12,6 +12,7 @@ mod gen;
 mod layers;
 mod qa;
 mod render;
+mod script;
 mod spec;
 mod style;
 mod text;

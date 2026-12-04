@@ -236,7 +236,8 @@ pub fn gallery(root: &Path, out: &Path, specs: &Path, html: &Path) -> Result<()>
             s += "../";
         }
         let tail: Vec<String> = b[common..].iter().map(|c| c.as_os_str().to_string_lossy().to_string()).collect();
-        s + &tail.join("/")
+        s.push_str(&tail.join("/"));
+        s
     };
     let mut items = Vec::new();
     let mut spec_files: Vec<PathBuf> = std::fs::read_dir(specs)?.flatten().map(|e| e.path()).filter(|p| p.extension().map(|x| x == "json").unwrap_or(false)).collect();

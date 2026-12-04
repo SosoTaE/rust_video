@@ -7,7 +7,9 @@ output is libx264, yuv420p, `+faststart`, with the synthesised WAV muxed in.
 
 Besides the semantic blocks (headline, stat, chart, CTA ...), specs can compose freely: nested groups with
 their own clocks, masks and blend modes, SVG paths with draw-on, arrows and morphing, motion paths, a scene
-camera, and repeaters. See `.claude/skills/video-engine/references/composition.md`.
+camera, and repeaters. See `.claude/skills/video-engine/references/composition.md`. For what JSON can't describe
+(simulations, generative art, recursion) a `script` layer runs sandboxed Rhai code every frame through a canvas-style
+drawing API (`references/scripting.md`).
 
 This repo includes 100 rendered videos: 10 niches × 10 visual styles, 1080×1920 at 30 fps, 12–20 s each, with every
 10th video 1920×1080.
@@ -23,7 +25,7 @@ This repo includes 100 rendered videos: 10 niches × 10 visual styles, 1080×192
 | `video-engine/out/` | The 100 MP4s, `thumbs/`, `contact/` sheets, `render_log.csv`, `qa_probe.csv` |
 | `video-engine/gallery/index.html` | Gallery filterable by niche and style (open it locally) |
 | `video-engine/milestones/` | Milestone 1 (one video) and milestone 2 (10 styles + contact sheet) |
-| `video-engine/demos/` | Explainer showcase (`how_planes_fly.json`) and a feature test for groups, masks, blend modes, paths, morphing, motion paths, camera and repeat. Renders are in `demos/out/` |
+| `video-engine/demos/` | Explainer showcase (`how_planes_fly.json`), scripted simulations (`bell_curve.json`: random walks, a Galton board, a recursive tree) and a feature test for groups, masks, blend modes, paths, morphing, motion paths, camera and repeat. Renders are in `demos/out/` |
 | `video-engine/QA.md` | QA method, issues found, and fixes |
 | `video-engine/DECISIONS.md` | Design and dependency decisions |
 | `.claude/skills/video-engine/` | A Claude Code skill: how to write specs, pick styles, QA, and the pitfalls hit along the way |

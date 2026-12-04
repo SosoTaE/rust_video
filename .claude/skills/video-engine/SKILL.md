@@ -1,6 +1,6 @@
 ---
 name: video-engine
-description: Render short-form marketing videos, explainers, animated diagrams and motion graphics (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
+description: Render short-form marketing videos, explainers, animated diagrams, motion graphics and scripted simulations or generative visuals (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
 ---
 
 # video-engine
@@ -16,6 +16,8 @@ There are no video or animation libraries, no stock assets and no network access
 - Batches of variants (same script in several styles, or many scripts in one style).
 - Explainers, animated diagrams, logo stings and motion graphics: groups, masks, blend modes, SVG paths
   with draw-on, arrows and morphing, motion paths, a scene camera, and repeaters. See **`references/composition.md`**.
+- Simulations, physics, generative art, recursive shapes and live plots: `script` layers in Rhai. See
+  **`references/scripting.md`**.
 - Fixing a spec that fails validation or looks wrong, and QA of rendered MP4s.
 - Extending the engine: new layer type, shape, icon, easing, transition, style preset.
 
@@ -105,6 +107,9 @@ JSON has no comments: strip them. Full field reference: **`references/spec-refer
 - **Primitives** (explicit): `solid gradient shape text image particles pattern timecode`.
 - **Composition** (explicit, `references/composition.md`): `group` (nesting, pivot, own clock, mask, blend),
   `path` (SVG `d`/points, draw-on, dash, arrow, morph), `repeat` (row/grid/circle copies, delay, vary), scene `camera`.
+- **Script** (`references/scripting.md`): a `script` layer runs Rhai code every frame with `t` and draws through
+  canvas-style calls (`circle line polygon text push/translate/rotate ...`). `fn setup()` precomputes state once.
+  Frames render in parallel, so a frame may depend only on `t`, `P` and `S`.
 - **Common fields**: `start end x y opacity scale rotation enter exit keyframes ambient card blend motion_path`.
 - **Keyframes**: `{"dy": [{"t":0,"value":80},{"t":0.6,"value":0,"easing":"back_out"}]}`.
   - The easing shapes the segment *arriving* at that key.
@@ -205,6 +210,9 @@ before calling it a bug.
     given `x`/`y` landed far left, and `rotation` swung it around the column centre. They're now centred on x/y.
     Composition pitfalls (motion-path orientation, loops caught at a restart, group vs layer blend) are listed
     at the end of `references/composition.md`.
+17. **Rhai shared values fail under parallel rendering** ("Data race detected", frames silently missing the
+    layer). The engine now gives each rendering thread its own copy of the script state. Script gotchas
+    (integer division, functions can't see top-level variables) are in `references/scripting.md`.
 
 ## Performance
 

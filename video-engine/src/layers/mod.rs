@@ -872,6 +872,42 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
             Node::new(NodeKind::Sprite { sprite: Arc::new(Sprite { soft: false, ox: cw as f32 / 2.0, oy: ch as f32 / 2.0, pix: out }), reveal: false, blend: BlendMode::SourceOver }, x, y)
         }
         "path" => return build_path(ls, ctx),
+        "script" => {
+            let src = match (ls.obj.get("code"), ls.s("file")?) {
+                (Some(Value::String(c)), None) => c.clone(),
+                // An array of lines is easier to write inside JSON than one long string.
+                (Some(Value::Array(lines)), None) => lines
+                    .iter()
+                    .map(|l| l.as_str().map(|s| s.to_string()).ok_or_else(|| anyhow!("{}: code lines must be strings", p)))
+                    .collect::<Result<Vec<_>>>()?
+                    .join("
+"),
+                (None, Some(f)) => {
+                    let path = if Path::new(&f).is_absolute() { f.clone().into() } else { ctx.spec_dir.join(&f) };
+                    std::fs::read_to_string(&path).with_context(|| format!("{}: cannot read script {}", p, path.display()))?
+                }
+                (Some(_), Some(_)) => bail!("{}: give either 'code' or 'file', not both", p),
+                (Some(_), None) => bail!("{}: 'code' must be a string or an array of lines", p),
+                (None, None) => bail!("{}: needs 'code' (string or array of lines) or 'file' (.rhai path)", p),
+            };
+            let params = ls.obj.get("params").map(crate::script::to_dynamic).unwrap_or_else(|| crate::script::to_dynamic(&Value::Object(Default::default())));
+            let layer = crate::script::ScriptLayer::new(crate::script::ScriptInit {
+                label: p.clone(),
+                source: src,
+                params,
+                palette: ctx.style.palette.clone(),
+                fonts: [ctx.fonts.heading.clone(), ctx.fonts.body.clone(), ctx.fonts.accent.clone()],
+                w: ctx.w,
+                h: ctx.h,
+                unit: ctx.unit,
+                duration: ctx.scene_dur,
+                seed: ls.get::<u64>("seed")?.unwrap_or(ctx.seed as u64 ^ (ctx.scene_idx as u64 * 0x9E37)),
+            })?;
+            // Scripts draw in canvas px; wrap them so x/y/rotation/scale act around the canvas
+            // centre (x = 0.5 leaves the drawing where the script put it).
+            let inner = Node::new(NodeKind::Script(Arc::new(layer)), -ctx.w / 2.0, -ctx.h / 2.0);
+            Node::group(x, y, vec![inner])
+        }
         "group" | "repeat" => return build_layer(ls, ctx),
         "particles" => {
             let kind = particles::PKind::parse(&ls.s("kind")?.unwrap_or_else(|| "dot".into())).map_err(|e| anyhow!("{}: {}", p, e))?;

@@ -1,0 +1,127 @@
+{
+  "canvas": { "w": 1080, "h": 1920, "fps": 30 },
+  "style": "minimal_clean",
+  "audio": { "seed": 7 },
+  "meta": { "title": "How planes stay up", "note": "Showcase for groups, masks, paths, morphing, motion paths, camera and repeat." },
+  "scenes": [
+    {
+      "duration": 3.4,
+      "note": "Hook: gradient text through a text mask, a plane flying a curve with a dashed trail drawing behind it.",
+      "layers": [
+        {
+          "type": "group",
+          "id": "masked-title",
+          "enter": { "type": "fade_up", "duration": 0.6 },
+          "layers": [
+            { "type": "shape", "shape": "rect", "w": "220%", "h": "30%", "y": 0.36,
+              "gradient": ["#C8371A", "#E4572E", "#F2A541"],
+              "keyframes": { "dx": [ { "t": 0, "value": -500 }, { "t": 3.4, "value": 500, "easing": "linear" } ] } },
+            { "type": "particles", "kind": "sparkle", "count": 40, "area": [0.05, 0.28, 0.95, 0.45], "colors": ["#FFFFFF"], "size": [6, 14], "speed": 30, "twinkle": 1 }
+          ],
+          "mask": [
+            { "type": "text", "text": "HOW PLANES", "font": "accent", "size": 128, "y": 0.30, "tracking": -0.02 },
+            { "type": "text", "text": "STAY UP", "font": "accent", "size": 200, "y": 0.39, "tracking": -0.02 }
+          ]
+        },
+        { "type": "path", "coords": "canvas", "points": [[-0.05, 0.78], [0.3, 0.62], [0.62, 0.7], [1.08, 0.52]],
+          "color": "none", "stroke": "muted", "stroke_width": 5, "dash": [18, 16], "draw_on": true,
+          "enter": { "type": "draw", "at": 0.2, "duration": 2.6, "easing": "ease_in_out" } },
+        { "type": "icon", "name": "plane", "size": 150, "badge": false, "color": "accent", "x": 0.5, "y": 0.7,
+          "motion_path": { "points": [[-0.05, 0.78], [0.3, 0.62], [0.62, 0.7], [1.08, 0.52]], "start": 0.2, "duration": 2.6, "easing": "ease_in_out", "orient": true, "orient_offset": 90 } },
+        { "type": "text", "text": "The 20-second version", "font": "body", "size": 46, "color": "muted", "y": 0.5,
+          "enter": { "type": "fade", "at": 0.6, "duration": 0.6 } }
+      ]
+    },
+    {
+      "duration": 4.6,
+      "note": "Lift: the wing is drawn on, streamlines flow over it with a stagger, and the camera pushes in.",
+      "camera": { "keyframes": {
+        "zoom": [ { "t": 0.4, "value": 1.0 }, { "t": 4.4, "value": 1.18, "easing": "ease_in_out" } ],
+        "y":    [ { "t": 0.4, "value": 0.5 }, { "t": 4.4, "value": 0.52, "easing": "ease_in_out" } ] } },
+      "layers": [
+        { "type": "text", "text": "Air on top moves faster", "font": "accent", "size": 76, "y": 0.27,
+          "enter": { "type": "fade_up", "at": 0.1 } },
+        { "type": "path", "viewbox": [0, 0, 100, 30], "w": 820, "y": 0.53,
+          "d": "M2 17 C 12 2, 50 2, 98 17 C 60 21, 20 23, 2 17 Z",
+          "color": "text", "stroke": "text", "stroke_width": 4,
+          "enter": { "type": "fade", "at": 0.2, "duration": 0.8 } },
+        { "type": "repeat", "count": 4, "arrange": "column", "center": [0.5, 0.45], "dy": 0.022, "delay": 0.18,
+          "vary": { "stroke": ["accent", "accent", "accent2", "accent2"] },
+          "layer": { "type": "path", "coords": "units", "y": 0.45,
+                     "d": "M-520 0 C -300 0, -260 40, -60 40 S 300 0, 520 30",
+                     "color": "none", "stroke_width": 6, "arrow": 30, "draw_on": true,
+                     "enter": { "type": "draw", "at": 0.8, "duration": 1.4, "easing": "ease_out" } } },
+        { "type": "repeat", "count": 3, "arrange": "column", "center": [0.5, 0.64], "dy": 0.025, "delay": 0.18,
+          "layer": { "type": "path", "coords": "units", "d": "M-520 0 C -200 0, 200 0, 520 0",
+                     "color": "none", "stroke": "muted", "stroke_width": 5, "dash": [14, 14], "arrow": 26, "draw_on": true,
+                     "enter": { "type": "draw", "at": 1.0, "duration": 2.0, "easing": "linear" } } },
+        { "type": "text", "text": "LOW PRESSURE", "font": "accent", "size": 40, "color": "accent", "y": 0.37, "x": 0.5,
+          "enter": { "type": "fade", "at": 2.0, "duration": 0.5 } },
+        { "type": "text", "text": "HIGH PRESSURE", "font": "accent", "size": 40, "color": "muted", "y": 0.72, "x": 0.5,
+          "enter": { "type": "fade", "at": 2.3, "duration": 0.5 } }
+      ]
+    },
+    {
+      "duration": 4.4,
+      "note": "Four forces: arrows drawn out radially from one repeat, labels from another, a looping radar pulse.",
+      "layers": [
+        { "type": "text", "text": "Four forces, one balance", "font": "accent", "size": 72, "y": 0.2,
+          "enter": { "type": "fade_up", "at": 0.1 } },
+        { "type": "group", "loop": 1.2, "start": 0.3,
+          "layers": [
+            { "type": "shape", "shape": "ring", "r": 120, "stroke": "accent", "stroke_width": 4, "y": 0.52,
+              "keyframes": { "scale": [ { "t": 0, "value": 0.8 }, { "t": 1.2, "value": 2.2, "easing": "ease_out" } ],
+                             "opacity": [ { "t": 0, "value": 0.7 }, { "t": 1.2, "value": 0, "easing": "linear" } ] } }
+          ] },
+        { "type": "icon", "name": "plane", "size": 200, "badge": false, "color": "text", "x": 0.5, "y": 0.52, "rotation": -45,
+          "enter": { "type": "pop", "at": 0.2, "duration": 0.6, "easing": "back_out" } },
+        { "type": "repeat", "count": 4, "arrange": "circle", "radius": 0, "center": [0.5, 0.52], "start_angle": -90,
+          "orient": true, "delay": 0.3,
+          "vary": { "stroke": ["accent", "text", "muted", "text"] },
+          "layer": { "type": "path", "coords": "units", "d": "M0 -150 L0 -300", "color": "none",
+                     "stroke_width": 14, "arrow": 44, "draw_on": true,
+                     "enter": { "type": "draw", "at": 0.7, "duration": 0.6, "easing": "ease_out" } } },
+        { "type": "repeat", "count": 4, "arrange": "circle", "radius": 400, "center": [0.5, 0.52], "start_angle": -90, "delay": 0.3,
+          "vary": { "text": ["LIFT", "THRUST", "WEIGHT", "DRAG"], "color": ["accent", "text", "muted", "text"] },
+          "layer": { "type": "text", "text": "?", "font": "accent", "size": 46,
+                     "enter": { "type": "fade", "at": 1.1, "duration": 0.4 } } },
+        { "type": "text", "text": "Lift beats weight. Thrust beats drag.", "font": "body", "size": 44, "color": "muted", "y": 0.82,
+          "enter": { "type": "fade", "at": 2.4, "duration": 0.6 } }
+      ]
+    },
+    {
+      "duration": 3.8,
+      "note": "Morph: a flat plate becomes an airfoil; a wipe mask reveals the caption.",
+      "layers": [
+        { "type": "text", "text": "Same air.", "font": "accent", "size": 96, "y": 0.28,
+          "enter": { "type": "fade_up", "at": 0.1 } },
+        { "type": "group",
+          "layers": [ { "type": "text", "text": "Different shape.", "font": "accent", "size": 96, "color": "accent", "y": 0.36 } ],
+          "mask": [ { "type": "shape", "shape": "rect", "w": "100%", "h": 140, "y": 0.36, "x": 0.5,
+                      "keyframes": { "dx": [ { "t": 0.6, "value": -1080 }, { "t": 1.4, "value": 0, "easing": "ease_out_expo" } ] } } ] },
+        { "type": "path", "viewbox": [0, 0, 100, 30], "w": 880, "y": 0.56,
+          "d": "M2 17 C 30 16, 70 16, 98 17 C 70 18.5, 30 18.5, 2 17 Z",
+          "morph_to": "M2 17 C 12 2, 50 2, 98 17 C 60 21, 20 23, 2 17 Z",
+          "color": "text",
+          "keyframes": { "morph": [ { "t": 1.0, "value": 0 }, { "t": 2.4, "value": 1, "easing": "ease_in_out" } ] } },
+        { "type": "repeat", "count": 3, "arrange": "column", "center": [0.5, 0.49], "dy": 0.02, "delay": 0.15,
+          "layer": { "type": "path", "coords": "units", "d": "M-520 0 C -300 0, -260 30, -60 30 S 300 0, 520 20",
+                     "color": "none", "stroke": "accent", "stroke_width": 5, "arrow": 26, "draw_on": true,
+                     "enter": { "type": "draw", "at": 2.4, "duration": 1.0, "easing": "ease_out" } } },
+        { "type": "text", "text": "Curve the top, and the wing lifts.", "font": "body", "size": 44, "color": "muted", "y": 0.72,
+          "enter": { "type": "fade", "at": 2.6, "duration": 0.6 } }
+      ]
+    },
+    {
+      "duration": 3.2,
+      "note": "CTA: semantic blocks plus a staggered dot wave from a repeat grid.",
+      "layers": [
+        { "type": "headline", "text": "Next flight, look at the wing", "kicker": "NOW YOU KNOW" },
+        { "type": "cta", "text": "Follow for more", "sub": "New explainer every week" },
+        { "type": "repeat", "count": 30, "cols": 10, "dx": 0.08, "dy": 0.03, "center": [0.5, 0.88], "delay": 0.03,
+          "layer": { "type": "shape", "shape": "circle", "r": 9, "color": "accent2",
+                     "enter": { "type": "pop", "at": 0.2, "duration": 0.5, "easing": "back_out" } } }
+      ]
+    }
+  ]
+}

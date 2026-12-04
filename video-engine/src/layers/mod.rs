@@ -5,6 +5,7 @@
 pub mod particles;
 pub mod pattern;
 pub mod shape;
+pub mod svgpath;
 pub mod text;
 
 use crate::color::Rgba;
@@ -54,6 +55,7 @@ impl FontSet {
     }
 }
 
+#[derive(Clone)]
 pub struct BuildCtx<'a> {
     pub w: f32,
     pub h: f32,
@@ -314,7 +316,411 @@ pub fn apply_common(node: &mut Node, ls: &LayerSpec, ctx: &BuildCtx, enter_defau
     if let Some(a) = ls.s("ambient")? {
         node.anim.ambient = ambient(&a, ctx.unit, (ctx.seed % 100) as f32 / 100.0);
     }
+    if let Some(mp) = ls.obj.get("motion_path") {
+        node.anim.path = Some(Arc::new(motion_path(mp, ls, ctx, start.unwrap_or(0.0))?));
+    }
     Ok(())
+}
+
+pub const MOTION_PATH_KEYS: &[&str] = &["d", "points", "closed", "start", "duration", "easing", "orient", "orient_offset"];
+
+/// `motion_path`: move the layer along a curve given in canvas fractions, either as SVG path data
+/// (`d`, e.g. "M0.1 0.8 C0.3 0.2 0.7 0.2 0.9 0.8") or as `points` joined by a smooth curve. The
+/// curve is stored relative to the layer's own x/y so semantic blocks keep their internal offsets.
+fn motion_path(v: &Value, ls: &LayerSpec, ctx: &BuildCtx, layer_start: f32) -> Result<crate::timeline::MotionPath> {
+    let p = format!("{}: motion_path", ls.path);
+    let m = v.as_object().ok_or_else(|| anyhow!("{} must be an object {{\"points\": [[x,y],...], \"duration\": s}}", p))?;
+    for k in m.keys() {
+        if !MOTION_PATH_KEYS.contains(&k.as_str()) {
+            bail!("{}: unknown key '{}'{}. Keys: {}", p, k, crate::spec::suggest(k, MOTION_PATH_KEYS.iter().copied()), MOTION_PATH_KEYS.join(", "));
+        }
+    }
+    let closed = m.get("closed").and_then(|v| v.as_bool()).unwrap_or(false);
+    let subs = if let Some(d) = m.get("d") {
+        let d = d.as_str().ok_or_else(|| anyhow!("{}.d must be a string", p))?;
+        svgpath::parse(d).map_err(|e| anyhow!("{}.d: {}", p, e))?
+    } else if let Some(pts) = m.get("points") {
+        let pts: Vec<[f32; 2]> = serde_json::from_value(pts.clone()).map_err(|_| anyhow!("{}.points must be [[x, y], ...] in canvas fractions", p))?;
+        if pts.len() < 2 {
+            bail!("{}.points needs at least 2 points", p);
+        }
+        svgpath::through_points(&pts.iter().map(|q| (q[0], q[1])).collect::<Vec<_>>(), closed)
+    } else {
+        bail!("{} needs 'd' (SVG path data) or 'points' ([[x, y], ...]), in canvas fractions", p);
+    };
+    let (ax, ay) = (ls.f("x", 0.5)? * ctx.w, ls.f("y", 0.5)? * ctx.h);
+    let subs = svgpath::map(&subs, |(x, y)| (x * ctx.w - ax, y * ctx.h - ay));
+    let num = |k: &str| -> Result<Option<f32>> {
+        match m.get(k) {
+            None => Ok(None),
+            Some(v) => Ok(Some(v.as_f64().ok_or_else(|| anyhow!("{}.{} must be a number", p, k))? as f32)),
+        }
+    };
+    let t0 = num("start")?.unwrap_or(layer_start);
+    let dur = num("duration")?.unwrap_or((ctx.scene_dur - t0).max(0.1));
+    let ease = match m.get("easing").and_then(|e| e.as_str()) {
+        Some(e) => Easing::parse(e).map_err(|er| anyhow!("{}: {}", p, er))?,
+        None => Easing::EaseInOut,
+    };
+    Ok(crate::timeline::MotionPath {
+        curve: svgpath::Sampled::new(&subs),
+        t0,
+        t1: t0 + dur.max(0.01),
+        ease,
+        orient: m.get("orient").and_then(|v| v.as_bool()).unwrap_or(false),
+        orient_offset: num("orient_offset")?.unwrap_or(0.0),
+    })
+}
+
+pub fn strip_enter(ls: &LayerSpec) -> LayerSpec {
+    let mut l = LayerSpec { ty: ls.ty.clone(), path: ls.path.clone(), obj: ls.obj.clone() };
+    l.obj.remove("enter");
+    l
+}
+
+/// Build any explicitly placed layer: primitives, containers (group, repeat) and semantic blocks
+/// that carry their own x/y (or sit inside a group).
+pub fn build_layer(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
+    // `blend` on a non-group layer: draw it offscreen and composite it with that blend mode.
+    if ls.ty != "group" {
+        if let Some(b) = ls.s("blend")? {
+            let mode = parse_blend(&b).map_err(|e| anyhow!("{}: {}", ls.path, e))?;
+            let mut inner = LayerSpec { ty: ls.ty.clone(), path: ls.path.clone(), obj: ls.obj.clone() };
+            inner.obj.remove("blend");
+            let n = build_layer(&inner, ctx)?;
+            if mode == BlendMode::SourceOver {
+                return Ok(n);
+            }
+            let mut c = Node::new(NodeKind::Comp(Box::new(crate::render::Comp { blend: mode, mask: None, mask_mode: crate::render::MaskMode::Alpha })), 0.0, 0.0);
+            c.children = vec![n];
+            return Ok(c);
+        }
+    }
+    match ls.ty.as_str() {
+        "group" => build_group(ls, ctx),
+        "repeat" => build_repeat(ls, ctx),
+        t if crate::spec::is_semantic(t) => {
+            let at = ls.get::<f32>("start")?.unwrap_or(ctx.style.motion.start);
+            // A placed block is centred on its x/y: the style's column alignment (left in some
+            // styles) would push it sideways and make rotation swing it around the column centre.
+            let mut st = ctx.style.clone();
+            st.typo.align = ls.s("align")?.unwrap_or_else(|| "center".into());
+            let cctx = BuildCtx { style: &st, ..ctx.clone() };
+            let b = crate::blocks::build_block(ls, &cctx, ctx.w * 0.84, ctx.h * 0.8, 1.0, at)?;
+            let mut n = b.node;
+            n.base.x += ls.f("x", 0.5)? * ctx.w;
+            n.base.y += ls.f("y", 0.5)? * ctx.h;
+            apply_common(&mut n, &strip_enter(ls), ctx, None, b.h)?;
+            Ok(n)
+        }
+        _ => build_primitive(ls, ctx),
+    }
+}
+
+pub fn parse_blend(s: &str) -> Result<BlendMode> {
+    Ok(match s {
+        "normal" => BlendMode::SourceOver,
+        "multiply" => BlendMode::Multiply,
+        "screen" => BlendMode::Screen,
+        "overlay" => BlendMode::Overlay,
+        "add" | "plus" => BlendMode::Plus,
+        "darken" => BlendMode::Darken,
+        "lighten" => BlendMode::Lighten,
+        "color_dodge" => BlendMode::ColorDodge,
+        "color_burn" => BlendMode::ColorBurn,
+        "hard_light" => BlendMode::HardLight,
+        "soft_light" => BlendMode::SoftLight,
+        "difference" => BlendMode::Difference,
+        "exclusion" => BlendMode::Exclusion,
+        "hue" => BlendMode::Hue,
+        "saturation" => BlendMode::Saturation,
+        "color" => BlendMode::Color,
+        "luminosity" => BlendMode::Luminosity,
+        _ => bail!("unknown blend '{}'. Valid: normal, multiply, screen, overlay, add, darken, lighten, color_dodge, color_burn, hard_light, soft_light, difference, exclusion, hue, saturation, color, luminosity", s),
+    })
+}
+
+fn child_layers(ls: &LayerSpec, key: &str, ctx: &BuildCtx) -> Result<Vec<Node>> {
+    let Some(v) = ls.obj.get(key) else { return Ok(Vec::new()) };
+    let arr = v.as_array().ok_or_else(|| anyhow!("{}: '{}' must be an array of layers", ls.path, key))?;
+    let mut out = Vec::new();
+    for (k, l) in arr.iter().enumerate() {
+        let cl = LayerSpec::parse(l, &format!("{}.{}[{}]", ls.path, key, k))?;
+        out.push(build_layer(&cl, ctx)?);
+    }
+    Ok(out)
+}
+
+/// `group`: child layers positioned in canvas coordinates that move, scale, rotate and fade as
+/// one around `pivot`. A `start` (or `speed`, `loop`) gives the children their own clock: their
+/// t = 0 is the group's start. `mask` and non-normal `blend` render the group offscreen.
+pub fn build_group(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
+    let pivot = ls.get::<[f32; 2]>("pivot")?.unwrap_or([0.5, 0.5]);
+    let (px, py) = (pivot[0] * ctx.w, pivot[1] * ctx.h);
+    let x = ls.f("x", pivot[0])? * ctx.w;
+    let y = ls.f("y", pivot[1])? * ctx.h;
+    let start = ls.get::<f32>("start")?;
+    let speed = ls.f("speed", 1.0)?;
+    if speed <= 0.0 {
+        bail!("{}: speed must be > 0", ls.path);
+    }
+    let looped = ls.get::<f32>("loop")?;
+    let mut cctx = ctx.clone();
+    cctx.scene_dur = match looped {
+        Some(l) => l,
+        None => ((ctx.scene_dur - start.unwrap_or(0.0)) * speed).max(0.05),
+    };
+    let children = child_layers(ls, "layers", &cctx)?;
+    if children.is_empty() {
+        bail!("{}: a group needs at least one layer in 'layers'", ls.path);
+    }
+    let mask = child_layers(ls, "mask", &cctx)?;
+    let blend = parse_blend(&ls.s("blend")?.unwrap_or_else(|| "normal".into())).map_err(|e| anyhow!("{}: {}", ls.path, e))?;
+    let mask_mode = match ls.s("mask_mode")?.as_deref().unwrap_or("alpha") {
+        "alpha" => crate::render::MaskMode::Alpha,
+        "alpha_inverted" | "inverted" => crate::render::MaskMode::AlphaInverted,
+        "luma" => crate::render::MaskMode::Luma,
+        "luma_inverted" => crate::render::MaskMode::LumaInverted,
+        o => bail!("{}: mask_mode '{}' must be alpha, alpha_inverted, luma or luma_inverted", ls.path, o),
+    };
+    if ls.obj.contains_key("mask") && mask.is_empty() {
+        bail!("{}: 'mask' is empty", ls.path);
+    }
+    let kind = if !mask.is_empty() || blend != BlendMode::SourceOver {
+        NodeKind::Comp(Box::new(crate::render::Comp {
+            blend,
+            mask: if mask.is_empty() { None } else { Some(vec![Node::group(-px, -py, mask)]) },
+            mask_mode,
+        }))
+    } else {
+        NodeKind::Group
+    };
+    let mut node = Node::new(kind, x, y);
+    node.children = vec![Node::group(-px, -py, children)];
+    if start.is_some() || speed != 1.0 || looped.is_some() {
+        node.child_time = Some(crate::render::TimeMap { offset: start.unwrap_or(0.0), speed, looped });
+    }
+    apply_common(&mut node, ls, ctx, None, 200.0 * ctx.unit)?;
+    Ok(node)
+}
+
+/// Replace {i} (1-based), {i0} (0-based) and {n} in every string of a layer template.
+fn template_json(v: &Value, i: usize, n: usize) -> Value {
+    match v {
+        Value::String(s) => Value::String(s.replace("{i}", &(i + 1).to_string()).replace("{i0}", &i.to_string()).replace("{n}", &n.to_string())),
+        Value::Array(a) => Value::Array(a.iter().map(|x| template_json(x, i, n)).collect()),
+        Value::Object(m) => Value::Object(m.iter().map(|(k, x)| (k.clone(), template_json(x, i, n))).collect()),
+        o => o.clone(),
+    }
+}
+
+/// `repeat`: `count` copies of `layer`, arranged in a row, grid or circle, with per-copy offsets
+/// (`rotate`, `scale_step`, `opacity_step`, `delay`) and per-copy values from `vary`.
+pub fn build_repeat(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
+    let p = &ls.path;
+    let tpl = ls.obj.get("layer").and_then(|v| v.as_object()).ok_or_else(|| anyhow!("{}: 'layer' must be a layer object", p))?;
+    let n = ls.get::<usize>("count")?.ok_or_else(|| anyhow!("{}: missing 'count'", p))?;
+    if n == 0 || n > 500 {
+        bail!("{}: count must be within 1..500, got {}", p, n);
+    }
+    let center = ls.get::<[f32; 2]>("center")?.unwrap_or([0.5, 0.5]);
+    let arrange = ls.s("arrange")?.unwrap_or_else(|| if ls.has("cols") { "grid".into() } else { "row".into() });
+    let cols = ls.get::<usize>("cols")?.unwrap_or(n).max(1);
+    let dx = ls.f("dx", 0.12)?;
+    let dy = ls.f("dy", 0.08)?;
+    let radius = ls.len("radius", 300.0, ctx.unit, ctx.w.min(ctx.h))?;
+    let start_angle = ls.f("start_angle", -90.0)?;
+    let sweep = ls.f("sweep", 360.0)?;
+    let orient = ls.b("orient", false)?;
+    let rotate = ls.f("rotate", 0.0)?;
+    let scale_step = ls.f("scale_step", 0.0)?;
+    let opacity_step = ls.f("opacity_step", 0.0)?;
+    let delay = ls.f("delay", 0.0)?;
+    let vary = match ls.obj.get("vary") {
+        None => serde_json::Map::new(),
+        Some(Value::Object(m)) => {
+            for (k, v) in m {
+                if !v.as_array().map(|a| !a.is_empty()).unwrap_or(false) {
+                    bail!("{}: vary.{} must be a non-empty array of values (cycled per copy)", p, k);
+                }
+            }
+            m.clone()
+        }
+        Some(_) => bail!("{}: 'vary' must be an object {{\"field\": [values per copy]}}", p),
+    };
+    let rows = n.div_ceil(cols);
+    let mut kids = Vec::new();
+    for i in 0..n {
+        let mut obj = match template_json(&Value::Object(tpl.clone()), i, n) {
+            Value::Object(m) => m,
+            _ => unreachable!(),
+        };
+        for (k, vals) in &vary {
+            let a = vals.as_array().unwrap();
+            obj.insert(k.clone(), a[i % a.len()].clone());
+        }
+        let (x, y, ang) = match arrange.as_str() {
+            "row" => (center[0] + (i as f32 - (n - 1) as f32 / 2.0) * dx, center[1], 0.0),
+            "column" => (center[0], center[1] + (i as f32 - (n - 1) as f32 / 2.0) * dy, 0.0),
+            "grid" => {
+                let (c, r) = ((i % cols) as f32, (i / cols) as f32);
+                let row_n = if i / cols == rows - 1 { n - (rows - 1) * cols } else { cols };
+                (center[0] + (c - (row_n - 1) as f32 / 2.0) * dx, center[1] + (r - (rows - 1) as f32 / 2.0) * dy, 0.0)
+            }
+            "circle" => {
+                let step = if (sweep - 360.0).abs() < 1e-3 { sweep / n as f32 } else { sweep / (n.max(2) - 1) as f32 };
+                let a = start_angle + step * i as f32;
+                let (s, c) = a.to_radians().sin_cos();
+                (center[0] + c * radius / ctx.w, center[1] + s * radius / ctx.h, a + 90.0)
+            }
+            o => bail!("{}: arrange '{}' must be row, column, grid or circle", p, o),
+        };
+        let num = |o: &serde_json::Map<String, Value>, k: &str, d: f64| o.get(k).and_then(|v| v.as_f64()).unwrap_or(d);
+        obj.insert("x".into(), x.into());
+        obj.insert("y".into(), y.into());
+        let rot = num(&obj, "rotation", 0.0) + (rotate * i as f32) as f64 + if orient { ang as f64 } else { 0.0 };
+        if rot != 0.0 {
+            obj.insert("rotation".into(), rot.into());
+        }
+        if scale_step != 0.0 {
+            obj.insert("scale".into(), (num(&obj, "scale", 1.0) * (1.0 + scale_step as f64 * i as f64)).max(0.0).into());
+        }
+        if opacity_step != 0.0 {
+            obj.insert("opacity".into(), (num(&obj, "opacity", 1.0) + opacity_step as f64 * i as f64).clamp(0.0, 1.0).into());
+        }
+        let cl = LayerSpec::parse(&Value::Object(obj), &format!("{}.layer#{}", p, i))?;
+        let d = delay * i as f32;
+        let node = if d > 0.0 {
+            let mut cctx = ctx.clone();
+            cctx.scene_dur = (ctx.scene_dur - d).max(0.05);
+            let mut g = Node::group(0.0, 0.0, vec![build_layer(&cl, &cctx)?]);
+            g.child_time = Some(crate::render::TimeMap { offset: d, speed: 1.0, looped: None });
+            g.start = d;
+            g
+        } else {
+            build_layer(&cl, ctx)?
+        };
+        kids.push(node);
+    }
+    // The repeat itself behaves like a group around the canvas centre (x/y/keyframes move all).
+    let pivot = ls.get::<[f32; 2]>("pivot")?.unwrap_or(center);
+    let (px, py) = (pivot[0] * ctx.w, pivot[1] * ctx.h);
+    let mut node = Node::new(NodeKind::Group, ls.f("x", pivot[0])? * ctx.w, ls.f("y", pivot[1])? * ctx.h);
+    node.children = vec![Node::group(-px, -py, kids)];
+    apply_common(&mut node, ls, ctx, None, 200.0 * ctx.unit)?;
+    Ok(node)
+}
+
+/// `path`: SVG path data drawn with fill/stroke, optional draw-on, dashes, an arrowhead and a
+/// morph into `morph_to` (animate the `morph` property 0 -> 1).
+pub fn build_path(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
+    let u = ctx.unit;
+    let p = &ls.path;
+    let coords = ls.s("coords")?.unwrap_or_else(|| if ls.has("viewbox") { "viewbox".into() } else { "units".into() });
+    let read = |key: &str| -> Result<Option<Vec<svgpath::Sub>>> {
+        if let Some(d) = ls.s(key)? {
+            return Ok(Some(svgpath::parse(&d).map_err(|e| anyhow!("{}: {}: {}", p, key, e))?));
+        }
+        Ok(None)
+    };
+    let mut a = match read("d")? {
+        Some(s) => s,
+        None => {
+            let pts = ls.get::<Vec<[f32; 2]>>("points")?.ok_or_else(|| anyhow!("{}: needs 'd' (SVG path data) or 'points'", p))?;
+            if pts.len() < 2 {
+                bail!("{}: 'points' needs at least 2 points", p);
+            }
+            let pts: Vec<svgpath::P> = pts.iter().map(|q| (q[0], q[1])).collect();
+            let closed = ls.b("closed", false)?;
+            if ls.b("smooth", true)? {
+                svgpath::through_points(&pts, closed)
+            } else {
+                let mut d = format!("M{} {}", pts[0].0, pts[0].1);
+                for q in &pts[1..] {
+                    d += &format!(" L{} {}", q.0, q.1);
+                }
+                if closed {
+                    d += " Z";
+                }
+                svgpath::parse(&d)?
+            }
+        }
+    };
+    let mut b = read("morph_to")?;
+    if let Some(bb) = b.as_mut() {
+        svgpath::equalize(&mut a, bb).map_err(|e| anyhow!("{}: {}", p, e))?;
+    }
+    // Map path coordinates to px around the node origin.
+    let (ax, ay) = (ls.f("x", 0.5)? * ctx.w, ls.f("y", 0.5)? * ctx.h);
+    let (node_x, node_y, f): (f32, f32, Box<dyn Fn(svgpath::P) -> svgpath::P>) = match coords.as_str() {
+        "units" => (ax, ay, Box::new(move |(x, y)| (x * u, y * u))),
+        "canvas" => {
+            let (w, h) = (ctx.w, ctx.h);
+            (0.0, 0.0, Box::new(move |(x, y)| (x * w, y * h)))
+        }
+        "viewbox" => {
+            let vb = ls.get::<[f32; 4]>("viewbox")?.ok_or_else(|| anyhow!("{}: coords 'viewbox' needs viewbox [x, y, w, h]", p))?;
+            if vb[2] <= 0.0 || vb[3] <= 0.0 {
+                bail!("{}: viewbox width and height must be > 0", p);
+            }
+            let k = if ls.has("w") {
+                ls.len("w", 400.0, u, ctx.w)? / vb[2]
+            } else if ls.has("h") {
+                ls.len("h", 400.0, u, ctx.h)? / vb[3]
+            } else {
+                400.0 * u / vb[2].max(vb[3])
+            };
+            let (cx, cy) = (vb[0] + vb[2] / 2.0, vb[1] + vb[3] / 2.0);
+            (ax, ay, Box::new(move |(x, y)| ((x - cx) * k, (y - cy) * k)))
+        }
+        o => bail!("{}: coords '{}' must be units, canvas or viewbox", p, o),
+    };
+    let a = svgpath::map(&a, &f);
+    let b = b.map(|bb| svgpath::map(&bb, &f));
+    let color = ls.s("color")?;
+    let stroke_c = ls.s("stroke")?;
+    let (x0, y0, x1, y1) = svgpath::bounds(&a);
+    let fill = if let Some(g) = ls.get::<Vec<String>>("gradient")? {
+        let cols: Result<Vec<Rgba>> = g.iter().map(|c| ctx.color(c)).collect();
+        Some(Fill::Linear { x0: 0.0, y0, x1: 0.0, y1, stops: even_stops(&cols?) })
+    } else if color.is_some() || stroke_c.is_none() {
+        let c = color.as_deref().unwrap_or("accent");
+        if c == "none" { None } else { Some(Fill::Solid(ctx.color(c)?)) }
+    } else {
+        None
+    };
+    let _ = x0 + x1;
+    let stroke = match stroke_c.as_deref() {
+        Some("none") | None => None,
+        Some(c) => Some(StrokeStyle { color: ctx.color(c)?, width: ls.f("stroke_width", 6.0)? * u }),
+    };
+    if fill.is_none() && stroke.is_none() {
+        bail!("{}: path draws nothing (set color and/or stroke)", p);
+    }
+    let even_odd = match ls.s("fill_rule")?.as_deref().unwrap_or("nonzero") {
+        "nonzero" => false,
+        "evenodd" => true,
+        o => bail!("{}: fill_rule '{}' must be nonzero or evenodd", p, o),
+    };
+    let draw_on = ls.b("draw_on", false)?;
+    let dash = ls.get::<[f32; 2]>("dash")?.map(|d| vec![d[0] * u, d[1] * u]);
+    let arrow = ls.f("arrow", 0.0)? * u;
+    if ls.b("sketchy", false)? && b.is_none() {
+        // Hand-drawn look: flatten and reuse the shape jitter.
+        let polys: Vec<shape::Poly> = svgpath::flatten(&a, 6.0 * u).into_iter().map(|(pts, closed)| shape::Poly { pts, closed }).collect();
+        let mut n = shape_node(&polys, fill, stroke, true, draw_on, ctx);
+        if let NodeKind::Shape { even_odd: eo, .. } = &mut n.kind {
+            *eo = even_odd;
+        }
+        n.base.x = node_x;
+        n.base.y = node_y;
+        apply_common(&mut n, ls, ctx, None, (y1 - y0).abs())?;
+        return Ok(n);
+    }
+    let mp = crate::render::MorphPath { b: b.unwrap_or_else(|| a.clone()), a, fill, stroke, even_odd, draw_on, dash, arrow };
+    let mut n = Node::new(NodeKind::Morph(Arc::new(mp)), node_x, node_y);
+    apply_common(&mut n, ls, ctx, None, (y1 - y0).abs())?;
+    Ok(n)
 }
 
 fn colors_list(ls: &LayerSpec, k: &str, ctx: &BuildCtx, default: &[&str]) -> Result<Vec<Rgba>> {
@@ -465,6 +871,8 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
             size_hint = ch as f32;
             Node::new(NodeKind::Sprite { sprite: Arc::new(Sprite { soft: false, ox: cw as f32 / 2.0, oy: ch as f32 / 2.0, pix: out }), reveal: false, blend: BlendMode::SourceOver }, x, y)
         }
+        "path" => return build_path(ls, ctx),
+        "group" | "repeat" => return build_layer(ls, ctx),
         "particles" => {
             let kind = particles::PKind::parse(&ls.s("kind")?.unwrap_or_else(|| "dot".into())).map_err(|e| anyhow!("{}: {}", p, e))?;
             let area = ls.get::<[f32; 4]>("area")?.unwrap_or([0.0, 0.0, 1.0, 1.0]);
@@ -688,7 +1096,7 @@ pub fn shape_node(polys: &[shape::Poly], fill: Option<Fill>, stroke: Option<Stro
     };
     let paths: Vec<_> = if paths.is_empty() { vec![tiny_skia::PathBuilder::from_rect(tiny_skia::Rect::from_xywh(0.0, 0.0, 1.0, 1.0).unwrap())] } else { paths };
     Node::new(
-        NodeKind::Shape { paths, boil_fps: ctx.style.decor.boil_fps, fill, stroke, draw_on, length: length * 1.1 },
+        NodeKind::Shape { paths, boil_fps: ctx.style.decor.boil_fps, fill, stroke, draw_on, length: length * 1.1, even_odd: false },
         0.0,
         0.0,
     )

@@ -113,8 +113,60 @@ pub struct CounterData {
     pub timecode: bool,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum MaskMode {
+    Alpha,
+    AlphaInverted,
+    Luma,
+    LumaInverted,
+}
+
+/// A group drawn into its own offscreen layer, then composited: true group opacity, blend
+/// modes and masks (track mattes).
+pub struct Comp {
+    pub blend: BlendMode,
+    /// Layers whose alpha (or luminance) cuts out the group's content. Drawn in the group's
+    /// coordinate system and local time.
+    pub mask: Option<Vec<Node>>,
+    pub mask_mode: MaskMode,
+}
+
+/// Maps a group's time to its children's time: (t - offset) * speed, optionally looped.
+#[derive(Clone, Copy, Debug)]
+pub struct TimeMap {
+    pub offset: f32,
+    pub speed: f32,
+    pub looped: Option<f32>,
+}
+
+impl TimeMap {
+    pub fn apply(&self, t: f32) -> f32 {
+        let lt = (t - self.offset) * self.speed;
+        match self.looped {
+            Some(l) if l > 0.0 && lt > 0.0 => lt.rem_euclid(l),
+            _ => lt,
+        }
+    }
+}
+
+/// A vector path that can morph into a second shape of the same structure.
+pub struct MorphPath {
+    pub a: Vec<crate::layers::svgpath::Sub>,
+    pub b: Vec<crate::layers::svgpath::Sub>,
+    pub fill: Option<Fill>,
+    pub stroke: Option<StrokeStyle>,
+    pub even_odd: bool,
+    pub draw_on: bool,
+    /// Dash pattern [on, off] in px.
+    pub dash: Option<Vec<f32>>,
+    /// Arrowhead length in px at the end of the stroke (follows the draw-on tip). 0 = none.
+    pub arrow: f32,
+}
+
 pub enum NodeKind {
     Group,
+    Comp(Box<Comp>),
+    Morph(Arc<MorphPath>),
     /// Fills the whole canvas (device space). Used for backgrounds.
     FullFill(Fill),
     Shape {
@@ -126,6 +178,7 @@ pub enum NodeKind {
         /// Stroke is revealed along its length with `progress`.
         draw_on: bool,
         length: f32,
+        even_odd: bool,
     },
     Bar {
         w: f32,
@@ -168,6 +221,8 @@ pub struct Node {
     pub start: f32,
     pub end: f32,
     pub children: Vec<Node>,
+    /// Children run on their own clock (groups with a delay, speed or loop).
+    pub child_time: Option<TimeMap>,
 }
 
 impl Node {
@@ -183,6 +238,7 @@ impl Node {
             start: f32::NEG_INFINITY,
             end: f32::INFINITY,
             children: Vec::new(),
+            child_time: None,
         }
     }
     pub fn group(x: f32, y: f32, children: Vec<Node>) -> Node {
@@ -212,6 +268,7 @@ impl Node {
             NodeKind::Shape {
                 paths, draw_on, ..
             } => paths.len() == 1 && !draw_on,
+            NodeKind::Comp(c) => c.mask.as_ref().map(|m| m.iter().all(|n| n.is_static())).unwrap_or(true),
             NodeKind::Sprite { reveal, .. } => !reveal,
             NodeKind::Tiled { vx, vy, .. } => *vx == 0.0 && *vy == 0.0,
             _ => false,
@@ -563,8 +620,17 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
             tf = tf.pre_scale(s.scale_x, s.scale_y);
         }
         let op = op.min(1.0);
+        let ct = match &n.child_time {
+            Some(m) => m.apply(t),
+            None => t,
+        };
         match &n.kind {
             NodeKind::Group => {}
+            NodeKind::Comp(c) => {
+                draw_comp(pm, n, c, ct, tf, op, ctx);
+                continue;
+            }
+            NodeKind::Morph(m) => draw_morph(pm, m, tf, op, s.morph, s.progress),
             NodeKind::FullFill(fill) => {
                 if let (Fill::Solid(c), true) = (fill, op >= 0.999) {
                     if c.a >= 0.999 {
@@ -589,7 +655,9 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
                 stroke,
                 draw_on,
                 length,
+                even_odd,
             } => {
+                let rule = if *even_odd { FillRule::EvenOdd } else { FillRule::Winding };
                 let idx = if paths.len() > 1 {
                     ((t.max(0.0) * boil_fps) as usize) % paths.len()
                 } else {
@@ -600,7 +668,7 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
                     let mut p = Paint::default();
                     p.anti_alias = true;
                     p.shader = f.shader(op);
-                    pm.fill_path(path, &p, FillRule::Winding, tf, None);
+                    pm.fill_path(path, &p, rule, tf, None);
                 }
                 if let Some(st) = stroke {
                     let mut p = Paint::default();
@@ -615,7 +683,7 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
                     let prog = s.progress.clamp(0.0, 1.0);
                     if *draw_on && prog < 0.999 {
                         if prog <= 0.001 {
-                            continue_children(pm, n, t, tf, op, ctx);
+                            continue_children(pm, n, ct, tf, op, ctx);
                             continue;
                         }
                         let on = length * prog;
@@ -682,7 +750,170 @@ pub fn render_nodes(pm: &mut Pixmap, nodes: &[Node], t: f32, parent: Transform, 
             } => draw_glass(pm, tf, *w, *h, *radius, *tint, *border, *blur, op),
         }
         if !n.children.is_empty() {
-            render_nodes(pm, &n.children, t, tf, op, ctx);
+            render_nodes(pm, &n.children, ct, tf, op, ctx);
+        }
+    }
+}
+
+thread_local! {
+    /// Full-canvas offscreen buffers for comps (reused across frames; nested comps take several).
+    static LAYER_POOL: RefCell<Vec<Pixmap>> = const { RefCell::new(Vec::new()) };
+}
+
+fn pool_take(w: u32, h: u32) -> Pixmap {
+    let p = LAYER_POOL.with(|c| {
+        let mut v = c.borrow_mut();
+        let i = v.iter().position(|p| p.width() == w && p.height() == h);
+        i.map(|i| v.swap_remove(i))
+    });
+    match p {
+        Some(mut p) => {
+            p.fill(tiny_skia::Color::TRANSPARENT);
+            p
+        }
+        None => Pixmap::new(w, h).unwrap(),
+    }
+}
+
+fn pool_give(p: Pixmap) {
+    LAYER_POOL.with(|c| {
+        let mut v = c.borrow_mut();
+        if v.len() < 6 {
+            v.push(p);
+        }
+    });
+}
+
+fn draw_comp(pm: &mut Pixmap, n: &Node, c: &Comp, t: f32, tf: Transform, op: f32, ctx: &Ctx) {
+    let (w, h) = (pm.width(), pm.height());
+    let mut layer = pool_take(w, h);
+    render_nodes(&mut layer, &n.children, t, tf, 1.0, ctx);
+    if let Some(mask) = &c.mask {
+        let mut m = pool_take(w, h);
+        render_nodes(&mut m, mask, t, tf, 1.0, ctx);
+        let md = m.data();
+        let ld = layer.data_mut();
+        for (lp, mp) in ld.chunks_exact_mut(4).zip(md.chunks_exact(4)) {
+            if lp[3] == 0 {
+                continue;
+            }
+            // Mask pixels are premultiplied: luma of premultiplied RGB is luma * alpha.
+            let k = match c.mask_mode {
+                MaskMode::Alpha => mp[3] as u32,
+                MaskMode::AlphaInverted => 255 - mp[3] as u32,
+                MaskMode::Luma => (mp[0] as u32 * 54 + mp[1] as u32 * 183 + mp[2] as u32 * 19) >> 8,
+                MaskMode::LumaInverted => 255 - ((mp[0] as u32 * 54 + mp[1] as u32 * 183 + mp[2] as u32 * 19) >> 8),
+            };
+            if k == 255 {
+                continue;
+            }
+            for v in lp.iter_mut() {
+                *v = ((*v as u32 * k + 127) / 255) as u8;
+            }
+        }
+        pool_give(m);
+    }
+    if c.blend == BlendMode::SourceOver {
+        blit(pm, &layer, 0, 0, op);
+    } else {
+        pm.draw_pixmap(
+            0,
+            0,
+            layer.as_ref(),
+            &PixmapPaint { opacity: op, blend_mode: c.blend, quality: FilterQuality::Nearest },
+            Transform::identity(),
+            None,
+        );
+    }
+    pool_give(layer);
+}
+
+fn draw_morph(pm: &mut Pixmap, m: &MorphPath, tf: Transform, op: f32, morph: f32, progress: f32) {
+    use crate::layers::svgpath;
+    let k = morph.clamp(0.0, 1.0);
+    let subs;
+    let cur: &[svgpath::Sub] = if k <= 0.0 {
+        &m.a
+    } else if k >= 1.0 {
+        &m.b
+    } else {
+        subs = svgpath::lerp(&m.a, &m.b, k);
+        &subs
+    };
+    let Some(path) = svgpath::to_path(cur) else { return };
+    if let Some(f) = &m.fill {
+        let mut p = Paint::default();
+        p.anti_alias = true;
+        p.shader = f.shader(op);
+        let rule = if m.even_odd { FillRule::EvenOdd } else { FillRule::Winding };
+        pm.fill_path(&path, &p, rule, tf, None);
+    }
+    if let Some(st) = &m.stroke {
+        let mut p = Paint::default();
+        p.anti_alias = true;
+        p.set_color(st.color.mul_alpha(op).sk());
+        let mut sk = Stroke {
+            width: st.width,
+            line_cap: tiny_skia::LineCap::Round,
+            line_join: tiny_skia::LineJoin::Round,
+            ..Default::default()
+        };
+        let prog = if m.draw_on { progress.clamp(0.0, 1.0) } else { 1.0 };
+        if prog <= 0.001 {
+            return;
+        }
+        let sampled = if (m.draw_on && prog < 0.999) || m.arrow > 0.0 { Some(svgpath::Sampled::new(cur)) } else { None };
+        if let (true, Some(sm)) = (m.draw_on && prog < 0.999, &sampled) {
+            let length = sm.length() * 1.02;
+            let drawn = length * prog;
+            match &m.dash {
+                // Dashed and drawing on: the dash pattern up to the tip, then one long gap.
+                Some(d) if d[0] + d[1] > 0.5 => {
+                    let mut iv = Vec::new();
+                    let mut pos = 0.0;
+                    while pos < drawn && iv.len() < 4000 {
+                        let on = d[0].min(drawn - pos);
+                        iv.push(on);
+                        pos += on;
+                        if pos >= drawn {
+                            break;
+                        }
+                        iv.push(d[1]);
+                        pos += d[1];
+                    }
+                    if iv.len() % 2 == 1 {
+                        iv.push(length + 10.0);
+                    } else {
+                        *iv.last_mut().unwrap() += length + 10.0;
+                    }
+                    sk.dash = StrokeDash::new(iv, 0.0);
+                }
+                _ => sk.dash = StrokeDash::new(vec![drawn, length + 10.0], 0.0),
+            }
+        } else if let Some(d) = &m.dash {
+            sk.dash = StrokeDash::new(d.clone(), 0.0);
+        }
+        pm.stroke_path(&path, &p, &sk, tf, None);
+        if let (true, Some(sm)) = (m.arrow > 0.0, &sampled) {
+            // Arrowhead at the stroke's tip, pointing along the path.
+            let (tip, _) = sm.at(prog);
+            let (back, _) = sm.at((prog - (m.arrow * 0.5 / sm.length().max(1.0))).max(0.0));
+            let ang = (tip.1 - back.1).atan2(tip.0 - back.0);
+            let (s_, c_) = ang.sin_cos();
+            let (l, wd) = (m.arrow, m.arrow * 0.55);
+            let pt = |x: f32, y: f32| (tip.0 + x * c_ - y * s_, tip.1 + x * s_ + y * c_);
+            let (p1, p2, p3) = (pt(st.width * 0.6, 0.0), pt(-l, wd), pt(-l, -wd));
+            let mut pb = PathBuilder::new();
+            pb.move_to(p1.0, p1.1);
+            pb.line_to(p2.0, p2.1);
+            pb.line_to(p3.0, p3.1);
+            pb.close();
+            if let Some(head) = pb.finish() {
+                let mut hp = Paint::default();
+                hp.anti_alias = true;
+                hp.set_color(st.color.mul_alpha(op).sk());
+                pm.fill_path(&head, &hp, FillRule::Winding, tf, None);
+            }
         }
     }
 }

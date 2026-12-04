@@ -1,0 +1,54 @@
+{
+  "canvas": { "w": 1920, "h": 1080, "fps": 30 },
+  "style": "glassmorphism",
+  "audio": { "enabled": false },
+  "meta": { "title": "Feature test", "note": "QA spec: every level-2 feature in one place. Not a content video." },
+  "scenes": [
+    {
+      "duration": 4.0,
+      "note": "Blend modes (multiply venn), inverted mask (hole punched through a panel), luma mask, nested groups with speed, motion path from SVG d.",
+      "layers": [
+        { "type": "group", "x": 0.22, "y": 0.5, "pivot": [0.22, 0.5],
+          "keyframes": { "rotation": [ { "t": 0, "value": 0 }, { "t": 4, "value": 90, "easing": "linear" } ] },
+          "layers": [
+            { "type": "shape", "shape": "circle", "r": 150, "blend": "multiply", "color": "#FF5A5F", "x": 0.18, "y": 0.44 },
+            { "type": "shape", "shape": "circle", "r": 150, "blend": "multiply", "color": "#3BB2E8", "x": 0.26, "y": 0.44 },
+            { "type": "shape", "shape": "circle", "r": 150, "blend": "multiply", "color": "#F5C842", "x": 0.22, "y": 0.58 }
+          ] },
+        { "type": "group", "mask_mode": "alpha_inverted",
+          "layers": [ { "type": "shape", "shape": "rect", "w": 520, "h": 520, "radius": 40, "color": "text", "x": 0.5, "y": 0.5 } ],
+          "mask": [ { "type": "shape", "shape": "star", "r": 200, "points": 5, "x": 0.5, "y": 0.5,
+                      "keyframes": { "rotation": [ { "t": 0, "value": 0 }, { "t": 4, "value": 72, "easing": "linear" } ],
+                                     "scale": [ { "t": 0, "value": 0.2 }, { "t": 1.5, "value": 1, "easing": "back_out" } ] } } ] },
+        { "type": "group", "mask_mode": "luma",
+          "layers": [ { "type": "shape", "shape": "rect", "w": 420, "h": 420, "color": "accent", "x": 0.8, "y": 0.5 } ],
+          "mask": [ { "type": "shape", "shape": "rect", "w": 420, "h": 420, "x": 0.8, "y": 0.5, "gradient": ["#FFFFFF", "#000000"] } ] },
+        { "type": "group", "start": 0.5, "speed": 2.0, "x": 0.5, "y": 0.12,
+          "layers": [
+            { "type": "group", "loop": 1.0,
+              "layers": [ { "type": "text", "text": "speed 2x, loop 1 s", "font": "accent", "size": 40, "x": 0.5, "y": 0.5,
+                            "keyframes": { "opacity": [ { "t": 0, "value": 0 }, { "t": 0.5, "value": 1 }, { "t": 1.0, "value": 0 } ] } } ] }
+          ] },
+        { "type": "shape", "shape": "circle", "r": 22, "color": "accent", "x": 0.5, "y": 0.5,
+          "motion_path": { "d": "M0.05 0.92 C 0.3 0.7, 0.7 1.1, 0.95 0.88", "duration": 3.5, "easing": "linear" } }
+      ]
+    },
+    {
+      "duration": 4.0,
+      "note": "Camera rotation + zoom, repeat grid with {i} templating, sketchy path, semantic block inside a delayed group clock.",
+      "camera": { "zoom": 1.0, "keyframes": {
+        "rotation": [ { "t": 0, "value": 0 }, { "t": 4, "value": 8 } ],
+        "zoom": [ { "t": 0, "value": 1.0 }, { "t": 4, "value": 1.12 } ] } },
+      "layers": [
+        { "type": "repeat", "count": 12, "cols": 6, "dx": 0.07, "dy": 0.12, "center": [0.3, 0.35], "delay": 0.08,
+          "vary": { "color": ["accent", "text"] },
+          "layer": { "type": "text", "text": "{i}/{n}", "font": "accent", "size": 44, "enter": { "type": "pop", "at": 0.1, "duration": 0.4 } } },
+        { "type": "path", "points": [[-200, 0], [-80, -90], [60, 60], [200, -30]], "x": 0.3, "y": 0.75, "color": "none",
+          "stroke": "accent", "stroke_width": 10, "sketchy": true, "draw_on": true,
+          "enter": { "type": "draw", "at": 0.3, "duration": 1.5 } },
+        { "type": "group", "start": 1.0,
+          "layers": [ { "type": "stat_counter", "value": 4200, "prefix": "$", "label": "counted on the group's clock", "x": 0.72, "y": 0.5 } ] }
+      ]
+    }
+  ]
+}

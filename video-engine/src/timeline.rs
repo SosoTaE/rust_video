@@ -209,10 +209,12 @@ pub enum Prop {
     Rotation,
     Opacity,
     Progress,
+    /// 0 = the path's own shape, 1 = its `morph_to` shape (path layers).
+    Morph,
 }
 
 pub const PROP_NAMES: &[&str] = &[
-    "x", "y", "dx", "dy", "scale", "scale_x", "scale_y", "rotation", "opacity", "progress",
+    "x", "y", "dx", "dy", "scale", "scale_x", "scale_y", "rotation", "opacity", "progress", "morph",
 ];
 
 impl Prop {
@@ -228,6 +230,7 @@ impl Prop {
             "rotation" | "rotate" => Prop::Rotation,
             "opacity" | "alpha" => Prop::Opacity,
             "progress" => Prop::Progress,
+            "morph" => Prop::Morph,
             _ => bail!(
                 "unknown animatable property '{}'. Valid: {}",
                 s,
@@ -246,6 +249,7 @@ pub struct PropState {
     pub rotation: f32,
     pub opacity: f32,
     pub progress: f32,
+    pub morph: f32,
 }
 
 impl Default for PropState {
@@ -258,6 +262,7 @@ impl Default for PropState {
             rotation: 0.0,
             opacity: 1.0,
             progress: 1.0,
+            morph: 0.0,
         }
     }
 }
@@ -267,6 +272,21 @@ pub struct Anim {
     pub tracks: Vec<(Prop, Track)>,
     /// Continuous motion applied on top (in seconds-local time).
     pub ambient: Option<Ambient>,
+    /// Movement along a curve (sets x/y, optionally adds the path direction to rotation).
+    pub path: Option<std::sync::Arc<MotionPath>>,
+}
+
+#[derive(Debug)]
+pub struct MotionPath {
+    /// Sampled curve in px, relative to the layer's base position.
+    pub curve: crate::layers::svgpath::Sampled,
+    pub t0: f32,
+    pub t1: f32,
+    pub ease: Easing,
+    /// Rotate the layer to follow the path direction (degrees added to rotation).
+    pub orient: bool,
+    /// Rotation offset when orienting (e.g. 90 if the artwork points up).
+    pub orient_offset: f32,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -283,7 +303,7 @@ pub enum Ambient {
 
 impl Anim {
     pub fn is_empty(&self) -> bool {
-        self.tracks.is_empty() && self.ambient.is_none()
+        self.tracks.is_empty() && self.ambient.is_none() && self.path.is_none()
     }
 
     /// Add keys to the track of `prop`, merging with existing keys.
@@ -305,6 +325,17 @@ impl Anim {
 
     pub fn eval(&self, t: f32, base: PropState) -> PropState {
         let mut s = base;
+        if let Some(mp) = &self.path {
+            let span = (mp.t1 - mp.t0).max(1e-6);
+            let p = mp.ease.apply((t - mp.t0) / span);
+            // The curve is stored relative to the layer's own position.
+            let ((x, y), ang) = mp.curve.at(p);
+            s.x += x;
+            s.y += y;
+            if mp.orient {
+                s.rotation += ang + mp.orient_offset;
+            }
+        }
         for (p, tr) in &self.tracks {
             let v = tr.eval(t);
             match p {
@@ -321,6 +352,7 @@ impl Anim {
                 Prop::Rotation => s.rotation += v,
                 Prop::Opacity => s.opacity *= v,
                 Prop::Progress => s.progress = v,
+                Prop::Morph => s.morph = v,
             }
         }
         if let Some(a) = self.ambient {

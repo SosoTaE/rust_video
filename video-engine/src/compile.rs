@@ -220,20 +220,10 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
         let mut placed: Vec<(usize, Node)> = Vec::new();
         for (j, v) in sc.layers.iter().enumerate() {
             let ls = LayerSpec::parse(v, &format!("scenes[{}].layers[{}]", i, j))?;
-            if spec::is_semantic(&ls.ty) {
-                if ls.has("x") || ls.has("y") {
-                    let at = ls.get::<f32>("start")?.unwrap_or(st.motion.start);
-                    let b = blocks::build_block(&ls, &ctx, w as f32 * 0.84, h as f32 * 0.8, 1.0, at)?;
-                    let mut n = b.node;
-                    n.base.x += ls.f("x", 0.5)? * w as f32;
-                    n.base.y += ls.f("y", 0.5)? * h as f32;
-                    layers::apply_common(&mut n, &strip_enter(&ls), &ctx, None, b.h)?;
-                    placed.push((j, n));
-                } else {
-                    flow.push((j, ls));
-                }
+            if spec::is_semantic(&ls.ty) && !ls.has("x") && !ls.has("y") {
+                flow.push((j, ls));
             } else {
-                placed.push((j, layers::build_primitive(&ls, &ctx)?));
+                placed.push((j, layers::build_layer(&ls, &ctx)?));
             }
         }
         // Common fields (start/end/keyframes/exit) for flowed blocks.
@@ -259,7 +249,11 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
             placed.push((j, n));
         }
         placed.sort_by_key(|(j, _)| *j);
-        nodes.extend(placed.into_iter().map(|(_, n)| n));
+        let content: Vec<Node> = placed.into_iter().map(|(_, n)| n).collect();
+        match &sc.camera {
+            Some(cam) => nodes.push(camera(cam, content, &ctx).with_context(|| format!("scenes[{}].camera", i))?),
+            None => nodes.extend(content),
+        }
         scenes.push(ScenePlan { start: t, dur: sc.duration, transition, bg, nodes });
         t += sc.duration;
     }
@@ -311,10 +305,68 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
     })
 }
 
-fn strip_enter(ls: &LayerSpec) -> LayerSpec {
-    let mut l = LayerSpec { ty: ls.ty.clone(), path: ls.path.clone(), obj: ls.obj.clone() };
-    l.obj.remove("enter");
-    l
+use layers::strip_enter;
+
+/// Wrap a scene's layers in a camera: `x`/`y` (canvas fractions) is the point shown at the centre
+/// of the frame, `zoom` magnifies around it, `rotation` turns the view (degrees). All four can be
+/// keyframed like layer properties.
+fn camera(v: &serde_json::Value, content: Vec<Node>, ctx: &BuildCtx) -> Result<Node> {
+    use crate::timeline::{key, Prop};
+    let m = v.as_object().ok_or_else(|| anyhow!("camera must be an object {{\"x\", \"y\", \"zoom\", \"rotation\", \"keyframes\"}}"))?;
+    for k in m.keys() {
+        if !["x", "y", "zoom", "rotation", "keyframes", "note"].contains(&k.as_str()) {
+            anyhow::bail!("unknown camera key '{}' (x, y, zoom, rotation, keyframes)", k);
+        }
+    }
+    let num = |k: &str, d: f32| -> Result<f32> {
+        match m.get(k) {
+            None => Ok(d),
+            Some(v) => v.as_f64().map(|x| x as f32).ok_or_else(|| anyhow!("camera.{} must be a number", k)),
+        }
+    };
+    let (w, h) = (ctx.w, ctx.h);
+    // outer: at the frame centre, zoom + inverse rotation; inner: shifts the look-at point to 0,0.
+    let mut inner = Node::group(-num("x", 0.5)? * w, -num("y", 0.5)? * h, content);
+    let mut outer = Node::group(w / 2.0, h / 2.0, Vec::new());
+    let zoom = num("zoom", 1.0)?;
+    if zoom <= 0.0 {
+        anyhow::bail!("camera.zoom must be > 0");
+    }
+    outer.base.scale_x = zoom;
+    outer.base.scale_y = zoom;
+    outer.base.rotation = -num("rotation", 0.0)?;
+    if let Some(kf) = m.get("keyframes") {
+        let kf = kf.as_object().ok_or_else(|| anyhow!("camera.keyframes must be an object"))?;
+        for (prop, arr) in kf {
+            let arr = arr.as_array().ok_or_else(|| anyhow!("camera.keyframes.{} must be an array", prop))?;
+            let mut keys = Vec::new();
+            for (i, k) in arr.iter().enumerate() {
+                let t = k.get("t").and_then(|v| v.as_f64()).ok_or_else(|| anyhow!("camera.keyframes.{}[{}] needs numeric 't'", prop, i))? as f32;
+                let v = k.get("value").and_then(|v| v.as_f64()).ok_or_else(|| anyhow!("camera.keyframes.{}[{}] needs numeric 'value'", prop, i))? as f32;
+                let e = match k.get("easing").and_then(|e| e.as_str()) {
+                    Some(e) => Easing::parse(e)?,
+                    None => Easing::EaseInOut,
+                };
+                keys.push(key(t, v, e));
+            }
+            match prop.as_str() {
+                "x" => inner.anim.set_track(Prop::X, keys.iter().map(|k| key(k.t, -k.v * w, k.ease)).collect()),
+                "y" => inner.anim.set_track(Prop::Y, keys.iter().map(|k| key(k.t, -k.v * h, k.ease)).collect()),
+                "zoom" => {
+                    if keys.iter().any(|k| k.v <= 0.0) {
+                        anyhow::bail!("camera.keyframes.zoom values must be > 0");
+                    }
+                    outer.base.scale_x = 1.0;
+                    outer.base.scale_y = 1.0;
+                    outer.anim.set_track(Prop::Scale, keys);
+                }
+                "rotation" => outer.anim.set_track(Prop::Rotation, keys.iter().map(|k| key(k.t, -k.v - outer.base.rotation, k.ease)).collect()),
+                o => anyhow::bail!("camera.keyframes: unknown property '{}' (x, y, zoom, rotation)", o),
+            }
+        }
+    }
+    outer.children = vec![inner];
+    Ok(outer)
 }
 
 pub fn load_and_compile(spec_path: &Path, root: &Path) -> Result<(Spec, Compiled)> {

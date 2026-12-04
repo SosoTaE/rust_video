@@ -126,6 +126,8 @@ pub struct SceneSpec {
     pub valign: Option<String>,
     #[serde(default)]
     pub layers: Vec<Value>,
+    /// Pan / zoom / rotate the scene's layers: {"x","y","zoom","rotation","keyframes"}.
+    pub camera: Option<Value>,
     /// Free-form note for humans/LLMs; ignored.
     #[serde(default, rename = "note")]
     pub _note: Option<String>,
@@ -151,7 +153,7 @@ pub struct Spec {
 
 pub const COMMON_FIELDS: &[&str] = &[
     "type", "id", "start", "end", "x", "y", "keyframes", "enter", "exit", "opacity", "scale",
-    "rotation", "ambient", "note", "card",
+    "rotation", "ambient", "note", "card", "motion_path", "blend",
 ];
 
 /// (type, specific fields, required fields, is_semantic)
@@ -212,6 +214,26 @@ pub const LAYER_TYPES: &[(&str, &[&str], &[&str], bool)] = &[
         false,
     ),
     ("timecode", &["size", "font", "color", "align", "from"], &[], false),
+    ("group", &["layers", "pivot", "mask", "mask_mode", "speed", "loop"], &["layers"], false),
+    (
+        "repeat",
+        &[
+            "layer", "count", "arrange", "cols", "dx", "dy", "center", "radius", "start_angle",
+            "sweep", "orient", "rotate", "scale_step", "opacity_step", "delay", "vary", "pivot",
+        ],
+        &["layer", "count"],
+        false,
+    ),
+    (
+        "path",
+        &[
+            "d", "points", "smooth", "closed", "coords", "viewbox", "w", "h", "color", "stroke",
+            "stroke_width", "gradient", "fill_rule", "draw_on", "dash", "arrow", "morph_to",
+            "sketchy",
+        ],
+        &[],
+        false,
+    ),
 ];
 
 pub fn layer_type_names() -> Vec<&'static str> {

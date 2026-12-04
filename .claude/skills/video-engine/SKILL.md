@@ -1,6 +1,6 @@
 ---
 name: video-engine
-description: Render short-form marketing videos (Reels/Shorts/TikTok, 1080x1920 or 1920x1080, 12-20 s) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
+description: Render short-form marketing videos, explainers, animated diagrams and motion graphics (Reels/Shorts/TikTok, 1080x1920 or 1920x1080) from JSON scene specs with the in-repo Rust engine (video-engine/), which draws every frame itself and uses ffmpeg only to encode. Use when asked to make, batch-produce, restyle, fix or QA such videos, write or edit spec JSON, add a style/layer/transition to the engine, or check rendered MP4s. Covers the spec format, the 10 styles and which niches they suit, copywriting, the QA loop and the pitfalls already hit.
 ---
 
 # video-engine
@@ -14,6 +14,8 @@ There are no video or animation libraries, no stock assets and no network access
 **Use** for:
 - Text-and-motion-graphics social videos: hooks, stats, bullets, quotes, charts, CTAs. Any of 10 niches × 10 styles.
 - Batches of variants (same script in several styles, or many scripts in one style).
+- Explainers, animated diagrams, logo stings and motion graphics: groups, masks, blend modes, SVG paths
+  with draw-on, arrows and morphing, motion paths, a scene camera, and repeaters. See **`references/composition.md`**.
 - Fixing a spec that fails validation or looks wrong, and QA of rendered MP4s.
 - Extending the engine: new layer type, shape, icon, easing, transition, style preset.
 
@@ -101,7 +103,9 @@ JSON has no comments: strip them. Full field reference: **`references/spec-refer
 - **Semantic blocks** (auto-layout, styled by the preset): `headline paragraph bullet_list stat_counter quote cta
   bar_chart progress_bar icon badge spacer`. Giving one `x`/`y` opts it out of the layout.
 - **Primitives** (explicit): `solid gradient shape text image particles pattern timecode`.
-- **Common fields**: `start end x y opacity scale rotation enter exit keyframes ambient card`.
+- **Composition** (explicit, `references/composition.md`): `group` (nesting, pivot, own clock, mask, blend),
+  `path` (SVG `d`/points, draw-on, dash, arrow, morph), `repeat` (row/grid/circle copies, delay, vary), scene `camera`.
+- **Common fields**: `start end x y opacity scale rotation enter exit keyframes ambient card blend motion_path`.
 - **Keyframes**: `{"dy": [{"t":0,"value":80},{"t":0.6,"value":0,"easing":"back_out"}]}`.
   - The easing shapes the segment *arriving* at that key.
   - `x`, `y` and `progress` override; `dx`, `dy` and `rotation` add; `scale` and `opacity` multiply.
@@ -197,6 +201,10 @@ before calling it a bug.
     face falls through the style's candidate list to DejaVu or Segoe, and the look changes, so check the render log.
 15. **Transitions are clamped** to ≤ 0.5× each adjacent scene. A long style transition on a short scene
     silently gets shorter.
+16. **Placed semantic blocks used to follow the style's column alignment.** In left-aligned styles an icon
+    given `x`/`y` landed far left, and `rotation` swung it around the column centre. They're now centred on x/y.
+    Composition pitfalls (motion-path orientation, loops caught at a restart, group vs layer blend) are listed
+    at the end of `references/composition.md`.
 
 ## Performance
 

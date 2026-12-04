@@ -30,6 +30,7 @@ rejects unknown fields with a "did you mean" suggestion. Run `video-engine valid
   "transition": "slide:left",      // optional, how this scene ENTERS. Default comes from the style
   "background": "accent2",         // optional solid colour replacing the style background for this scene
   "valign": "center",              // top | center | bottom (auto-laid-out blocks)
+  "camera": { "zoom": 1.1, "keyframes": { "x": [...] } },  // optional pan/zoom/rotate, see composition.md
   "note": "anything",              // ignored, for humans
   "layers": [ ... ]                // drawn in order. Semantic blocks are auto-laid-out
 }
@@ -64,6 +65,8 @@ The engine clamps duration to ≤ 0.5 × each adjacent scene. The first scene's 
 | `keyframes` | `{ "prop": [ { "t": 0, "value": 1, "easing": "ease_out" }, ... ] }`, sorted by t. |
 | `ambient` | `float` \| `pulse` \| `wobble` \| `spin`: continuous motion on top of everything else. |
 | `card` | `false` keeps this block out of the style's card. |
+| `blend` | Blend mode for this layer (multiply, screen, overlay, add, ...). See [composition.md](composition.md). |
+| `motion_path` | Move along a curve: `{ "points" or "d" (canvas fractions), "start", "duration", "easing", "orient", "orient_offset" }`. |
 
 ### Keyframes
 
@@ -165,6 +168,18 @@ Shapes:
 
 `soft: true` gives a blurred radial falloff (glows, light blobs). `sketchy` gives wobbly boiling strokes.
 `draw_on` animates the stroke with `progress`.
+
+## Composition layers
+
+Details and recipes are in [composition.md](composition.md).
+
+| Type | Required | Optional |
+|---|---|---|
+| `group` | `layers` | `pivot` `mask` `mask_mode` (alpha/alpha_inverted/luma/luma_inverted) `speed` `loop`, plus `blend` and `start` (the children's clock starts here) |
+| `path` | `d` or `points` | `coords` (units/canvas/viewbox) `viewbox` `w` `h` `color` `stroke` `stroke_width` `gradient` `fill_rule` `draw_on` `dash` `arrow` `morph_to` `smooth` `closed` `sketchy` |
+| `repeat` | `layer` `count` | `arrange` (row/column/grid/circle) `cols` `dx` `dy` `center` `radius` `start_angle` `sweep` `orient` `rotate` `scale_step` `opacity_step` `delay` `vary` `pivot` |
+
+`morph` (0..1) is keyframable on paths that have `morph_to`.
 
 ## Style file fields (for `overrides` or new presets)
 

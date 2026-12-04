@@ -1,0 +1,3 @@
+video,duration_s,width,height,orientation,vcodec,pix_fmt,audio,audio_duration_s,size_kb,status,issues
+feature_test,8.00,1920,1080,landscape,h264,yuv420p,false,0.00,1264,FAIL,"duration 8.00s outside 12-20s; no audio stream"
+how_planes_fly,19.40,1080,1920,portrait,h264,yuv420p,true,19.40,1297,ok,""

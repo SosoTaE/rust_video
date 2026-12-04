@@ -196,3 +196,41 @@ VHS lo-fi dorian with swing and hiss. The audio seed is per video, so the 10 vid
 the landscape slot (every 10th video) falls on a different style each time. Scene durations come
 from reading speed: `1.4 s + words/3.3 + per-type extra`, clamped to 2.4–4.2 s. The total is then
 scaled into 12.5–19.5 s.
+
+## Composition (groups, masks, paths, camera, repeat)
+
+Added to make explainers, diagrams and motion graphics possible without leaving JSON. The aim is
+for the semantic layer and the composition layer to describe the same node tree.
+
+- **Groups keep canvas coordinates.** Children are written where they appear on the canvas. The
+  group is a pivot point (default canvas centre) that can be moved, rotated and scaled. Internally
+  it is an outer node at `x/y` plus an inner node offset by `-pivot`, so no renderer change was
+  needed for nesting. The alternative, child coordinates relative to the group, would make
+  LLM-written specs do coordinate maths, and that is where they make mistakes.
+- **Clocks are a node field (`TimeMap`).** A group's `start`, `speed` and `loop` remap time for its
+  children only. Everything time-based (keyframes, enter, counters, particles, motion paths) then
+  works inside a delayed or looping group with no special cases. `repeat`'s `delay` reuses the same
+  field.
+- **Offscreen only when needed.** A group renders into a pooled full-canvas buffer only if it has
+  a mask or a non-normal blend (`NodeKind::Comp`). Plain groups draw straight into the frame, so
+  existing videos pay nothing. Their frames were compared pixel for pixel before and after (90
+  frames, 15 specs, all identical).
+- **All path segments are cubic Beziers.** The SVG parser converts lines, quadratics and arcs to
+  cubics. Morphing is then a point-wise lerp. Paths with different segment counts are equalised by
+  splitting the longest segment at t = 0.5 until both match. Only the number of subpaths must agree.
+- **Motion paths are relative.** The curve is given in canvas fractions, stored minus the layer's
+  own x/y and added to its position at render time. Semantic blocks, whose node origin carries
+  layout offsets, follow the path exactly. Absolute positioning broke them. Movement is at constant
+  speed (arc-length sampled) and shaped by the easing.
+- **The camera is two groups:** an outer one at the frame centre with zoom and the inverse
+  rotation, and an inner one offset by `-look_at`. Camera keyframes are rewritten into those nodes'
+  tracks (x/y negated). The camera moves only the scene's own layers. Backgrounds, overlays and
+  scene decor stay fixed, so a pan never reveals an empty canvas edge.
+- **Repeat expands in JSON.** It clones the layer object per copy, sets x/y/rotation/scale/opacity,
+  applies `vary` and `{i}` templating, and builds each copy normally. Every layer type, nested
+  groups and repeats included, works as a repeat template without extra code.
+- **Placed semantic blocks centre on x/y.** Building them with the style's column alignment
+  (left in several styles) shifted them sideways and made rotation orbit the column centre.
+  The fix changed no existing video, since none of the 100 specs place semantic blocks.
+- **Not added yet:** a scripting escape hatch for procedural or simulated motion, video/audio file
+  input (that would use ffmpeg as a decoder, beyond the original encode-only rule), and true 3D.

@@ -907,7 +907,11 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
             let font = ctx.fonts.get(&ls.s("font")?.unwrap_or_else(|| "body".into()))?;
             let size = ls.f("size", 48.0)? * u;
             let color = ctx.color(&ls.s("color")?.unwrap_or_else(|| "text".into()))?;
-            let max_w = ls.f("max_width", 0.84)? * ctx.w;
+            let max_frac = ls.f("max_width", 0.84)?;
+            if max_frac > 1.0 {
+                ctx.warn(format!("text max_width {max_frac} is a fraction of the canvas width (0..1), so the text never wraps"));
+            }
+            let max_w = max_frac * ctx.w;
             let mut o = text::TextOpts::new(font, size, color, max_w);
             o.align = Align::parse(&ls.s("align")?.unwrap_or_else(|| "center".into()));
             o.uppercase = ls.b("uppercase", false)?;

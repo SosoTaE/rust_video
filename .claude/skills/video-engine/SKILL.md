@@ -226,6 +226,10 @@ before calling it a bug.
     YUV is converted straight into the canvas, and media is probed and decoded in parallel. Profile with
     `VE_PROFILE=1` (compile, render, encoder backpressure) and `VE_DEBUG_MEDIA=1` (decoder restarts)
     before guessing. Media pitfalls (SAPI timing, captions) are in `references/media.md`.
+19. **Text `max_width` is a fraction of the canvas width, not units.** A generator passed 940, and
+    no caption ever wrapped. English happened to fit, but the Georgian version ran off the frame.
+    Validation now warns when it's above 1. For voice-over videos in another language, drive timing
+    from the TTS timestamps (`references/media.md`, "Syncing a video to a voice-over").
 
 ## Performance
 

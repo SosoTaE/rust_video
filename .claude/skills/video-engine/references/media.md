@@ -106,6 +106,29 @@ Group the words into cues of about 6 and use each word's `t` in `words`. PowerSh
 ignore case, so `$s` and `$S` are the same variable. Check that the first word starts where the captions
 say with `ffmpeg -i voice.wav -af silencedetect=n=-35dB:d=0.25 -f null -`.
 
+## Syncing a video to a voice-over (any language)
+
+With a TTS engine that returns per-character timestamps (ElevenLabs `text_to_speech` with
+`with_timestamps`, saved as `{characters, character_start_times_seconds, ...}` next to the mp3), let
+the narration drive the timing instead of guessing it:
+
+- Record **one clip per scene**. Each scene then lasts `max(design length, lead + clip length + ~0.8 s)`,
+  and the clip goes on a `voice` track at `scene start + lead` (lead ≈ 0.35 s, so the voice comes in
+  just after the cut).
+- Find a beat by searching the joined `characters` for the word that names it and taking
+  `character_start_times_seconds[index]`. Start captions when their sentence starts, and fire
+  animation beats on their word: "zoom in", "the curve", "the tangent".
+- Put the beat times in a script layer's `params` (`P.z0`, …) instead of literals in the code, so one
+  script serves every language. Labels drawn by the script (`P.zoom_label`) go in `params` too.
+- Worked example: `video-engine/demos/src/make_differential.py` builds the English
+  (`what_is_a_differential.json`) and Georgian (`what_is_a_differential_ka.json`, clips in
+  `demos/media/ka/`) versions from the same scripts.
+- Check the result: band-limited RMS around each clip start shows the voice coming in where the
+  track says it does (`highpass=f=300,lowpass=f=3500,asetnsamples=4410,astats=metadata=1:reset=1`).
+
+Georgian (Mkhedruli) renders with the default Windows fonts. Segoe UI covers it, and `uppercase`
+gives Mtavruli. Georgian words run long, so give captions a `max_width` of about 0.86 and expect two lines.
+
 ## Pitfalls
 
 - **Captions double up during the highlight pop.** The plain word is hidden while its highlighted twin

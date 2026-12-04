@@ -87,6 +87,8 @@
       "quote",
       "bullet_list",
       "bar_chart",
+      "line_chart",
+      "pie_chart",
       "progress_bar"
     ]
   },

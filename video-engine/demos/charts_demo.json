@@ -1,0 +1,32 @@
+{
+ "canvas": { "w": 1080, "h": 1920, "fps": 30 },
+ "style": "corporate_professional",
+ "audio": { "seed": 33 },
+ "meta": { "title": "Charts", "note": "Showcase for line_chart and pie_chart." },
+ "scenes": [
+  { "duration": 4.2, "layers": [
+     { "type": "headline", "text": "Revenue doubled in a year", "kicker": "Q1-Q4" },
+     { "type": "line_chart", "values": [12, 14, 13, 17, 19, 18, 22, 25, 24, 28, 31, 34],
+       "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], "unit": "k", "title": "Monthly revenue ($)" }
+  ] },
+  { "duration": 4.2, "layers": [
+     { "type": "line_chart", "title": "Users by platform (millions)",
+       "series": [ { "name": "Mobile", "values": [2, 3.5, 5, 7.2, 9.8, 13] },
+                   { "name": "Desktop", "values": [4, 4.4, 4.6, 4.5, 4.7, 4.6] },
+                   { "name": "Tablet", "values": [1, 1.2, 1.5, 1.4, 1.6, 1.9] } ],
+       "labels": ["2019","2020","2021","2022","2023","2024"] }
+  ] },
+  { "duration": 4.0, "layers": [
+     { "type": "headline", "text": "Where the time goes" },
+     { "type": "pie_chart", "slices": [ { "label": "Meetings", "value": 38 }, { "label": "Deep work", "value": 27 },
+         { "label": "Email", "value": 21 }, { "label": "Other", "value": 14 } ] }
+  ] },
+  { "duration": 3.6, "layers": [
+     { "type": "pie_chart", "title": "Budget split", "donut": false, "show": "value", "unit": "%",
+       "slices": [ { "label": "Product", "value": 45 }, { "label": "Sales", "value": 30 }, { "label": "Ops", "value": 25 } ] }
+  ] },
+  { "duration": 3.0, "layers": [
+     { "type": "cta", "text": "Follow for more", "sub": "Data, animated" }
+  ] }
+ ]
+}

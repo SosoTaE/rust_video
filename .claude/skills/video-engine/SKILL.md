@@ -106,7 +106,8 @@ JSON has no comments: strip them. Full field reference: **`references/spec-refer
   - Sizes are *units* (1u = min(w,h)/1080 px). Shape `w`/`h`/`r` also take `"25%"`.
   - Times are seconds from scene start.
 - **Semantic blocks** (auto-layout, styled by the preset): `headline paragraph bullet_list stat_counter quote cta
-  bar_chart progress_bar icon badge spacer`. Giving one `x`/`y` opts it out of the layout.
+  bar_chart line_chart pie_chart progress_bar icon badge spacer`. Giving one `x`/`y` opts it out of the layout.
+  Line charts draw on (several series are labelled at their ends); pie/donut slices sweep in with a legend.
 - **Primitives** (explicit): `solid gradient shape text image particles pattern timecode`.
 - **Composition** (explicit, `references/composition.md`): `group` (nesting, pivot, own clock, mask, blend),
   `path` (SVG `d`/points, draw-on, dash, arrow, morph), `repeat` (row/grid/circle copies, delay, vary), scene `camera`.

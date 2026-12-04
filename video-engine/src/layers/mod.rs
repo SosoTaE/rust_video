@@ -813,7 +813,7 @@ pub fn build_path(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
         apply_common(&mut n, ls, ctx, None, (y1 - y0).abs())?;
         return Ok(n);
     }
-    let mp = crate::render::MorphPath { b: b.unwrap_or_else(|| a.clone()), a, fill, stroke, even_odd, draw_on, dash, arrow };
+    let mp = crate::render::MorphPath { b: b.unwrap_or_else(|| a.clone()), a, fill, stroke, even_odd, draw_on, dash, arrow, butt: false };
     let mut n = Node::new(NodeKind::Morph(Arc::new(mp)), node_x, node_y);
     apply_common(&mut n, ls, ctx, None, (y1 - y0).abs())?;
     Ok(n)

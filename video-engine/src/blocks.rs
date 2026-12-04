@@ -20,7 +20,7 @@ pub struct Block {
     pub end: f32,
 }
 
-const VISUAL: &[&str] = &["stat_counter", "bar_chart", "icon", "progress_bar"];
+const VISUAL: &[&str] = &["stat_counter", "bar_chart", "line_chart", "pie_chart", "icon", "progress_bar"];
 
 pub fn is_visual(ty: &str) -> bool {
     VISUAL.contains(&ty)
@@ -812,23 +812,7 @@ fn build_chart(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, max_h: f32, scale: f3
     let unit = ls.s("unit")?.unwrap_or_default();
     let decimals = ls.get::<usize>("decimals")?.unwrap_or_else(|| if bars.iter().all(|b| b.value.fract() == 0.0) { 0 } else { 1 });
     let mut stack = Stack::new();
-    let mut t = at;
-    if let Some(title) = ls.s("title")? {
-        let mut o = heading_opts(ctx, st.typo.heading_size * u * scale * 0.56, col_w, None)?;
-        o.fit_lines = false;
-        o.line_colors.clear();
-        o.max_lines = 2;
-        o.split = Split::Block;
-        let mut e = enter_at(ctx, t)?;
-        if e.kind == "typewriter" {
-            e.kind = "fade".into();
-        }
-        let tb = text_block(&title, &o, &e, ctx);
-        let mut n = tb.node;
-        n.base.x = ax(a, col_w, tb.w);
-        stack.push(n, tb.w, tb.h, 0.0);
-        t += 0.3;
-    }
+    let t = chart_title(ls, ctx, col_w, scale, at, &mut stack)?;
     let cw = col_w.min(920.0 * u);
     let chart_h = (560.0 * u * scale).min(max_h * 0.55);
     let n = bars.len() as f32;
@@ -887,6 +871,367 @@ fn build_chart(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, max_h: f32, scale: f3
     stack.push(chart, cw, total_h, 36.0 * u * scale);
     let (nodes, w, h) = stack.finish();
     Ok(Block { node: Node::group(0.0, 0.0, nodes), w: if a == Align::Center { w } else { col_w }, h, end })
+}
+
+/// A chart's optional `title` (smaller heading, 2 lines max). Returns when the chart itself starts.
+fn chart_title(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, scale: f32, at: f32, stack: &mut Stack) -> Result<f32> {
+    let Some(title) = ls.s("title")? else { return Ok(at) };
+    let mut o = heading_opts(ctx, ctx.style.typo.heading_size * ctx.unit * scale * 0.56, col_w, None)?;
+    o.fit_lines = false;
+    o.line_colors.clear();
+    o.max_lines = 2;
+    o.split = Split::Block;
+    let mut e = enter_at(ctx, at)?;
+    if e.kind == "typewriter" {
+        e.kind = "fade".into();
+    }
+    let tb = text_block(&title, &o, &e, ctx);
+    let mut n = tb.node;
+    n.base.x = ax(align(ctx), col_w, tb.w);
+    stack.push(n, tb.w, tb.h, 0.0);
+    Ok(at + 0.3)
+}
+
+/// Series colours in order: accent, accent2, accent3, text.
+fn series_color(ctx: &BuildCtx, i: usize, given: Option<&str>) -> Result<Rgba> {
+    match given {
+        Some(c) => ctx.color(c),
+        None => ctx.color(["accent", "accent2", "accent3", "text"][i % 4]),
+    }
+}
+
+/// A stroke-only (or fill-only) path node from svgpath subpaths, drawn on by `progress`.
+fn sub_node(subs: Vec<layers::svgpath::Sub>, fill: Option<Fill>, stroke: Option<StrokeStyle>, draw_on: bool, butt: bool) -> Node {
+    let mp = crate::render::MorphPath { b: subs.clone(), a: subs, fill, stroke, even_odd: false, draw_on, dash: None, arrow: 0.0, butt };
+    Node::new(NodeKind::Morph(Arc::new(mp)), 0.0, 0.0)
+}
+
+fn dot_node(x: f32, y: f32, r: f32, c: Rgba) -> Option<Node> {
+    let path = crate::render::rrect_path(-r, -r, 2.0 * r, 2.0 * r, r)?;
+    Some(Node::new(NodeKind::Shape { paths: vec![path], boil_fps: 0.0, fill: Some(Fill::Solid(c)), stroke: None, draw_on: false, length: 0.0, even_odd: false }, x, y))
+}
+
+/// A legend row of (colour dot, label) items, centred, wrapping onto several rows if needed.
+fn legend(ctx: &BuildCtx, items: &[(Rgba, String)], size: f32, max_w: f32, at: f32) -> (Node, f32, f32) {
+    let u = ctx.unit;
+    let muted = ctx.color("text").unwrap_or(Rgba::WHITE);
+    let dot = size * 0.32;
+    let gap = size * 1.1;
+    let sprites: Vec<_> = items.iter().map(|(c, s)| (*c, label_fit(&ctx.fonts.body, s, size, max_w * 0.9, muted, 0.0, false))).collect();
+    let mut rows: Vec<Vec<usize>> = vec![vec![]];
+    let mut rw = 0.0;
+    for (i, (_, (_, w, _))) in sprites.iter().enumerate() {
+        let iw = dot * 2.0 + size * 0.4 + w;
+        if rw + iw > max_w && !rows.last().unwrap().is_empty() {
+            rows.push(vec![]);
+            rw = 0.0;
+        }
+        rows.last_mut().unwrap().push(i);
+        rw += iw + gap;
+    }
+    let lh = sprites.iter().map(|s| s.1 .2).fold(size, f32::max) * 1.25;
+    let mut kids = Vec::new();
+    let mut widest: f32 = 0.0;
+    for (ri, row) in rows.iter().enumerate() {
+        let row_w: f32 = row.iter().map(|&i| dot * 2.0 + size * 0.4 + sprites[i].1 .1).sum::<f32>() + gap * (row.len() as f32 - 1.0);
+        widest = widest.max(row_w);
+        let mut x = -row_w / 2.0;
+        let y = (ri as f32 + 0.5) * lh - lh * rows.len() as f32 / 2.0;
+        for &i in row {
+            let (c, (sp, w, _)) = &sprites[i];
+            let mut parts = Vec::new();
+            if let Some(d) = dot_node(x + dot, y, dot, *c) {
+                parts.push(d);
+            }
+            parts.push(Node::sprite(sp.clone(), x + dot * 2.0 + size * 0.4 + w / 2.0, y));
+            let mut g = Node::group(0.0, 0.0, parts);
+            apply_enter(&mut g.anim, "fade", at + i as f32 * 0.08, 0.4, Easing::EaseOut, u, lh);
+            kids.push(g);
+            x += dot * 2.0 + size * 0.4 + w + gap;
+        }
+    }
+    (Node::group(0.0, 0.0, kids), widest, lh * rows.len() as f32)
+}
+
+/// `line_chart`: one or more series drawn on as lines (smooth by default), with an area fill for a
+/// single series, x labels, gridlines with value ticks, and the last value called out.
+fn build_line_chart(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, max_h: f32, scale: f32, at: f32) -> Result<Block> {
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Series {
+        #[serde(default)]
+        name: Option<String>,
+        values: Vec<f64>,
+        #[serde(default)]
+        color: Option<String>,
+    }
+    let st = ctx.style;
+    let u = ctx.unit;
+    let a = align(ctx);
+    let series: Vec<Series> = match (ls.get::<Vec<Series>>("series")?, ls.get::<Vec<f64>>("values")?) {
+        (Some(s), None) => s,
+        (None, Some(v)) => vec![Series { name: None, values: v, color: ls.s("color")? }],
+        (Some(_), Some(_)) => bail!("{}: give either 'values' (one line) or 'series' (several), not both", ls.path),
+        (None, None) => bail!("{}: needs 'values': [..] or 'series': [{{\"name\", \"values\"}}, ..]", ls.path),
+    };
+    if series.is_empty() || series.len() > 4 {
+        bail!("{}: series must have 1..4 entries", ls.path);
+    }
+    let n = series[0].values.len();
+    if !(2..=60).contains(&n) || series.iter().any(|s| s.values.len() != n) {
+        bail!("{}: every series needs the same number of values (2..60)", ls.path);
+    }
+    let labels: Vec<String> = ls.get("labels")?.unwrap_or_default();
+    if !labels.is_empty() && labels.len() != n {
+        bail!("{}: 'labels' has {} entries but the series have {} values", ls.path, labels.len(), n);
+    }
+    let unit = ls.s("unit")?.unwrap_or_default();
+    let all = series.iter().flat_map(|s| s.values.iter().copied());
+    let (dmin, dmax) = all.fold((f64::MAX, f64::MIN), |(lo, hi), v| (lo.min(v), hi.max(v)));
+    let decimals = ls.get::<usize>("decimals")?.unwrap_or_else(|| if series.iter().all(|s| s.values.iter().all(|v| v.fract() == 0.0)) { 0 } else { 1 });
+    let lo = ls.get::<f64>("min")?.unwrap_or(dmin.min(0.0));
+    let mut hi = ls.get::<f64>("max")?.unwrap_or(dmax);
+    if hi <= lo {
+        hi = lo + 1.0;
+    }
+    let smooth = ls.b("smooth", true)?;
+    let area = ls.b("area", series.len() == 1)?;
+
+    let mut stack = Stack::new();
+    let t = chart_title(ls, ctx, col_w, scale, at, &mut stack)?;
+    let text_c = ctx.color("text")?;
+    let muted = ctx.color("muted")?;
+    let lab_size = st.typo.kicker_size * u * scale * 1.0;
+    let tick_size = st.typo.kicker_size * u * scale * 0.85;
+    let val_size = st.typo.kicker_size * u * scale * 1.35;
+    if series.iter().any(|s| s.name.is_some()) && series.len() > 1 {
+        let items: Vec<(Rgba, String)> = series.iter().enumerate().map(|(i, s)| Ok((series_color(ctx, i, s.color.as_deref())?, s.name.clone().unwrap_or_default()))).collect::<Result<_>>()?;
+        let (mut ln, lw, lh) = legend(ctx, &items, lab_size, col_w, t);
+        ln.base.x = ax(a, col_w, lw);
+        stack.push(ln, lw, lh, 24.0 * u * scale);
+    }
+    let cw = col_w.min(920.0 * u);
+    let chart_h = (520.0 * u * scale).min(max_h * 0.5);
+    let lab_h = crate::text::natural_line_h(&ctx.fonts.body, lab_size);
+    let val_h = crate::text::natural_line_h(&ctx.fonts.accent, val_size);
+    let top_pad = val_h + 16.0 * u;
+    let total_h = top_pad + chart_h + if labels.is_empty() { 0.0 } else { 16.0 * u + lab_h };
+    let base_y = -total_h / 2.0 + top_pad + chart_h;
+    // Inset the plot so the end label and first point have room. Several series are labelled
+    // directly, to the right of their end points.
+    let multi = series.len() > 1;
+    let end_w = if multi {
+        series.iter().map(|s| crate::text::advance(&ctx.fonts.accent, &fmt_val(s.values[n - 1], decimals, &unit), val_size, 0.0)).fold(0.0f32, f32::max) + 26.0 * u
+    } else {
+        12.0 * u
+    };
+    let (px0, px1) = (-cw / 2.0 + 12.0 * u, cw / 2.0 - end_w);
+    let xs: Vec<f32> = (0..n).map(|i| px0 + (px1 - px0) * i as f32 / (n - 1) as f32).collect();
+    let ymap = |v: f64| base_y - chart_h * ((v - lo) / (hi - lo)) as f32;
+    let ease = Easing::parse(&st.motion.easing)?;
+    let mut kids = Vec::new();
+    for k in 0..=3 {
+        let v = lo + (hi - lo) * k as f64 / 3.0;
+        let gy = ymap(v);
+        let (w_, c_) = if k == 0 && lo == 0.0 { (3.0, text_c.mul_alpha(0.45)) } else { (1.5, text_c.mul_alpha(0.10)) };
+        let mut g = Node::new(NodeKind::Bar { w: cw, h: w_ * u, radius: 0.0, fill: Fill::Solid(c_), grow: Grow::Right }, 0.0, gy);
+        g.anim.set_track(Prop::Progress, vec![key(t, 0.0, Easing::Linear), key(t + 0.5, 1.0, Easing::EaseOut)]);
+        kids.push(g);
+        if k > 0 {
+            let (sp, w, h) = label_fit(&ctx.fonts.body, &fmt_val(v, decimals, &unit), tick_size, cw * 0.3, muted, 0.0, false);
+            let mut tn = Node::sprite(sp, -cw / 2.0 + w / 2.0, gy - h / 2.0 - 4.0 * u);
+            apply_enter(&mut tn.anim, "fade", t + 0.2, 0.4, Easing::EaseOut, u, h);
+            kids.push(tn);
+        }
+    }
+    if !labels.is_empty() {
+        // Thin the labels so they never collide.
+        let widest = labels.iter().map(|l| crate::text::advance(&ctx.fonts.body, l, lab_size, 0.0)).fold(0.0f32, f32::max);
+        let step = ((widest * 1.3) / ((px1 - px0) / (n - 1) as f32)).ceil().max(1.0) as usize;
+        let mut shown: Vec<usize> = (0..n).step_by(step).collect();
+        if shown.last() != Some(&(n - 1)) {
+            // Always label the last point; drop its neighbour if they'd touch.
+            if xs[n - 1] - xs[*shown.last().unwrap()] < widest * 1.3 {
+                shown.pop();
+            }
+            shown.push(n - 1);
+        }
+        for &i in &shown {
+            let l = &labels[i];
+            let (sp, w, _) = label_fit(&ctx.fonts.body, l, lab_size, cw * 0.3, muted, 0.0, false);
+            let x = xs[i].clamp(-cw / 2.0 + w / 2.0, cw / 2.0 - w / 2.0);
+            let mut ln = Node::sprite(sp, x, base_y + 16.0 * u + lab_h / 2.0);
+            apply_enter(&mut ln.anim, "fade", t + 0.1 + 0.6 * i as f32 / n as f32, 0.4, Easing::EaseOut, u, lab_h);
+            kids.push(ln);
+        }
+    }
+    let draw_d = 1.6;
+    let mut end = t;
+    let mut ends = Vec::new();
+    for (si, s) in series.iter().enumerate() {
+        let col = series_color(ctx, si, s.color.as_deref())?;
+        let pts: Vec<(f32, f32)> = s.values.iter().enumerate().map(|(i, &v)| (xs[i], ymap(v))).collect();
+        let line = if smooth {
+            layers::svgpath::through_points(&pts, false)
+        } else {
+            let mut d = format!("M {} {}", pts[0].0, pts[0].1);
+            for p in &pts[1..] {
+                d.push_str(&format!(" L {} {}", p.0, p.1));
+            }
+            layers::svgpath::parse(&d)?
+        };
+        let t0 = t + 0.3 + si as f32 * 0.35;
+        if area {
+            let mut sub = line.clone();
+            if let Some(first) = sub.first_mut() {
+                let (lx, _) = pts[n - 1];
+                let fx = pts[0].0;
+                let seg = |a: (f32, f32), b: (f32, f32)| [a, b, b];
+                let last = first.cubics.last().map(|c| c[2]).unwrap_or(first.start);
+                first.cubics.push(seg(last, (lx, base_y)));
+                first.cubics.push(seg((lx, base_y), (fx, base_y)));
+                first.cubics.push(seg((fx, base_y), first.start));
+                first.closed = true;
+            }
+            let fill = Fill::Linear { x0: 0.0, y0: ymap(hi), x1: 0.0, y1: base_y, stops: vec![(0.0, col.mul_alpha(0.32)), (1.0, col.mul_alpha(0.02))] };
+            let mut an = sub_node(sub, Some(fill), None, false, false);
+            an.anim.set_track(Prop::Opacity, vec![key(t0 + draw_d * 0.5, 0.0, Easing::Linear), key(t0 + draw_d + 0.3, 1.0, Easing::EaseOut)]);
+            kids.push(an);
+        }
+        let mut ln = sub_node(line, None, Some(StrokeStyle { color: col, width: 7.0 * u * scale }), true, false);
+        ln.anim.set_track(Prop::Progress, vec![key(t0, 0.0, Easing::Linear), key(t0 + draw_d, 1.0, ease)]);
+        kids.push(ln);
+        // End dot and value.
+        let (ex, ey) = pts[n - 1];
+        let te = t0 + draw_d;
+        if let Some(mut d) = dot_node(ex, ey, 11.0 * u * scale, col) {
+            apply_enter(&mut d.anim, "pop", te - 0.1, 0.4, Easing::BackOut, u, 22.0 * u);
+            kids.push(d);
+        }
+        let (sp, w, _) = label_fit(&ctx.fonts.accent, &fmt_val(s.values[n - 1], decimals, &unit), val_size, cw * 0.4, if series.len() == 1 { text_c } else { col }, 0.0, false);
+        if multi {
+            ends.push((ey, sp, ex + 22.0 * u + w / 2.0, te));
+        } else {
+            ends.push((ey - 22.0 * u - val_h / 2.0, sp, (ex - w / 2.0 + 10.0 * u).min(cw / 2.0 - w / 2.0), te));
+        }
+        end = end.max(te + 0.4);
+    }
+    // End values: keep them from overlapping (several series often end close together).
+    ends.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap());
+    let min_gap = val_h * 0.95;
+    for i in 1..ends.len() {
+        if ends[i].0 - ends[i - 1].0 < min_gap {
+            ends[i].0 = ends[i - 1].0 + min_gap;
+        }
+    }
+    for (y, sp, x, te) in ends {
+        let mut vn = Node::sprite(sp, x, y);
+        apply_enter(&mut vn.anim, "fade_up", te, 0.4, Easing::EaseOut, u * 0.4, val_h);
+        kids.push(vn);
+    }
+    let chart = Node::group(ax(a, col_w, cw), 0.0, kids);
+    stack.push(chart, cw, total_h, 30.0 * u * scale);
+    let (nodes, w, h) = stack.finish();
+    Ok(Block { node: Node::group(0.0, 0.0, nodes), w: if a == Align::Center { w } else { col_w }, h, end })
+}
+
+/// `pie_chart`: slices sweep in clockwise from 12 o'clock as thick arcs (a donut by default), with a
+/// centre label and a legend with percentages.
+fn build_pie_chart(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, max_h: f32, scale: f32, at: f32) -> Result<Block> {
+    #[derive(serde::Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct Slice {
+        label: String,
+        value: f64,
+        #[serde(default)]
+        color: Option<String>,
+    }
+    let st = ctx.style;
+    let u = ctx.unit;
+    let a = align(ctx);
+    let slices: Vec<Slice> = ls.get("slices")?.unwrap_or_default();
+    if slices.is_empty() || slices.len() > 8 {
+        bail!("{}: slices must have 1..8 entries", ls.path);
+    }
+    if slices.iter().any(|s| s.value < 0.0) {
+        bail!("{}: slice values must be >= 0", ls.path);
+    }
+    let total: f64 = slices.iter().map(|s| s.value).sum();
+    if total <= 0.0 {
+        bail!("{}: slice values add up to 0", ls.path);
+    }
+    let hole = match ls.obj.get("donut") {
+        None | Some(serde_json::Value::Bool(true)) => 0.58,
+        Some(serde_json::Value::Bool(false)) => 0.0,
+        Some(v) => v.as_f64().map(|x| x as f32).filter(|x| (0.0..0.9).contains(x)).ok_or_else(|| anyhow::anyhow!("{}: donut must be true/false or a hole size 0..0.9", ls.path))?,
+    };
+    let unit = ls.s("unit")?.unwrap_or_default();
+    let decimals = ls.get::<usize>("decimals")?.unwrap_or(0);
+    let show_values = ls.s("show")?.as_deref() == Some("value");
+
+    let mut stack = Stack::new();
+    let t = chart_title(ls, ctx, col_w, scale, at, &mut stack)?;
+    let text_c = ctx.color("text")?;
+    let lab_size = st.typo.kicker_size * u * scale * 1.1;
+    let r = (300.0 * u * scale).min(max_h * 0.26).min(col_w * 0.4);
+    let (mid, width) = (r * (1.0 + hole) / 2.0, r * (1.0 - hole));
+    let gap = if slices.len() > 1 { (5.0 * u / mid).min(0.05) } else { 0.0 };
+    let sweep_d = 1.4;
+    let mut kids = Vec::new();
+    // Faint track under the slices.
+    if hole > 0.0 {
+        let ring = layers::svgpath::arc(0.0, 0.0, mid, 0.0, std::f32::consts::TAU);
+        let mut tn = sub_node(vec![ring], None, Some(StrokeStyle { color: text_c.mul_alpha(0.08), width }), false, true);
+        apply_enter(&mut tn.anim, "fade", t, 0.4, Easing::EaseOut, u, r);
+        kids.push(tn);
+    }
+    let mut acc = 0.0f64;
+    let mut items = Vec::new();
+    let start = -std::f32::consts::FRAC_PI_2;
+    let biggest = slices.iter().enumerate().max_by(|x, y| x.1.value.partial_cmp(&y.1.value).unwrap()).map(|x| x.0).unwrap_or(0);
+    for (i, sl) in slices.iter().enumerate() {
+        let f0 = (acc / total) as f32;
+        acc += sl.value;
+        let f1 = (acc / total) as f32;
+        let col = series_color(ctx, i, sl.color.as_deref())?;
+        items.push((col, format!("{}  {}", sl.label, if show_values { fmt_val(sl.value, decimals, &unit) } else { format!("{:.*}%", decimals, sl.value / total * 100.0) })));
+        let (a0, a1) = (start + f0 * std::f32::consts::TAU + gap / 2.0, start + f1 * std::f32::consts::TAU - gap / 2.0);
+        if a1 <= a0 {
+            continue;
+        }
+        let mut sn = sub_node(vec![layers::svgpath::arc(0.0, 0.0, mid, a0, a1)], None, Some(StrokeStyle { color: col, width }), true, true);
+        let (t0, t1) = (t + 0.2 + sweep_d * f0, t + 0.2 + sweep_d * f1);
+        sn.anim.set_track(Prop::Progress, vec![key(t0, 0.0, Easing::Linear), key(t1.max(t0 + 0.05), 1.0, Easing::Linear)]);
+        kids.push(sn);
+    }
+    let te = t + 0.2 + sweep_d;
+    if hole > 0.3 {
+        // Centre: the given text, or the biggest slice's share.
+        let (big, small) = match ls.s("center")? {
+            Some(c) => (c, None),
+            None => (format!("{:.*}%", decimals, slices[biggest].value / total * 100.0), Some(slices[biggest].label.clone())),
+        };
+        let inner = r * hole * 1.6;
+        let (bs, _, bh) = label_fit(&ctx.fonts.heading, &big, st.typo.heading_size * u * scale * 0.75, inner, text_c, 0.0, false);
+        let mut parts = vec![];
+        let small_h = st.typo.kicker_size * u * scale * 1.2;
+        let off = if small.is_some() { small_h * 0.6 } else { 0.0 };
+        parts.push(Node::sprite(bs, 0.0, -off));
+        if let Some(sm) = small {
+            let (ss, _, _) = label_fit(&ctx.fonts.body, &sm, st.typo.kicker_size * u * scale, inner, ctx.color("muted")?, 0.0, false);
+            parts.push(Node::sprite(ss, 0.0, bh / 2.0 + small_h * 0.3));
+        }
+        let mut cn = Node::group(0.0, 0.0, parts);
+        apply_enter(&mut cn.anim, "pop", te - 0.2, 0.5, Easing::BackOut, u, bh);
+        kids.push(cn);
+    }
+    let pie = Node::group(ax(a, col_w, 2.0 * r), 0.0, kids);
+    stack.push(pie, 2.0 * r, 2.0 * r, 30.0 * u * scale);
+    let (mut lg, lw, lh) = legend(ctx, &items, lab_size, col_w, t + 0.4);
+    lg.base.x = ax(a, col_w, lw);
+    stack.push(lg, lw, lh, 40.0 * u * scale);
+    let (nodes, w, h) = stack.finish();
+    Ok(Block { node: Node::group(0.0, 0.0, nodes), w: if a == Align::Center { w } else { col_w }, h, end: te + 0.5 })
 }
 
 fn build_progress(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, scale: f32, at: f32) -> Result<Block> {
@@ -1073,6 +1418,8 @@ pub fn build_block(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, max_h: f32, scale
         "quote" => build_quote(ls, ctx, inner_w, inner_h, scale, at)?,
         "cta" => build_cta(ls, ctx, inner_w, scale, at)?,
         "bar_chart" => build_chart(ls, ctx, inner_w, inner_h, scale, at)?,
+        "line_chart" => build_line_chart(ls, ctx, inner_w, inner_h, scale, at)?,
+        "pie_chart" => build_pie_chart(ls, ctx, inner_w, inner_h, scale, at)?,
         "progress_bar" => build_progress(ls, ctx, inner_w, scale, at)?,
         "icon" => build_icon(ls, ctx, inner_w, scale, at)?,
         "badge" => build_badge(ls, ctx, inner_w, scale, at)?,

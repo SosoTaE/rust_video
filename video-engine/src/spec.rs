@@ -186,6 +186,8 @@ pub const LAYER_TYPES: &[(&str, &[&str], &[&str], bool)] = &[
     ("quote", &["text", "author"], &["text"], true),
     ("cta", &["text", "sub"], &["text"], true),
     ("bar_chart", &["bars", "title", "unit", "decimals"], &["bars"], true),
+    ("line_chart", &["values", "series", "labels", "title", "unit", "decimals", "min", "max", "smooth", "area", "color"], &[], true),
+    ("pie_chart", &["slices", "title", "unit", "decimals", "donut", "center", "show"], &["slices"], true),
     ("progress_bar", &["value", "label", "w", "h", "color"], &["value"], true),
     ("icon", &["name", "size", "color", "badge"], &["name"], true),
     ("badge", &["text", "color"], &["text"], true),

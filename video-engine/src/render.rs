@@ -189,6 +189,8 @@ pub struct MorphPath {
     pub dash: Option<Vec<f32>>,
     /// Arrowhead length in px at the end of the stroke (follows the draw-on tip). 0 = none.
     pub arrow: f32,
+    /// Flat stroke ends instead of round (pie/donut slices).
+    pub butt: bool,
 }
 
 pub enum NodeKind {
@@ -1093,7 +1095,7 @@ fn draw_morph(pm: &mut Pixmap, m: &MorphPath, tf: Transform, op: f32, morph: f32
         p.set_color(st.color.mul_alpha(op).sk());
         let mut sk = Stroke {
             width: st.width,
-            line_cap: tiny_skia::LineCap::Round,
+            line_cap: if m.butt { tiny_skia::LineCap::Butt } else { tiny_skia::LineCap::Round },
             line_join: tiny_skia::LineJoin::Round,
             ..Default::default()
         };

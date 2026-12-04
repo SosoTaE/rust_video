@@ -85,6 +85,8 @@
       "stat_counter",
       "bullet_list",
       "bar_chart",
+      "line_chart",
+      "pie_chart",
       "progress_bar",
       "quote",
       "paragraph"

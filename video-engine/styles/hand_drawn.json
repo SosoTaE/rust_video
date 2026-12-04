@@ -25,7 +25,7 @@
   },
   "transition": { "type": "wipe", "dir": "right", "duration": 0.5, "easing": "ease_in_out", "color": "transparent" },
   "card": { "kind": "sketch", "radius": 14, "padding": 46, "color": "surface", "border": "text", "border_width": 3.5,
-            "apply_to": ["stat_counter", "bar_chart", "progress_bar", "quote"] },
+            "apply_to": ["stat_counter", "bar_chart", "line_chart", "pie_chart", "progress_bar", "quote"] },
   "decor": { "kicker": "circled", "underline": "scribble", "bullet": "checkbox", "button": "sketch", "sketchy": true, "boil_fps": 8 },
   "background": [
     { "type": "pattern", "pattern": "paper", "color": "#8B6B3E@0.5" },

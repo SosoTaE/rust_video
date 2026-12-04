@@ -234,6 +234,8 @@ impl Default for Card {
                 "stat_counter".into(),
                 "bullet_list".into(),
                 "bar_chart".into(),
+                "line_chart".into(),
+                "pie_chart".into(),
                 "quote".into(),
                 "progress_bar".into(),
             ],

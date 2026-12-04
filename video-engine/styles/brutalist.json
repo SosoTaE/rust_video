@@ -25,7 +25,7 @@
   },
   "transition": { "type": "cut", "duration": 0.0, "color": "text", "cycle": ["cut", "cut", "wipe:right", "cut"] },
   "card": { "kind": "brutal", "radius": 0, "padding": 44, "color": "#FFFFFF", "border": "text", "border_width": 6,
-            "apply_to": ["stat_counter", "bullet_list", "bar_chart", "progress_bar", "quote"] },
+            "apply_to": ["stat_counter", "bullet_list", "bar_chart", "line_chart", "pie_chart", "progress_bar", "quote"] },
   "decor": { "kicker": "box", "underline": "none", "bullet": "square_num", "button": "brutal" },
   "bg_cycle": ["#FFE600", "#F2F2F2", "#FF5C00", "#33FF77", "#F2F2F2"],
   "scene_decor": [

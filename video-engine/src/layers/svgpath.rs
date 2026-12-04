@@ -470,6 +470,24 @@ fn split_longest(s: &mut Sub) {
 }
 
 /// A smooth curve through `pts` (Catmull-Rom converted to cubics).
+/// A circular arc from angle a0 to a1 (radians, clockwise in screen space), as cubic segments of
+/// at most 90 degrees each.
+pub fn arc(cx: f32, cy: f32, r: f32, a0: f32, a1: f32) -> Sub {
+    let n = (((a1 - a0).abs() / std::f32::consts::FRAC_PI_2).ceil() as usize).max(1);
+    let step = (a1 - a0) / n as f32;
+    let k = 4.0 / 3.0 * (step / 4.0).tan();
+    let pt = |a: f32| (cx + r * a.cos(), cy + r * a.sin());
+    let mut cubics = Vec::with_capacity(n);
+    for i in 0..n {
+        let (s, e) = (a0 + step * i as f32, a0 + step * (i + 1) as f32);
+        let (p0, p3) = (pt(s), pt(e));
+        let c1 = (p0.0 - k * r * s.sin(), p0.1 + k * r * s.cos());
+        let c2 = (p3.0 + k * r * e.sin(), p3.1 - k * r * e.cos());
+        cubics.push([c1, c2, p3]);
+    }
+    Sub { start: pt(a0), cubics, closed: false }
+}
+
 pub fn through_points(pts: &[P], closed: bool) -> Vec<Sub> {
     let n = pts.len();
     if n < 2 {

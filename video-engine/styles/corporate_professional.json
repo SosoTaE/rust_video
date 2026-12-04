@@ -25,7 +25,7 @@
   },
   "transition": { "type": "slide", "dir": "left", "duration": 0.5, "easing": "ease_in_out" },
   "card": { "kind": "solid", "radius": 18, "padding": 52, "color": "surface", "border": "#DCE3EC", "border_width": 2, "shadow": true,
-            "apply_to": ["stat_counter", "bullet_list", "bar_chart", "progress_bar", "quote"] },
+            "apply_to": ["stat_counter", "bullet_list", "bar_chart", "line_chart", "pie_chart", "progress_bar", "quote"] },
   "decor": { "kicker": "pill", "underline": "none", "bullet": "check", "button": "pill" },
   "background": [
     { "type": "pattern", "pattern": "dots", "color": "#0F2440@0.07", "spacing": 44, "thickness": 2.2 }

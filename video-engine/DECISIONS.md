@@ -328,3 +328,19 @@ is just another layer: masks, blend modes, groups, keyframes and the camera all 
   about 160 fps.
 - Blur radii are in units and don't follow the layer's scale (screen-space blur). That's what a
   camera focus pull looks like, and it keeps shadows consistent across scaled copies.
+
+## Line and pie charts
+
+- **Built from existing pieces.** Lines and areas are path nodes (the `path` layer's renderer) drawn
+  on by `progress`. Pie and donut slices are thick arcs (`svgpath::arc`, cubic segments of ≤ 90°)
+  stroked with **butt caps** and drawn on, so a slice sweeps open exactly like a clock hand. A pie
+  is the same thing with the stroke as wide as the radius. Round caps (the path default) made
+  neighbouring slices bulge into each other.
+- Slice sweeps are back-to-back in proportion to each slice's share (1.4 s total), so the whole pie
+  reads as one continuous sweep.
+- **Several lines are labelled directly** at their end points, to the right of the plot, pushed
+  apart vertically when values end close together. Labels above each point collided with other
+  lines (seen in the landscape hand-drawn check). One series keeps its value above the end dot.
+- X labels thin themselves to every k-th so they never touch. The last label always shows,
+  replacing a neighbour that would crowd it.
+

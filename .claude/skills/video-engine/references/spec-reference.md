@@ -138,6 +138,8 @@ enters with a cut**. Otherwise the transition is the exit (see SKILL.md pitfalls
 | `quote` | `text` | `author` |
 | `cta` | `text` (2–4 words) | `sub` ("Link in bio") |
 | `bar_chart` | `bars`: `[{ "label", "value" }]` (1–8) | `title`, `unit` (currency goes before the number, other units after), `decimals` |
+| `line_chart` | `values`: `[..]` (2–60), or `series`: `[{ "name", "values", "color" }]` (1–4, same length) | `labels` (x axis, thinned automatically), `title`, `unit`, `decimals`, `min`/`max` (default: 0..max), `smooth` (true), `area` (default: true for one series), `color` |
+| `pie_chart` | `slices`: `[{ "label", "value", "color" }]` (1–8) | `donut` (true = 0.58 hole, false = pie, or a hole size 0..0.9), `center` (text in the hole; default: biggest share and its label), `show` (`percent` default, or `value` in the legend), `title`, `unit`, `decimals` |
 | `progress_bar` | `value` (0..1) | `label`, `w`, `h`, `color` |
 | `icon` | `name` | `size` (200u), `color`, `badge` (circle behind, default true) |
 | `badge` | `text` | `color` |

@@ -72,6 +72,15 @@ pub struct BuildCtx<'a> {
     pub where_: String,
     /// meta.title of the spec, for {title} in decor text.
     pub title: String,
+    /// Absolute video time of local t = 0, and absolute seconds per local second (groups with
+    /// a start/speed shift and scale their children's clocks). Used to place clip audio.
+    pub time_base: f32,
+    pub time_scale: f32,
+    pub fps: u32,
+    /// Set inside looping groups: clip audio can't follow a loop.
+    pub looping: bool,
+    /// Audio from video layers, collected for the mixer.
+    pub tracks: &'a RefCell<Vec<crate::audio::TrackPlan>>,
 }
 
 impl<'a> BuildCtx<'a> {
@@ -470,6 +479,9 @@ pub fn build_group(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
         Some(l) => l,
         None => ((ctx.scene_dur - start.unwrap_or(0.0)) * speed).max(0.05),
     };
+    cctx.time_base = ctx.time_base + start.unwrap_or(0.0) * ctx.time_scale;
+    cctx.time_scale = ctx.time_scale / speed;
+    cctx.looping = ctx.looping || looped.is_some();
     let children = child_layers(ls, "layers", &cctx)?;
     if children.is_empty() {
         bail!("{}: a group needs at least one layer in 'layers'", ls.path);
@@ -593,6 +605,7 @@ pub fn build_repeat(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
         let node = if d > 0.0 {
             let mut cctx = ctx.clone();
             cctx.scene_dur = (ctx.scene_dur - d).max(0.05);
+            cctx.time_base = ctx.time_base + d * ctx.time_scale;
             let mut g = Node::group(0.0, 0.0, vec![build_layer(&cl, &cctx)?]);
             g.child_time = Some(crate::render::TimeMap { offset: d, speed: 1.0, looped: None });
             g.start = d;
@@ -872,6 +885,62 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
             Node::new(NodeKind::Sprite { sprite: Arc::new(Sprite { soft: false, ox: cw as f32 / 2.0, oy: ch as f32 / 2.0, pix: out }), reveal: false, blend: BlendMode::SourceOver }, x, y)
         }
         "path" => return build_path(ls, ctx),
+        "video" => {
+            let rel = ls.req_s("path")?;
+            let path: std::path::PathBuf = if Path::new(&rel).is_absolute() { rel.clone().into() } else { ctx.spec_dir.join(&rel) };
+            let info = crate::media::probe(&path).with_context(|| p.clone())?;
+            if !info.has_video {
+                bail!("{}: {} has no video stream (use a track for audio files)", p, path.display());
+            }
+            let (iw, ih) = (info.width as f32, info.height as f32);
+            let bw = ls.len("w", ctx.w / u, u, ctx.w)?;
+            let bh = if ls.has("h") { ls.len("h", 0.0, u, ctx.h)? } else if ls.has("w") { bw * ih / iw } else { ctx.h };
+            let fit = ls.s("fit")?.unwrap_or_else(|| "cover".into());
+            let cover = match fit.as_str() {
+                "cover" => true,
+                "contain" => false,
+                o => bail!("{}: fit '{}' must be cover or contain", p, o),
+            };
+            let (dw, dh) = if cover { (bw, bh) } else { let k = (bw / iw).min(bh / ih); (iw * k, ih * k) };
+            let even = |v: f32| ((v.round() as u32).max(2) + 1) & !1;
+            let (dw, dh) = (even(dw), even(dh));
+            let speed = ls.f("speed", 1.0)?;
+            if !(0.1..=10.0).contains(&speed) {
+                bail!("{}: speed must be within 0.1..10, got {}", p, speed);
+            }
+            let trim = ls.f("trim", 0.0)?.max(0.0);
+            let looped = ls.b("loop", false)?;
+            let fps = ctx.fps;
+            let stream = crate::media::VideoStream::new(path.clone(), &info, dw, dh, cover, fps, speed, trim, looped, p.clone())
+                .with_context(|| p.clone())?;
+            let t0 = ls.f("start", 0.0)?;
+            let volume = ls.f("volume", 0.0)?;
+            if volume > 0.0 {
+                if !info.has_audio {
+                    ctx.warn(format!("{}: volume set but {} has no audio", p, path.display()));
+                } else if ctx.looping || looped {
+                    ctx.warn(format!("{}: clip audio is not played inside loops", p));
+                } else {
+                    let end = ls.get::<f32>("end")?.unwrap_or(ctx.scene_dur).min(ctx.scene_dur);
+                    let local = (end - t0).max(0.0);
+                    ctx.tracks.borrow_mut().push(crate::audio::TrackPlan {
+                        path: path.clone(),
+                        start: ctx.time_base + t0 * ctx.time_scale,
+                        trim,
+                        dur: Some(local * ctx.time_scale),
+                        volume,
+                        fade_in: 0.02,
+                        fade_out: 0.05,
+                        role: crate::audio::Role::Sfx,
+                        looped: false,
+                        tempo: speed / ctx.time_scale,
+                    });
+                }
+            }
+            let radius = ls.f("radius", 0.0)? * u;
+            size_hint = dh as f32;
+            Node::new(NodeKind::Video { stream: Arc::new(stream), t0, fps: fps as f32, radius }, x, y)
+        }
         "script" => {
             let src = match (ls.obj.get("code"), ls.s("file")?) {
                 (Some(Value::String(c)), None) => c.clone(),

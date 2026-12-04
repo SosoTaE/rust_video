@@ -140,6 +140,7 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
     let frames = (duration * fps as f32).round() as u32;
     let seed = spec.audio.seed.unwrap_or_else(|| hash_str(&spec_path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()));
     let warnings = RefCell::new(Vec::new());
+    let clip_tracks = RefCell::new(Vec::new());
     let spec_dir = spec_path.parent().unwrap_or(Path::new("."));
     let n_scenes = spec.scenes.len();
     let title = spec.meta.get("title").and_then(|v| v.as_str()).unwrap_or("").to_uppercase();
@@ -157,6 +158,11 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
         warnings: &warnings,
         where_,
         title: title.clone(),
+        time_base: 0.0,
+        time_scale: 1.0,
+        fps,
+        looping: false,
+        tracks: &clip_tracks,
     };
 
     // Style background and overlay (global time).
@@ -182,7 +188,11 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
         let ls = LayerSpec::parse(v, &format!("style '{}' overlay[{}]", st.name, i))?;
         ov.push(layers::build_primitive(&ls, &octx)?);
     }
-    let overlay = bake_runs(ov, w, h);
+    let mut overlay = bake_runs(ov, w, h);
+    if let Some(cv) = &spec.captions {
+        let cctx = mk_ctx(0, duration, "captions".into());
+        overlay.extend(crate::captions::build(cv, &cctx, spec_dir, duration)?);
+    }
 
     // Which scenes are entered with a hard cut (decides whether exits play).
     let mut next_cut = vec![true; n_scenes];
@@ -194,7 +204,8 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
     let mut scenes = Vec::new();
     let mut t = 0.0f32;
     for (i, sc) in spec.scenes.iter().enumerate() {
-        let ctx = mk_ctx(i, sc.duration, format!("scenes[{}]", i));
+        let mut ctx = mk_ctx(i, sc.duration, format!("scenes[{}]", i));
+        ctx.time_base = t;
         let transition = if i == 0 {
             Transition::cut()
         } else {
@@ -282,6 +293,11 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
         warnings.borrow_mut().push(format!("low contrast: on_accent vs accent {:.2}:1 (want >= 3)", acc.contrast(on)));
     }
     let post = st.post.clone();
+    let mut tracks = Vec::new();
+    for (i, v) in spec.tracks.iter().enumerate() {
+        tracks.push(track(v, spec_dir, duration).with_context(|| format!("tracks[{}]", i))?);
+    }
+    tracks.extend(clip_tracks.into_inner());
     let plan = Plan {
         w,
         h,
@@ -295,6 +311,7 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
         overlay,
         post,
         scenes,
+        tracks,
         warnings: warnings.into_inner(),
     };
     Ok(Compiled {
@@ -306,6 +323,56 @@ pub fn compile(spec: &Spec, spec_path: &Path, root: &Path) -> Result<Compiled> {
 }
 
 use layers::strip_enter;
+
+pub const TRACK_KEYS: &[&str] = &["path", "start", "trim", "duration", "volume", "fade_in", "fade_out", "role", "loop", "note"];
+
+/// One entry of the spec's `tracks`: an audio (or video) file placed on the timeline.
+fn track(v: &serde_json::Value, spec_dir: &Path, video_dur: f32) -> Result<crate::audio::TrackPlan> {
+    use crate::audio::{Role, TrackPlan};
+    let m = v.as_object().ok_or_else(|| anyhow!("a track must be an object {{\"path\", \"start\", \"volume\", \"role\"}}"))?;
+    for k in m.keys() {
+        if !TRACK_KEYS.contains(&k.as_str()) {
+            anyhow::bail!("unknown key '{}'{}. Keys: {}", k, spec::suggest(k, TRACK_KEYS.iter().copied()), TRACK_KEYS.join(", "));
+        }
+    }
+    let rel = m.get("path").and_then(|p| p.as_str()).ok_or_else(|| anyhow!("missing 'path'"))?;
+    let path = if Path::new(rel).is_absolute() { rel.into() } else { spec_dir.join(rel) };
+    let info = crate::media::probe(&path)?;
+    if !info.has_audio {
+        anyhow::bail!("{} has no audio stream", path.display());
+    }
+    let num = |k: &str, d: f32| -> Result<f32> {
+        match m.get(k) {
+            None => Ok(d),
+            Some(v) => v.as_f64().map(|x| x as f32).ok_or_else(|| anyhow!("'{}' must be a number", k)),
+        }
+    };
+    let role = match m.get("role").and_then(|r| r.as_str()).unwrap_or("voice") {
+        "voice" => Role::Voice,
+        "music" => Role::Music,
+        "sfx" => Role::Sfx,
+        o => anyhow::bail!("role '{}' must be voice, music or sfx", o),
+    };
+    let start = num("start", 0.0)?;
+    if start >= video_dur {
+        anyhow::bail!("start {:.2}s is after the end of the video ({:.2}s)", start, video_dur);
+    }
+    let trim = num("trim", 0.0)?.max(0.0);
+    let dur = m.get("duration").map(|_| num("duration", 0.0)).transpose()?;
+    let looped = m.get("loop").and_then(|b| b.as_bool()).unwrap_or(false);
+    Ok(TrackPlan {
+        path,
+        start,
+        trim,
+        dur,
+        volume: num("volume", 1.0)?.max(0.0),
+        fade_in: num("fade_in", if role == Role::Music { 0.5 } else { 0.0 })?.max(0.0),
+        fade_out: num("fade_out", if role == Role::Music { 1.0 } else { 0.05 })?.max(0.0),
+        role,
+        looped,
+        tempo: 1.0,
+    })
+}
 
 /// Wrap a scene's layers in a camera: `x`/`y` (canvas fractions) is the point shown at the centre
 /// of the frame, `zoom` magnifies around it, `rotation` turns the view (degrees). All four can be

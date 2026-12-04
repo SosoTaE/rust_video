@@ -1,0 +1,242 @@
+{
+ "canvas": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "style": "kinetic_typography",
+ "audio": {
+  "duck": 0.25
+ },
+ "meta": {
+  "title": "No editing app",
+  "note": "Media demo: footage layer, picture-in-picture with clip audio, voice-over, ducked music, word-timed captions."
+ },
+ "tracks": [
+  {
+   "path": "media/voice.wav",
+   "role": "voice",
+   "start": 0.0,
+   "volume": 1.0
+  },
+  {
+   "path": "media/music.m4a",
+   "role": "music",
+   "start": 0.0,
+   "volume": 0.55,
+   "fade_out": 1.5
+  }
+ ],
+ "captions": {
+  "cues": [
+   {
+    "start": 0.049,
+    "end": 2.609,
+    "text": "No editing app touched this video.",
+    "words": [
+     0.099,
+     0.319,
+     0.679,
+     0.849,
+     1.204,
+     1.384
+    ]
+   },
+   {
+    "start": 2.609,
+    "end": 5.209,
+    "text": "Every frame was drawn by code.",
+    "words": [
+     2.659,
+     2.969,
+     3.339,
+     3.534,
+     3.829,
+     4.014
+    ]
+   },
+   {
+    "start": 5.209,
+    "end": 7.203,
+    "text": "The background is real footage,",
+    "words": [
+     5.259,
+     5.374,
+     6.009,
+     6.174,
+     6.419
+    ]
+   },
+   {
+    "start": 7.203,
+    "end": 9.168,
+    "text": "decoded on the fly.",
+    "words": [
+     7.253,
+     7.748,
+     7.908,
+     7.988
+    ]
+   },
+   {
+    "start": 9.168,
+    "end": 11.363,
+    "text": "The small screen is another video,",
+    "words": [
+     9.218,
+     9.313,
+     9.713,
+     10.093,
+     10.248,
+     10.598
+    ]
+   },
+   {
+    "start": 11.363,
+    "end": 13.263,
+    "text": "with its own sound.",
+    "words": [
+     11.413,
+     11.603,
+     11.748,
+     11.948
+    ]
+   },
+   {
+    "start": 13.263,
+    "end": 15.567,
+    "text": "And these captions follow my voice,",
+    "words": [
+     13.313,
+     13.468,
+     13.703,
+     14.217,
+     14.577,
+     14.767
+    ]
+   },
+   {
+    "start": 15.567,
+    "end": 17.0,
+    "text": "word by word.",
+    "words": [
+     15.617,
+     15.902,
+     16.097
+    ]
+   }
+  ],
+  "y": 0.8,
+  "size": 66,
+  "uppercase": true,
+  "mode": "word",
+  "highlight": "#FFE14D",
+  "box": "#000000@0.55"
+ },
+ "scenes": [
+  {
+   "duration": 17.4,
+   "transition": "cut",
+   "layers": [
+    {
+     "type": "video",
+     "path": "media/fractal.mp4",
+     "note": "full-bleed footage, cover-fit to the canvas"
+    },
+    {
+     "type": "shape",
+     "shape": "rect",
+     "w": "100%",
+     "h": "100%",
+     "color": "#000000@0.30"
+    },
+    {
+     "type": "text",
+     "text": "NO EDITING APP",
+     "font": "heading",
+     "size": 120,
+     "y": 0.2,
+     "color": "#FFFFFF",
+     "start": 0.0,
+     "end": 2.6,
+     "enter": {
+      "type": "pop",
+      "at": 0.05,
+      "duration": 0.4,
+      "easing": "back_out"
+     }
+    },
+    {
+     "type": "script",
+     "start": 2.6,
+     "end": 5.25,
+     "note": "live frame counter: the frame number is computed from t",
+     "code": [
+      "let f = (t * 30.0).floor().to_int();",
+      "text(\"FRAME\", W / 2.0, H * 0.17, 60, \"#FFFFFF@0.8\");",
+      "text(\"\" + f, W / 2.0, H * 0.25, 220, \"#FFE14D\");"
+     ]
+    },
+    {
+     "type": "text",
+     "text": "REAL FOOTAGE",
+     "font": "heading",
+     "size": 120,
+     "y": 0.2,
+     "color": "#FFFFFF",
+     "start": 5.25,
+     "end": 9.2,
+     "enter": {
+      "type": "slide_up",
+      "at": 5.25,
+      "duration": 0.45
+     }
+    },
+    {
+     "type": "group",
+     "start": 9.2,
+     "end": 13.3,
+     "enter": {
+      "type": "pop",
+      "at": 0.0,
+      "duration": 0.45,
+      "easing": "back_out"
+     },
+     "exit": {
+      "type": "fade",
+      "duration": 0.3
+     },
+     "layers": [
+      {
+       "type": "shape",
+       "shape": "rect",
+       "w": 940,
+       "h": 548,
+       "radius": 36,
+       "color": "#FFE14D",
+       "y": 0.3
+      },
+      {
+       "type": "video",
+       "path": "media/pip.mp4",
+       "w": 900,
+       "h": 506,
+       "radius": 28,
+       "y": 0.3,
+       "volume": 0.8,
+       "note": "plays from its own t=0 when the group starts, with its own sound"
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "text": "Follow for more",
+     "sub": "Every frame is code",
+     "x": 0.5,
+     "y": 0.33,
+     "start": 13.4
+    }
+   ]
+  }
+ ]
+}

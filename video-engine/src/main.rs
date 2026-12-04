@@ -3,6 +3,7 @@
 
 mod audio;
 mod blocks;
+mod captions;
 mod color;
 mod compile;
 mod effects;
@@ -10,6 +11,7 @@ mod encode;
 mod fonts;
 mod gen;
 mod layers;
+mod media;
 mod qa;
 mod render;
 mod script;

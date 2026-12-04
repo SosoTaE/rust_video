@@ -248,6 +248,105 @@ pub struct AudioParams<'a> {
     pub sfx: bool,
     /// Scene start times (scene 0 excluded) where SFX may play.
     pub cuts: Vec<f32>,
+    /// Generate the procedural music (off when the spec brings its own music track).
+    pub synth: bool,
+    /// Audio files (voice-over, music, clip audio) mixed on top.
+    pub tracks: &'a [TrackPlan],
+    /// Gain applied to music (synth and music tracks) while a voice track is playing.
+    pub duck: f32,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Role {
+    Voice,
+    Music,
+    Sfx,
+}
+
+/// An audio file placed on the timeline.
+#[derive(Clone, Debug)]
+pub struct TrackPlan {
+    pub path: std::path::PathBuf,
+    /// Video time (s) where the track starts.
+    pub start: f32,
+    /// Seconds skipped at the start of the file.
+    pub trim: f32,
+    /// Seconds of output to use (None = until the file or the video ends).
+    pub dur: Option<f32>,
+    pub volume: f32,
+    pub fade_in: f32,
+    pub fade_out: f32,
+    pub role: Role,
+    pub looped: bool,
+    /// Playback speed (clip audio of sped-up video), via ffmpeg atempo.
+    pub tempo: f32,
+}
+
+/// Decode and mix the file tracks. Returns the (L, R) track bus and a voice-activity envelope
+/// (0..1) used to duck the music.
+fn mix_tracks(p: &AudioParams, n: usize) -> Result<(Vec<f32>, Vec<f32>, Vec<f32>, Vec<f32>, Vec<f32>)> {
+    // Buses: everything except music, music tracks (ducked), and voice activity.
+    let (mut l, mut r) = (vec![0.0f32; n], vec![0.0f32; n]);
+    let (mut ml, mut mr) = (vec![0.0f32; n], vec![0.0f32; n]);
+    let mut voice = vec![0.0f32; n];
+    for tr in p.tracks {
+        let total = p.duration - tr.start;
+        if total <= 0.0 {
+            continue;
+        }
+        let want = tr.dur.unwrap_or(total).min(total);
+        let decode_dur = if tr.looped { None } else { Some(want) };
+        let (dl, dr) = crate::media::decode_audio(&tr.path, tr.trim, decode_dur, tr.tempo)
+            .with_context(|| format!("audio track {}", tr.path.display()))?;
+        if dl.is_empty() {
+            continue;
+        }
+        let s0 = (tr.start * SR as f32).round() as isize;
+        let len = (want * SR as f32) as usize;
+        let len = if tr.looped { len } else { len.min(dl.len()) };
+        let fi = (tr.fade_in * SR as f32) as usize;
+        let fo = (tr.fade_out * SR as f32) as usize;
+        let (bl, br) = if tr.role == Role::Music { (&mut ml, &mut mr) } else { (&mut l, &mut r) };
+        for i in 0..len {
+            let o = s0 + i as isize;
+            if o < 0 || o as usize >= n {
+                continue;
+            }
+            let o = o as usize;
+            let j = i % dl.len();
+            let mut g = tr.volume;
+            if fi > 0 && i < fi {
+                g *= i as f32 / fi as f32;
+            }
+            if fo > 0 && i + fo > len {
+                g *= (len - i) as f32 / fo as f32;
+            }
+            bl[o] += dl[j] * g;
+            br[o] += dr[j] * g;
+            if tr.role == Role::Voice {
+                voice[o] = voice[o].max((dl[j].abs() + dr[j].abs()) * 0.5 * tr.volume);
+            }
+        }
+    }
+    // Voice activity -> smooth ducking envelope (fast attack, slow release, ignores tiny gaps).
+    let mut env = vec![0.0f32; n];
+    let hold = (0.25 * SR as f32) as usize;
+    let mut last_active: Option<usize> = None;
+    let att = 1.0 - (-1.0 / (0.06 * SR as f32)).exp();
+    let rel = 1.0 - (-1.0 / (0.45 * SR as f32)).exp();
+    let mut e = 0.0f32;
+    for i in 0..n {
+        if voice[i] > 0.02 {
+            last_active = Some(i);
+        }
+        let target = match last_active {
+            Some(a) if i - a < hold => 1.0,
+            _ => 0.0,
+        };
+        e += (target - e) * if target > e { att } else { rel };
+        env[i] = e;
+    }
+    Ok((l, r, ml, mr, env))
 }
 
 pub fn render(p: &AudioParams, out: &Path) -> Result<()> {
@@ -398,7 +497,8 @@ pub fn render(p: &AudioParams, out: &Path) -> Result<()> {
         lp(&mut mix.l, m.lowpass);
         lp(&mut mix.r, m.lowpass);
     }
-    // Master: soft clip, normalise, fades.
+    // Master: the synth is soft-clipped and normalised to the style's level; file tracks keep their
+    // own levels (times `volume`). Music (synth + music tracks) ducks under voice.
     let gain = m.level * p.volume;
     let mut peak = 1e-6f32;
     for i in 0..n {
@@ -406,21 +506,27 @@ pub fn render(p: &AudioParams, out: &Path) -> Result<()> {
         mix.r[i] = (mix.r[i] * 1.1).tanh();
         peak = peak.max(mix.l[i].abs()).max(mix.r[i].abs());
     }
-    let norm = 0.89 / peak * gain;
+    let norm = if p.synth { 0.89 / peak * gain } else { 0.0 };
+    let (tl, tr, ml, mr, env) = mix_tracks(p, n)?;
     let fade_in = (0.02 * SR as f32) as usize;
     let fade_out = ((1.2f32).min(p.duration * 0.2) * SR as f32) as usize;
     let spec = hound::WavSpec { channels: 2, sample_rate: SR, bits_per_sample: 16, sample_format: hound::SampleFormat::Int };
     let mut wr = hound::WavWriter::create(out, spec).with_context(|| format!("cannot write {}", out.display()))?;
     for i in 0..n {
-        let mut g = norm;
+        let mut g = 1.0;
         if i < fade_in {
             g *= i as f32 / fade_in as f32;
         }
-        if i + fade_out > n {
-            g *= (n - i) as f32 / fade_out as f32;
-        }
-        wr.write_sample((mix.l[i] * g * 32767.0).clamp(-32768.0, 32767.0) as i16)?;
-        wr.write_sample((mix.r[i] * g * 32767.0).clamp(-32768.0, 32767.0) as i16)?;
+        let music_fade = if i + fade_out > n { (n - i) as f32 / fade_out as f32 } else { 1.0 };
+        let duck = 1.0 - (1.0 - p.duck) * env[i];
+        let music_l = (mix.l[i] * norm + ml[i]) * duck * music_fade;
+        let music_r = (mix.r[i] * norm + mr[i]) * duck * music_fade;
+        // Gentle limiter: transparent below 0.9, soft above.
+        let lim = |x: f32| if x.abs() <= 0.9 { x } else { x.signum() * (0.9 + 0.1 * ((x.abs() - 0.9) / 0.1).tanh()) };
+        let l = lim((music_l + tl[i] * p.volume) * g);
+        let r = lim((music_r + tr[i] * p.volume) * g);
+        wr.write_sample((l * 32767.0).clamp(-32768.0, 32767.0) as i16)?;
+        wr.write_sample((r * 32767.0).clamp(-32768.0, 32767.0) as i16)?;
     }
     wr.finalize()?;
     Ok(())

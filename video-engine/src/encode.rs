@@ -79,7 +79,8 @@ pub fn render_video(c: &Compiled, spec: &Spec, out: &Path, opts: &EncodeOpts) ->
     }
     // Audio first (fast), so ffmpeg can mux in one pass.
     let wav = out.with_extension("wav");
-    let audio_on = spec.audio.enabled;
+    let synth = spec.audio.synth.unwrap_or(!plan.tracks.iter().any(|t| t.role == audio::Role::Music));
+    let audio_on = spec.audio.enabled && (synth || !plan.tracks.is_empty());
     let ta = Instant::now();
     if audio_on {
         let cuts: Vec<f32> = plan.scenes.iter().skip(1).map(|s| s.start).collect();
@@ -92,6 +93,9 @@ pub fn render_video(c: &Compiled, spec: &Spec, out: &Path, opts: &EncodeOpts) ->
                 volume: spec.audio.volume,
                 sfx: spec.audio.sfx,
                 cuts,
+                synth,
+                tracks: &plan.tracks,
+                duck: spec.audio.duck.clamp(0.0, 1.0),
             },
             &wav,
         )?;

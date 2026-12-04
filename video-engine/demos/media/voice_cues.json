@@ -1,0 +1,98 @@
+[
+ {
+  "start": 0.049,
+  "end": 2.609,
+  "text": "No editing app touched this video.",
+  "words": [
+   0.099,
+   0.319,
+   0.679,
+   0.849,
+   1.204,
+   1.384
+  ]
+ },
+ {
+  "start": 2.609,
+  "end": 5.209,
+  "text": "Every frame was drawn by code.",
+  "words": [
+   2.659,
+   2.969,
+   3.339,
+   3.534,
+   3.829,
+   4.014
+  ]
+ },
+ {
+  "start": 5.209,
+  "end": 7.203,
+  "text": "The background is real footage,",
+  "words": [
+   5.259,
+   5.374,
+   6.009,
+   6.174,
+   6.419
+  ]
+ },
+ {
+  "start": 7.203,
+  "end": 9.168,
+  "text": "decoded on the fly.",
+  "words": [
+   7.253,
+   7.748,
+   7.908,
+   7.988
+  ]
+ },
+ {
+  "start": 9.168,
+  "end": 11.363,
+  "text": "The small screen is another video,",
+  "words": [
+   9.218,
+   9.313,
+   9.713,
+   10.093,
+   10.248,
+   10.598
+  ]
+ },
+ {
+  "start": 11.363,
+  "end": 13.263,
+  "text": "with its own sound.",
+  "words": [
+   11.413,
+   11.603,
+   11.748,
+   11.948
+  ]
+ },
+ {
+  "start": 13.263,
+  "end": 15.567,
+  "text": "And these captions follow my voice,",
+  "words": [
+   13.313,
+   13.468,
+   13.703,
+   14.217,
+   14.577,
+   14.767
+  ]
+ },
+ {
+  "start": 15.567,
+  "end": 17.0,
+  "text": "word by word.",
+  "words": [
+   15.617,
+   15.902,
+   16.097
+  ]
+ }
+]

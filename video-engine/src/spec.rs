@@ -87,6 +87,15 @@ pub struct AudioSpec {
     /// Whooshes / hits on scene changes.
     #[serde(default = "d_true")]
     pub sfx: bool,
+    /// Procedural music. Default: on, unless a track has role "music".
+    pub synth: Option<bool>,
+    /// Music gain while a voice track plays (0..1).
+    #[serde(default = "d_duck")]
+    pub duck: f32,
+}
+
+fn d_duck() -> f32 {
+    0.3
 }
 
 impl Default for AudioSpec {
@@ -97,6 +106,8 @@ impl Default for AudioSpec {
             seed: None,
             volume: 0.8,
             sfx: true,
+            synth: None,
+            duck: 0.3,
         }
     }
 }
@@ -146,6 +157,11 @@ pub struct Spec {
     #[serde(default)]
     pub meta: Map<String, Value>,
     pub scenes: Vec<SceneSpec>,
+    /// Audio files on the timeline: voice-over, music, effects.
+    #[serde(default)]
+    pub tracks: Vec<Value>,
+    /// Subtitles over the whole video: inline cues or an SRT file.
+    pub captions: Option<Value>,
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -216,6 +232,7 @@ pub const LAYER_TYPES: &[(&str, &[&str], &[&str], bool)] = &[
     ("timecode", &["size", "font", "color", "align", "from"], &[], false),
     ("group", &["layers", "pivot", "mask", "mask_mode", "speed", "loop"], &["layers"], false),
     ("script", &["code", "file", "params", "seed"], &[], false),
+    ("video", &["path", "w", "h", "fit", "trim", "speed", "loop", "volume", "radius"], &["path"], false),
     (
         "repeat",
         &[

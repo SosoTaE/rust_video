@@ -5,6 +5,8 @@
     "site": "https://knowledge.tae.software/",
     "book": "calculus-made-easy",
     "lesson": "rules-1",
+    "card": 2,
+    "check": "c1",
     "original": "Silvanus P. Thompson, Calculus Made Easy (1914), ch. IV, public domain"
   },
   "header": "Calculus Made Easy · ch. IV",

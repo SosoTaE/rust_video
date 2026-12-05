@@ -399,9 +399,11 @@ colours, grain, progress marks and sounds are fixed.
   slight wobble, drawn on when their word is spoken. Erasing fades a piece out under a faint smudge.
 - **Sound:** a quiet looped chalk scratch while a line is written, taps for marks, an eraser swipe,
   and the card template's accent and click. No music.
-- **Content:** knowledge.tae.software returned 502 while this was built, so the first board
-  (`power_rule.json`) follows the book behind that lesson (Thompson, *Calculus Made Easy*, ch. IV,
-  public domain): grow x by dx, drop the tiny bits, read off dy/dx.
+- **Content:** knowledge.tae.software was down (502) while this was built, so the first board
+  (`power_rule.json`) was written from the book behind the lesson (Thompson, *Calculus Made Easy*,
+  ch. IV, public domain). Checked against the site afterwards: it is the lesson's check `c1`
+  (differentiate y = x³ from scratch: expand, neglect the small terms, dy = 3x² dx) and card 2's
+  rule ("the exponent comes down in front… falls by one"), so nothing had to change.
 
 ## Learning-card template
 

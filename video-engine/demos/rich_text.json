@@ -1,0 +1,42 @@
+{
+  "canvas": {"w": 1080, "h": 1920, "fps": 30},
+  "style": {"preset": "kinetic_typography", "overrides": {"type": {"markup": true, "emphasis_color": "accent"}}},
+  "audio": {"seed": 11},
+  "meta": {"title": "Rich text", "note": "Inline markup in text layers and semantic blocks: *emphasis*, x^2, H_2O, {color|span}. Style-wide with type.markup, or per text layer with markup: true."},
+  "scenes": [
+    {
+      "duration": 3.0,
+      "layers": [
+        {"type": "headline", "kicker": "RICH TEXT", "text": "Make *one word* do the work", "size": "xl"}
+      ]
+    },
+    {
+      "duration": 4.2,
+      "layers": [
+        {"type": "bullet_list", "title": "Inline *markup*", "items": ["*Emphasis* in the accent", "{#7CE0A3|Any colour} you name", "Escapes: 5 \\* 3 \\^ 2"]}
+      ]
+    },
+    {
+      "duration": 5.0,
+      "layers": [
+        {"type": "solid", "color": "bg"},
+        {"type": "text", "text": "Maths", "font": "heading", "size": 60, "color": "muted", "x": 0.5, "y": 0.2, "uppercase": true, "tracking": 0.2},
+        {"type": "text", "text": "a^2 + b^2 = c^2", "size": 130, "font": "heading", "x": 0.5, "y": 0.32,
+         "animate": "words", "enter": {"type": "fade_up", "at": 0.2, "stagger": 0.12}},
+        {"type": "text", "text": "d/dx x^n = *n*x^{*n*−1}", "size": 110, "font": "heading", "x": 0.5, "y": 0.45,
+         "enter": {"type": "fade", "at": 0.9}},
+        {"type": "text", "text": "Chemistry", "font": "heading", "size": 60, "color": "muted", "x": 0.5, "y": 0.6, "uppercase": true, "tracking": 0.2},
+        {"type": "text", "text": "2H_2 + O_2 → 2H_2O", "size": 100, "font": "heading", "x": 0.5, "y": 0.7,
+         "animate": "chars", "enter": {"type": "write", "at": 1.6, "duration": 1.4}},
+        {"type": "text", "text": "e^{iπ} + 1 = 0  ·  {#FFD166|E} = m{#FFD166|c^2}", "size": 76, "font": "body", "x": 0.5, "y": 0.82,
+         "enter": {"type": "fade", "at": 2.6}}
+      ]
+    },
+    {
+      "duration": 3.0,
+      "layers": [
+        {"type": "cta", "text": "Write it *once*", "sub": "markup: true"}
+      ]
+    }
+  ]
+}

@@ -161,11 +161,27 @@ a visual block (stat/chart/icon/progress) with text get two columns: visual left
 | `solid` | `color` | Full-canvas fill. |
 | `gradient` | `colors` | `kind` (linear/radial), `angle` (180 = top→bottom, CSS convention), `center` ([0.5,0.4]), `radius` (0.8) |
 | `shape` | `shape` | `w` (200) `h` `r` `radius` `color` `stroke` `stroke_width` (6) `points` `sides` `inner` (0.45) `slices` `sketchy` `gradient` (list) `draw_on` `x2` `y2` `soft` `inset` (40) |
-| `text` | `text` | `size` (48) `font` (heading/body/accent) `color` `align` `max_width` (0.84) `uppercase` `tracking` (em) `animate` `glow` `anchor` (center; `top`/`bottom` pin that edge at y, for paragraphs of unknown height) |
+| `text` | `text` | `size` (48) `font` (heading/body/accent) `color` `align` `max_width` (0.84) `uppercase` `tracking` (em) `animate` `glow` `anchor` (center; `top`/`bottom` pin that edge at y, for paragraphs of unknown height) `markup` (rich text, below; default `type.markup`) `emphasis` (colour of `*…*`; default `type.emphasis_color`) |
 | `image` | `path` (relative to the spec) | `w` (600) `h` `fit` (cover/contain) `radius` |
 | `particles` | — | `kind` (dot/square/confetti/star/sparkle/bubble/ember/streak) `count` (40) `colors` `size` ([4,10]) `speed` (40) `angle` (-90 = up) `spread` `area` ([x0,y0,x1,y1] fractions) `seed` `twinkle` `burst` `gravity` `life` |
 | `pattern` | `pattern` | grid/dots/stripes/checker/scanlines/noise/paper: `color` `spacing` (60) `thickness` (2) `vx` `vy` (scroll px/s). `perspective_grid`: `horizon` (0.6) `spacing` (120) `speed` `thickness` (2.5) `glow` |
 | `timecode` | — | `size` (40) `font` `color` `align` `from` (seconds offset) |
+
+**Rich text** (`markup: true` on a text layer, or `"type": {"markup": true}` in the style for every
+block's headings, bullets, body copy and CTA):
+
+| Markup | Result |
+|---|---|
+| `*word*` | Emphasis, drawn in `emphasis` (default the accent) |
+| `x^2`, `x^{n−1}` | Superscript (62% size, raised) |
+| `H_2O`, `a_{ij}` | Subscript |
+| `{yellow\|some words}` | Colour span: any palette key or colour a `color` field takes |
+| `\*` `\^` `\_` `\{` `\\` | The literal character |
+
+Spans nest (`*n*x^{*n*−1}`). A `{` with no `|` before its `}` is plain text, so `{x}` stays as typed.
+Markup is off by default, so `snake_case` and `5*3` in existing specs are unaffected. On a CTA button
+filled with the emphasis colour, `*…*` keeps the label colour. Every split (`block`, `lines`,
+`words`, `chars`) and enter works with it.
 
 Shapes:
 - `rect` (`radius` rounds the corners)
@@ -211,6 +227,7 @@ Details, tracks and captions are in [media.md](media.md).
 - `heading_mode`: `wrap` or `fit_lines`
 - colour: `heading_color`, `heading_fill` (gradient list), `line_colors`
 - effects: `glow`, `shadow`, `highlight` (none/box/marker), `highlight_color`
+- rich text: `markup` (bool, default false), `emphasis_color` (default `accent`)
 
 `layout`: `margin_x`, `margin_y`, `margin_top`, `margin_bottom`, `gap`, `valign`.
 

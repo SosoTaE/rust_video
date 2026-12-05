@@ -22,6 +22,8 @@ synth and any audio files. There are no video or animation libraries, no stock a
   `tracks` with automatic ducking, and `captions` with word highlighting. See **`references/media.md`**.
 - Learning-card shorts (given → result → rule → next, synced to a voice-over): fill a content file and
   run `video-engine/demos/src/make_card_video.py` (see its docstring; example `demos/cards/`).
+- Rich text: one word in the accent (`Make *one* word pop`), `x^2`, `H_2O`, `{yellow|spans}` with
+  `markup: true` on a text layer or `"type": {"markup": true}` in the style (example `demos/rich_text.json`).
 - Chalkboard lessons (handwritten chalk on a classroom board, written in step with the voice):
   run `demos/src/make_chalk_assets.py` once, then `demos/src/make_chalk_video.py` on a content file
   (example `demos/chalk/power_rule.json`: board lines with superscripts, circles, strike-outs, arrows).
@@ -265,8 +267,14 @@ before calling it a bug.
 20. **Handwriting is `write`, not `typewriter`.** `typewriter` reveals a fixed time per character
     with a hard edge, and retro_vhs depends on that exact look. `write` is a separate, opt-in enter: a
     feathered edge sweeping across the text over the enter's `duration`, shared between lines by
-    character count. Pieces placed side by side (a superscript next to its base) need their own text
-    layers with back-to-back `at` times; the chalk generator does that from the font's advances.
+    character count. Superscripts now come from rich-text markup (`x^2`) inside one layer; the chalk
+    generator predates it and still places each exponent as its own layer from the font's advances.
+21. **Rich text is opt-in and per character.** Markup only parses with `markup` on, so old specs
+    with `*` or `_` in their copy can't change. Attributes are stored per character of the
+    *sanitised* text, so `sanitize` must stay one-to-one (it maps each char to one char) and
+    `uppercase` with markup maps each char to one char too (ß stays one letter). Plain text keeps
+    the old measuring code exactly: `fit_lines` measures a rich line word by word, but a plain one
+    as one joined string, because kerning against spaces would move every kinetic heading.
 
 ## Performance
 

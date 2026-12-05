@@ -358,6 +358,25 @@ engine's location goes in the `VIDEO_ENGINE` environment variable.
 - **`render --out`** now accepts a file name ending in `.mp4` as well as a folder. Treating `x.mp4` as
   a folder name had produced `x.mp4/x.mp4`.
 
+## Rich text (inline markup)
+
+Text layers and semantic blocks can mix colours and super/subscripts inside one block:
+`*emphasis*`, `x^2`, `x^{n−1}`, `H_2O`, `{colour|span}`, with backslash escapes.
+- **Opt-in:** `markup: true` per text layer, or `type.markup` in a style for every block. Copy
+  such as `5*3` or `snake_case` in the 100 existing specs must not change meaning, and the
+  regression frames are identical.
+- **Per-character attributes, not runs:** the parser yields plain text plus one `Attr` (colour,
+  script) per character. Layout, wrapping and balancing work on the plain text as before, each
+  word remembers its start index, and measuring and rasterising read the attributes. Word, line and
+  character animation, highlight slabs, glow and shadow need no changes, because they still get one
+  sprite per word or line.
+- **Scripts:** 62% size, raised 0.38 or lowered 0.16 of the line size; no kerning across a script
+  change. Emphasis defaults to the accent; on a CTA filled with that colour it keeps the label
+  colour instead of vanishing.
+- **Why not separate layers:** the chalk template had to place every exponent as its own layer,
+  measured with PIL. With markup a line of maths is one layer that wraps, centres and animates
+  like any other text.
+
 ## Chalkboard template
 
 `demos/src/make_chalk_video.py` writes a lesson on a classroom chalkboard, in the same given →

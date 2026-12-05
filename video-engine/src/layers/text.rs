@@ -59,6 +59,8 @@ pub struct TextOpts {
     pub highlight: Highlight,
     pub highlight_color: Rgba,
     pub split: Split,
+    /// Rich-text markup (`*emphasis*`, `x^2`, `H_2O`, `{color|text}`): Some(emphasis colour) when on.
+    pub markup: Option<Rgba>,
 }
 
 impl TextOpts {
@@ -82,6 +84,7 @@ impl TextOpts {
             highlight: Highlight::None,
             highlight_color: Rgba::BLACK,
             split: Split::Block,
+            markup: None,
         }
     }
     pub fn style(&self) -> TextStyle {
@@ -91,6 +94,7 @@ impl TextOpts {
             tracking: self.tracking,
             line_height: self.line_height,
             uppercase: self.uppercase,
+            attrs: None,
         }
     }
 }
@@ -165,9 +169,37 @@ pub fn check_glyphs(font: &Font, s: &str, ctx: &BuildCtx) {
     }
 }
 
+/// Rich-text attributes of a laid-out line (words joined by single spaces), if the text is rich.
+fn line_attrs(style: &TextStyle, line: &text::Line) -> Option<Vec<text::Attr>> {
+    style.attrs.as_ref()?;
+    let mut v = Vec::new();
+    for (i, w) in line.words.iter().enumerate() {
+        if i > 0 {
+            v.push(text::Attr::default());
+        }
+        v.extend(text::attrs_at(style, w.start, w.text.chars().count()).unwrap_or_default());
+    }
+    Some(v)
+}
+
 pub fn text_block(text: &str, opts: &TextOpts, enter: &EnterSpec, ctx: &BuildCtx) -> TextBlock {
+    let mut style = opts.style();
+    let plain;
+    let text = match opts.markup {
+        None => text,
+        Some(emph) => match text::parse_markup(text, emph, &|c| ctx.color(c)) {
+            Ok((t, attrs)) => {
+                style.attrs = Some(Arc::new(attrs));
+                plain = t;
+                plain.as_str()
+            }
+            Err(e) => {
+                ctx.warn(format!("text markup: {e}; drawn as plain text"));
+                text
+            }
+        },
+    };
     check_glyphs(&opts.font, text, ctx);
-    let style = opts.style();
     let mut layout: Layout = if opts.fit_lines {
         let mut l = text::fit_lines(&style, text, opts.max_w, opts.size, 11);
         if l.height > opts.max_h {
@@ -242,8 +274,9 @@ pub fn text_block(text: &str, opts: &TextOpts, enter: &EnterSpec, ctx: &BuildCtx
             }
             children.push(bar);
         }
+        let la = line_attrs(&style, line);
         if opts.split == Split::Chars {
-            let s = text::raster_run(&line_style, &line_text(line), line.size, line.line_h, &fill);
+            let s = text::raster_rich(&line_style, &line_text(line), la.as_deref(), line.size, line.line_h, &fill);
             let mut nodes = word_nodes(s, opts, 0.0, 0.0, ctx);
             let chars = line_text(line).chars().count() as f32;
             let t0 = end.max(enter.at);
@@ -264,7 +297,8 @@ pub fn text_block(text: &str, opts: &TextOpts, enter: &EnterSpec, ctx: &BuildCtx
             end = t1;
         } else if opts.split == Split::Words {
             for w in &line.words {
-                let s = text::raster_run(&line_style, &w.text, line.size, line.line_h, &fill);
+                let wa = text::attrs_at(&style, w.start, w.text.chars().count());
+                let s = text::raster_rich(&line_style, &w.text, wa.as_deref(), line.size, line.line_h, &fill);
                 let wx = -line.width / 2.0 + w.x + w.w / 2.0;
                 let mut g = Node::group(wx, 0.0, word_nodes(s, opts, 0.0, 0.0, ctx));
                 let at = enter.at + piece as f32 * enter.stagger;
@@ -275,7 +309,7 @@ pub fn text_block(text: &str, opts: &TextOpts, enter: &EnterSpec, ctx: &BuildCtx
             }
         } else {
             // One sprite per line (fewer draw calls), animated per line or as a block.
-            let s = text::raster_run(&line_style, &line_text(line), line.size, line.line_h, &fill);
+            let s = text::raster_rich(&line_style, &line_text(line), la.as_deref(), line.size, line.line_h, &fill);
             children.extend(word_nodes(s, opts, 0.0, 0.0, ctx));
         }
         let mut ln = Node::group(lx, ly, children);
@@ -316,12 +350,25 @@ pub fn label_sprite(font: &Arc<Font>, s: &str, size: f32, color: Rgba, tracking:
         tracking,
         line_height: 1.0,
         uppercase: upper,
+        attrs: None,
     };
     let t = text::sanitize(font, s);
     let t = if upper { t.to_uppercase() } else { t };
     let lh = text::natural_line_h(font, size);
     let w = text::advance(font, &t, size, tracking);
     let sp = text::raster_run(&st, &t, size, lh, &TextFill::Solid(color));
+    (Arc::new(sp), w, lh)
+}
+
+/// `label_sprite` for already-prepared text with optional rich-text attributes.
+pub fn label_rich(font: &Arc<Font>, t: &str, attrs: Option<&[text::Attr]>, size: f32, color: Rgba, tracking: f32) -> (Arc<Sprite>, f32, f32) {
+    let Some(a) = attrs else {
+        return label_sprite(font, t, size, color, tracking, false);
+    };
+    let st = TextStyle { font: font.clone(), size, tracking, line_height: 1.0, uppercase: false, attrs: None };
+    let lh = text::natural_line_h(font, size);
+    let w = text::advance_rich(font, t, a, size, tracking);
+    let sp = text::raster_rich(&st, t, Some(a), size, lh, &TextFill::Solid(color));
     (Arc::new(sp), w, lh)
 }
 

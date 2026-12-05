@@ -58,6 +58,42 @@ pub struct TextStyle {
     /// Line height as a multiple of the font's natural line height.
     pub line_height: f32,
     pub uppercase: bool,
+    /// Rich text: one attribute per character of the text being laid out (see `parse_markup`).
+    /// None = plain text, laid out and drawn exactly as before rich text existed.
+    pub attrs: Option<Arc<Vec<Attr>>>,
+}
+
+/// Per-character rich-text attributes.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Attr {
+    /// Overrides the block's fill.
+    pub color: Option<Rgba>,
+    /// 1 = superscript, -1 = subscript, 0 = normal.
+    pub script: i8,
+}
+
+/// Size of super- and subscripts relative to the line.
+pub const SCRIPT_K: f32 = 0.62;
+/// Baseline shift of a superscript (up) and a subscript (down), in sizes of the line.
+const SUP_RISE: f32 = 0.38;
+const SUB_DROP: f32 = 0.16;
+
+impl Attr {
+    fn scale(&self) -> f32 {
+        if self.script != 0 {
+            SCRIPT_K
+        } else {
+            1.0
+        }
+    }
+    /// Downward baseline shift at line size `px`.
+    fn shift(&self, px: f32) -> f32 {
+        match self.script {
+            1 => -SUP_RISE * px,
+            -1 => SUB_DROP * px,
+            _ => 0.0,
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -66,6 +102,8 @@ pub struct Word {
     /// Left edge relative to the line's left edge.
     pub x: f32,
     pub w: f32,
+    /// Index of the word's first character in the laid-out text (for rich-text attributes).
+    pub start: usize,
 }
 
 #[derive(Clone, Debug)]
@@ -110,6 +148,117 @@ pub fn sanitize(font: &Font, s: &str) -> String {
         .collect()
 }
 
+/// Parse rich-text markup into plain text plus one attribute per character:
+///
+/// - `*word*` emphasis, drawn in `emphasis`
+/// - `x^2`, `x^{n-1}` superscript; `H_2O`, `a_{ij}` subscript
+/// - `{yellow|some words}` a colour span (palette key or colour, as `color` fields take)
+/// - `\*`, `\^`, `\_`, `\{`, `\\` a literal character
+///
+/// Spans nest: `*{red|x}^2*`. A `{` without a `|` before its `}` is literal text.
+pub fn parse_markup(
+    s: &str,
+    emphasis: Rgba,
+    color: &dyn Fn(&str) -> anyhow::Result<Rgba>,
+) -> anyhow::Result<(String, Vec<Attr>)> {
+    let chars: Vec<char> = s.chars().collect();
+    let mut text = String::new();
+    let mut attrs = Vec::new();
+    parse_span(&chars, 0, chars.len(), Attr::default(), emphasis, color, &mut text, &mut attrs)?;
+    Ok((text, attrs))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn parse_span(
+    c: &[char],
+    mut i: usize,
+    end: usize,
+    base: Attr,
+    emphasis: Rgba,
+    color: &dyn Fn(&str) -> anyhow::Result<Rgba>,
+    text: &mut String,
+    attrs: &mut Vec<Attr>,
+) -> anyhow::Result<()> {
+    let mut emph = false;
+    let outer = base;
+    let cur = |emph: bool, outer: Attr| -> Attr {
+        if emph {
+            Attr { color: Some(emphasis), ..outer }
+        } else {
+            outer
+        }
+    };
+    // Matching close brace of the `{` at `open`, or None.
+    let close = |open: usize| -> Option<usize> {
+        let mut depth = 0;
+        let mut k = open;
+        while k < end {
+            match c[k] {
+                '\\' => k += 1,
+                '{' => depth += 1,
+                '}' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        return Some(k);
+                    }
+                }
+                _ => {}
+            }
+            k += 1;
+        }
+        None
+    };
+    while i < end {
+        let ch = c[i];
+        match ch {
+            '\\' if i + 1 < end => {
+                text.push(c[i + 1]);
+                attrs.push(cur(emph, outer));
+                i += 2;
+            }
+            '*' => {
+                emph = !emph;
+                i += 1;
+            }
+            '^' | '_' if i + 1 < end && !c[i + 1].is_whitespace() => {
+                let a = Attr { script: if ch == '^' { 1 } else { -1 }, ..cur(emph, outer) };
+                if c[i + 1] == '{' {
+                    let j = close(i + 1).ok_or_else(|| anyhow::anyhow!("unclosed {{ after {} in \"{}\"", ch, c.iter().collect::<String>()))?;
+                    parse_span(c, i + 2, j, a, emphasis, color, text, attrs)?;
+                    i = j + 1;
+                } else {
+                    text.push(c[i + 1]);
+                    attrs.push(a);
+                    i += 2;
+                }
+            }
+            '{' => {
+                let bar = (i + 1..end).find(|&k| c[k] == '|' || c[k] == '}' || c[k] == '{').filter(|&k| c[k] == '|');
+                match (bar, close(i)) {
+                    (Some(b), Some(j)) if b < j => {
+                        let name: String = c[i + 1..b].iter().collect();
+                        let col = color(name.trim())?;
+                        let a = Attr { color: Some(col), ..cur(emph, outer) };
+                        parse_span(c, b + 1, j, a, emphasis, color, text, attrs)?;
+                        i = j + 1;
+                    }
+                    _ => {
+                        text.push(ch);
+                        attrs.push(cur(emph, outer));
+                        i += 1;
+                    }
+                }
+            }
+            _ => {
+                text.push(ch);
+                attrs.push(cur(emph, outer));
+                i += 1;
+            }
+        }
+    }
+    Ok(())
+}
+
 pub fn line_metrics(font: &Font, px: f32) -> (f32, f32) {
     match font.horizontal_line_metrics(px) {
         Some(m) => (m.ascent, m.descent),
@@ -141,32 +290,97 @@ pub fn advance(font: &Font, s: &str, px: f32, tracking: f32) -> f32 {
     w
 }
 
+/// Width of `s` with per-character attributes: scripts are smaller, kerning only applies
+/// between characters of the same script.
+pub fn advance_rich(font: &Font, s: &str, attrs: &[Attr], px: f32, tracking: f32) -> f32 {
+    let mut w = 0.0;
+    let mut prev: Option<(char, Attr)> = None;
+    let mut n = 0;
+    for (k, c) in s.chars().enumerate() {
+        let a = attrs.get(k).copied().unwrap_or_default();
+        let cpx = px * a.scale();
+        if let Some((p, pa)) = prev {
+            if pa.script == a.script {
+                w += font.horizontal_kern(p, c, cpx).unwrap_or(0.0);
+            }
+        }
+        w += font.metrics(c, cpx).advance_width;
+        prev = Some((c, a));
+        n += 1;
+    }
+    if n > 1 {
+        w += tracking * px * (n - 1) as f32;
+    }
+    w
+}
+
+/// Attributes of the `len` characters starting at `start`, if the style is rich.
+pub fn attrs_at(style: &TextStyle, start: usize, len: usize) -> Option<Vec<Attr>> {
+    style.attrs.as_ref().map(|a| (start..start + len).map(|k| a.get(k).copied().unwrap_or_default()).collect())
+}
+
+fn measure(style: &TextStyle, word: &str, start: usize, px: f32) -> f32 {
+    match attrs_at(style, start, word.chars().count()) {
+        None => advance(&style.font, word, px, style.tracking),
+        Some(a) => advance_rich(&style.font, word, &a, px, style.tracking),
+    }
+}
+
+/// Words of `text` with the char index each starts at, split on whitespace; paragraphs on '\n'.
+fn words_of(text: &str) -> Vec<Vec<(usize, String)>> {
+    let mut paras = vec![Vec::new()];
+    let mut cur = String::new();
+    let mut start = 0;
+    for (k, c) in text.chars().enumerate() {
+        if c.is_whitespace() {
+            if !cur.is_empty() {
+                paras.last_mut().unwrap().push((start, std::mem::take(&mut cur)));
+            }
+            if c == '\n' {
+                paras.push(Vec::new());
+            }
+        } else {
+            if cur.is_empty() {
+                start = k;
+            }
+            cur.push(c);
+        }
+    }
+    if !cur.is_empty() {
+        paras.last_mut().unwrap().push((start, cur));
+    }
+    paras
+}
+
 fn prepare(style: &TextStyle, text: &str) -> String {
     let t = sanitize(&style.font, text);
-    if style.uppercase {
-        t.to_uppercase()
-    } else {
+    if !style.uppercase {
         t
+    } else if style.attrs.is_some() {
+        // Keep one character per attribute (to_uppercase can expand ß to SS).
+        t.chars().map(|c| c.to_uppercase().next().unwrap_or(c)).collect()
+    } else {
+        t.to_uppercase()
     }
 }
 
 /// Greedy wrap of `paragraphs` (split on '\n') at `max_w`.
-fn wrap(style: &TextStyle, px: f32, text: &str, max_w: f32) -> Vec<Vec<(String, f32)>> {
+fn wrap(style: &TextStyle, px: f32, text: &str, max_w: f32) -> Vec<Vec<(String, f32, usize)>> {
     let space = advance(&style.font, " ", px, 0.0) + style.tracking * px;
-    let mut lines: Vec<Vec<(String, f32)>> = Vec::new();
-    for para in text.split('\n') {
-        let mut cur: Vec<(String, f32)> = Vec::new();
+    let mut lines: Vec<Vec<(String, f32, usize)>> = Vec::new();
+    for para in words_of(text) {
+        let mut cur: Vec<(String, f32, usize)> = Vec::new();
         let mut cur_w = 0.0;
-        for word in para.split_whitespace() {
-            let w = advance(&style.font, word, px, style.tracking);
+        for (start, word) in para {
+            let w = measure(style, &word, start, px);
             let add = if cur.is_empty() { w } else { space + w };
             if !cur.is_empty() && cur_w + add > max_w {
                 lines.push(std::mem::take(&mut cur));
                 cur_w = w;
-                cur.push((word.to_string(), w));
+                cur.push((word, w, start));
             } else {
                 cur_w += add;
-                cur.push((word.to_string(), w));
+                cur.push((word, w, start));
             }
         }
         if !cur.is_empty() {
@@ -176,7 +390,7 @@ fn wrap(style: &TextStyle, px: f32, text: &str, max_w: f32) -> Vec<Vec<(String, 
     lines
 }
 
-fn build_layout(style: &TextStyle, px: f32, lines: Vec<Vec<(String, f32)>>) -> Layout {
+fn build_layout(style: &TextStyle, px: f32, lines: Vec<Vec<(String, f32, usize)>>) -> Layout {
     let space = advance(&style.font, " ", px, 0.0) + style.tracking * px;
     let lh = natural_line_h(&style.font, px) * style.line_height;
     let mut out = Vec::new();
@@ -184,11 +398,11 @@ fn build_layout(style: &TextStyle, px: f32, lines: Vec<Vec<(String, f32)>>) -> L
     for (i, l) in lines.into_iter().enumerate() {
         let mut x = 0.0;
         let mut words = Vec::new();
-        for (j, (t, w)) in l.into_iter().enumerate() {
+        for (j, (t, w, start)) in l.into_iter().enumerate() {
             if j > 0 {
                 x += space;
             }
-            words.push(Word { text: t, x, w });
+            words.push(Word { text: t, x, w, start });
             x += w;
         }
         maxw = maxw.max(x);
@@ -274,13 +488,13 @@ pub fn fit_lines(
     target_chars: usize,
 ) -> Layout {
     let text = prepare(style, text);
-    let words: Vec<&str> = text.split_whitespace().collect();
+    let words: Vec<(usize, String)> = words_of(&text).into_iter().flatten().collect();
     // Group words into lines of roughly `target_chars` characters.
-    let mut groups: Vec<Vec<&str>> = Vec::new();
-    let mut cur: Vec<&str> = Vec::new();
+    let mut groups: Vec<Vec<&(usize, String)>> = Vec::new();
+    let mut cur: Vec<&(usize, String)> = Vec::new();
     let mut cur_len = 0;
-    for w in words {
-        let l = w.chars().count();
+    for w in &words {
+        let l = w.1.chars().count();
         if !cur.is_empty() && (cur_len + 1 + l > target_chars || cur.len() >= 3) {
             groups.push(std::mem::take(&mut cur));
             cur_len = 0;
@@ -293,7 +507,7 @@ pub fn fit_lines(
     }
     // Avoid a lonely short last line by merging it with the previous one when it is tiny.
     if groups.len() >= 2 {
-        let last_len: usize = groups.last().unwrap().iter().map(|w| w.len()).sum();
+        let last_len: usize = groups.last().unwrap().iter().map(|w| w.1.len()).sum();
         let prev_cnt = groups[groups.len() - 2].len();
         if last_len <= 3 && prev_cnt < 3 {
             let last = groups.pop().unwrap();
@@ -305,8 +519,13 @@ pub fn fit_lines(
     let mut maxw: f32 = 0.0;
     let mut min_px = max_size;
     for g in groups {
-        let joined = g.join(" ");
-        let w1 = advance(&style.font, &joined, 100.0, style.tracking);
+        let w1 = if style.attrs.is_none() {
+            let joined = g.iter().map(|w| w.1.as_str()).collect::<Vec<_>>().join(" ");
+            advance(&style.font, &joined, 100.0, style.tracking)
+        } else {
+            let space100 = advance(&style.font, " ", 100.0, 0.0) + style.tracking * 100.0;
+            g.iter().map(|w| measure(style, &w.1, w.0, 100.0)).sum::<f32>() + space100 * (g.len() - 1) as f32
+        };
         let px = (max_w / w1.max(1.0) * 100.0).min(max_size);
         min_px = min_px.min(px);
         let space = advance(&style.font, " ", px, 0.0) + style.tracking * px;
@@ -317,11 +536,12 @@ pub fn fit_lines(
             if j > 0 {
                 x += space;
             }
-            let ww = advance(&style.font, w, px, style.tracking);
+            let ww = measure(style, &w.1, w.0, px);
             ws.push(Word {
-                text: w.to_string(),
+                text: w.1.clone(),
                 x,
                 w: ww,
+                start: w.0,
             });
             x += ww;
         }
@@ -364,8 +584,17 @@ pub fn scale_layout(l: &mut Layout, k: f32) {
 /// Rasterise one run of text into a sprite anchored at the centre of its box
 /// (`w` x `line_h`, baseline placed like the layout's line box).
 pub fn raster_run(style: &TextStyle, s: &str, px: f32, line_h: f32, fill: &TextFill) -> Sprite {
+    raster_rich(style, s, None, px, line_h, fill)
+}
+
+/// `raster_run` with optional per-character attributes (colour, super/subscript).
+pub fn raster_rich(style: &TextStyle, s: &str, attrs: Option<&[Attr]>, px: f32, line_h: f32, fill: &TextFill) -> Sprite {
     let font = &style.font;
-    let w = advance(font, s, px, style.tracking).max(1.0);
+    let w = match attrs {
+        None => advance(font, s, px, style.tracking),
+        Some(a) => advance_rich(font, s, a, px, style.tracking),
+    }
+    .max(1.0);
     let (asc, desc) = line_metrics(font, px);
     let pad = (px * 0.3).ceil() as i32 + 2;
     let pw = w.ceil() as i32 + pad * 2;
@@ -377,21 +606,25 @@ pub fn raster_run(style: &TextStyle, s: &str, px: f32, line_h: f32, fill: &TextF
     let stride = pw as usize;
     let data = pix.data_mut();
     let mut pen = 0.0f32;
-    let mut prev: Option<char> = None;
-    for c in s.chars() {
-        if let Some(p) = prev {
-            pen += font.horizontal_kern(p, c, px).unwrap_or(0.0);
+    let mut prev: Option<(char, Attr)> = None;
+    for (k, c) in s.chars().enumerate() {
+        let at = attrs.and_then(|a| a.get(k).copied()).unwrap_or_default();
+        let cpx = px * at.scale();
+        if let Some((p, pa)) = prev {
+            if pa.script == at.script {
+                pen += font.horizontal_kern(p, c, cpx).unwrap_or(0.0);
+            }
         }
-        let (m, bmp) = font.rasterize(c, px);
+        let (m, bmp) = font.rasterize(c, cpx);
         let gx = (pad as f32 + pen + m.xmin as f32).round() as i32;
-        let gy = (baseline - m.height as f32 - m.ymin as f32).round() as i32;
+        let gy = (baseline + at.shift(px) - m.height as f32 - m.ymin as f32).round() as i32;
         for row in 0..m.height as i32 {
             let y = gy + row;
             if y < 0 || y >= ph {
                 continue;
             }
             let ty = ((y as f32 - top) / natural.max(1.0)).clamp(0.0, 1.0);
-            let col = fill.at(ty);
+            let col = at.color.unwrap_or_else(|| fill.at(ty));
             for cx in 0..m.width as i32 {
                 let x = gx + cx;
                 if x < 0 || x >= pw {
@@ -413,12 +646,44 @@ pub fn raster_run(style: &TextStyle, s: &str, px: f32, line_h: f32, fill: &TextF
             }
         }
         pen += m.advance_width + style.tracking * px;
-        prev = Some(c);
+        prev = Some((c, at));
     }
     Sprite {
         soft: false,
         ox: pad as f32 + w / 2.0,
         oy: pad as f32 + line_h / 2.0,
         pix,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parse(s: &str) -> (String, Vec<Attr>) {
+        let red = Rgba::new(1.0, 0.0, 0.0, 1.0);
+        parse_markup(s, Rgba::new(1.0, 1.0, 0.0, 1.0), &|c| if c == "red" { Ok(red) } else { anyhow::bail!("unknown colour {c}") }).unwrap()
+    }
+
+    #[test]
+    fn markup_scripts_and_emphasis() {
+        let (t, a) = parse("x^{n-1} + H_2O *ok*");
+        assert_eq!(t, "xn-1 + H2O ok");
+        assert_eq!(a[0].script, 0);
+        assert!(a[1..4].iter().all(|a| a.script == 1));
+        assert_eq!(a[8].script, -1); // the 2
+        assert_eq!(a[9].script, 0); // the O
+        assert!(a[11..].iter().all(|a| a.color.is_some()));
+        assert!(a[..11].iter().all(|a| a.color.is_none()));
+    }
+
+    #[test]
+    fn markup_colour_spans_nest_and_escapes() {
+        let (t, a) = parse(r"{red|E^2} \* {not a span} a\_b");
+        assert_eq!(t, "E2 * {not a span} a_b");
+        assert_eq!(a[0].color, Some(Rgba::new(1.0, 0.0, 0.0, 1.0)));
+        assert_eq!((a[1].script, a[1].color.is_some()), (1, true));
+        assert!(a[2..].iter().all(|a| *a == Attr::default()));
+        assert!(parse_markup("{blue|x}", Rgba::WHITE, &|_| anyhow::bail!("no")).is_err());
     }
 }

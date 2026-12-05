@@ -108,7 +108,14 @@ fn heading_opts(ctx: &BuildCtx, size: f32, max_w: f32, color: Option<&str>) -> R
     };
     o.highlight_color = ctx.color(&t.highlight_color)?;
     o.split = Split::parse(&ctx.style.motion.split);
+    o.markup = markup(ctx)?;
     Ok(o)
+}
+
+/// Emphasis colour when the style turns rich-text markup on.
+fn markup(ctx: &BuildCtx) -> Result<Option<Rgba>> {
+    let t = &ctx.style.typo;
+    Ok(if t.markup { Some(ctx.color(&t.emphasis_color)?) } else { None })
 }
 
 fn body_opts(ctx: &BuildCtx, size: f32, max_w: f32, color: &str) -> Result<TextOpts> {
@@ -120,6 +127,7 @@ fn body_opts(ctx: &BuildCtx, size: f32, max_w: f32, color: &str) -> Result<TextO
     o.max_lines = 4;
     // No drop shadow on body copy: at small sizes it reads as blur.
     let _ = t;
+    o.markup = markup(ctx)?;
     Ok(o)
 }
 
@@ -637,6 +645,24 @@ fn build_cta(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, scale: f32, at: f32) ->
         let t = text::sanitize(&ctx.fonts.heading, &text);
         if upper { t.to_uppercase() } else { t }
     };
+    // Rich text: on a button filled with the emphasis colour, *emphasis* keeps the label colour.
+    let (label, attrs) = match markup(ctx)? {
+        None => (label, None),
+        Some(emph) => {
+            let emph = if fill == Some(emph) { fg } else { emph };
+            match text::parse_markup(&label, emph, &|c| ctx.color(c)) {
+                Ok((t, a)) => (t, Some(a)),
+                Err(e) => {
+                    ctx.warn(format!("cta markup: {e}; drawn as plain text"));
+                    (label, None)
+                }
+            }
+        }
+    };
+    let label_w = |s: f32| match &attrs {
+        None => text::advance(&ctx.fonts.heading, &label, s, tracking),
+        Some(a) => text::advance_rich(&ctx.fonts.heading, &label, a, s, tracking),
+    };
     let chrome = |s: f32| {
         let arrow = if with_arrow { s * 0.9 } else { 0.0 };
         let padx = match kind {
@@ -650,7 +676,7 @@ fn build_cta(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, scale: f32, at: f32) ->
     let floor = size * 0.3;
     loop {
         let (arrow, padx) = chrome(size);
-        if size <= floor || text::advance(&ctx.fonts.heading, &label, size, tracking) + arrow + padx * 2.0 <= col_w {
+        if size <= floor || label_w(size) + arrow + padx * 2.0 <= col_w {
             break;
         }
         size *= 0.94;
@@ -662,7 +688,7 @@ fn build_cta(ls: &LayerSpec, ctx: &BuildCtx, col_w: f32, scale: f32, at: f32) ->
     }
     let (arrow_w, padx) = chrome(size);
     let pady = if kind == "underline" { size * 0.1 } else { size * 0.55 };
-    let (sp, tw, th) = label_sprite(&ctx.fonts.heading, &label, size, fg, tracking, false);
+    let (sp, tw, th) = lt::label_rich(&ctx.fonts.heading, &label, attrs.as_deref(), size, fg, tracking);
     let content_w = tw + arrow_w;
     let bw = if kind == "block" { col_w } else { content_w + padx * 2.0 };
     let bh = th + pady * 2.0;

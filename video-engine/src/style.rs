@@ -79,6 +79,10 @@ pub struct Typo {
     /// "none", "box" (solid slab behind each line), "marker" (highlighter swipe).
     pub highlight: String,
     pub highlight_color: String,
+    /// Rich-text markup in every text block (`*emphasis*`, `x^2`, `H_2O`, `{color|text}`).
+    pub markup: bool,
+    /// Colour of `*emphasis*` when markup is on.
+    pub emphasis_color: String,
 }
 
 impl Default for Typo {
@@ -103,6 +107,8 @@ impl Default for Typo {
             shadow: None,
             highlight: "none".into(),
             highlight_color: "accent".into(),
+            markup: false,
+            emphasis_color: "accent".into(),
         }
     }
 }

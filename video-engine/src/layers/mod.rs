@@ -920,6 +920,9 @@ pub fn build_primitive(ls: &LayerSpec, ctx: &BuildCtx) -> Result<Node> {
             o.uppercase = ls.b("uppercase", false)?;
             o.tracking = ls.f("tracking", 0.0)?;
             o.split = text::Split::parse(&ls.s("animate")?.unwrap_or_else(|| "block".into()));
+            if ls.b("markup", ctx.style.typo.markup)? {
+                o.markup = Some(ctx.color(&ls.s("emphasis")?.unwrap_or_else(|| ctx.style.typo.emphasis_color.clone()))?);
+            }
             if let Some(g) = ls.s("glow")? {
                 o.glow = Some((ctx.color(&g)?, 18.0, 1.0));
             }

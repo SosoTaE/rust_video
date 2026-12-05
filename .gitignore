@@ -9,3 +9,6 @@ video-engine/milestones/m2/out/041_travel_retro_vhs.mp4
 
 # Scratch
 *.tmp
+
+# Python bytecode from the demo generators
+__pycache__/
